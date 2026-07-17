@@ -3,327 +3,477 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FREE — We build your website for £0. You just pay £5/month to host it.</title>
-<meta name="description" content="A professionally designed website, built for free, in any style you like. No build fees, no contracts — just £5/month flat hosting once it’s live. See 12 real, working designs.">
+<title>FREE — We build your website in 3D-grade design for £0. £5/month to host it.</title>
+<meta name="description" content="A professionally designed, genuinely £0 website for your business — built in whichever style you like, then hosted for one flat £5/month. No build fees, no contracts. Explore 12 real, working designs in an interactive 3D showcase.">
 <meta property="og:title" content="FREE — websites built for £0, hosted for £5/month">
-<meta property="og:description" content="No build fees. No contracts. Pick a style from 12 real, working designs and we’ll build yours — free.">
+<meta property="og:description" content="No build fees. No contracts. Pick a style from 12 real, working designs and we'll build yours — free.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f7f4ee">
+<meta name="theme-color" content="#05060f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1030'/%3E%3Crect x='6' y='7' width='20' height='15' rx='2.5' fill='none' stroke='%234d8cff' stroke-width='2'/%3E%3Cline x1='6' y1='11.5' x2='26' y2='11.5' stroke='%234d8cff' stroke-width='1.5'/%3E%3Ccircle cx='9' cy='9.3' r='1' fill='%237fd0ff'/%3E%3Cpath d='M20 18l6 6-3 3-6-6z' fill='%233b82f6'/%3E%3C/svg%3E">
 <style>
   :root{
-    --paper:#f7f4ee;
-    --surface:#ffffff;
-    --ink:#17140f;
-    --ink-soft:#57523f;
-    --ink-faint:#847e69;
-    --line:#e3ddcc;
-    --navy:#24406b;
-    --navy-deep:#162a47;
-    --navy-tint:#eaeef4;
-    --radius:14px;
-    --maxw:74rem;
-    --serif-num:"Sora",system-ui,sans-serif;
-    --header-h:4.25rem;
-    color-scheme:light;
+    --bg:#05060f;
+    --bg-2:#080b1c;
+    --panel:#0c1024;
+    --panel-2:#111634;
+    --panel-line:rgba(102,140,255,.16);
+    --ink:#eaf0ff;
+    --ink-soft:#a6b1d8;
+    --ink-faint:#8590bd;
+    --blue:#3b82f6;
+    --blue-bright:#5b9dff;
+    --blue-glow:#7fb2ff;
+    --cyan:#7fd0ff;
+    --white-glow:#dbe8ff;
+    --radius:18px;
+    --maxw:76rem;
+    --header-h:4.5rem;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --body:"Inter",system-ui,sans-serif;
+    color-scheme:dark;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
-  }
   body{
-    margin:0;background:var(--paper);color:var(--ink);
-    font-family:"Work Sans",system-ui,sans-serif;
-    line-height:1.6;-webkit-font-smoothing:antialiased;
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--body);line-height:1.62;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
-  h1,h2,h3{font-family:"Sora",system-ui,sans-serif;letter-spacing:-.01em;margin:0}
+  ::selection{background:var(--blue);color:#050810}
+  h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.015em;margin:0;line-height:1.1}
   h1,h2{text-wrap:balance}
   p{margin:0}
-  a{color:var(--navy)}
-  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+  a{color:var(--blue-bright)}
   img,svg{max-width:100%;display:block}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
-  .skip-link{
-    position:absolute;left:1rem;top:1rem;background:var(--navy);color:#fff;
-    padding:.6rem 1rem;border-radius:8px;z-index:100;
-    transform:translateY(-5rem);opacity:0;transition:transform .15s ease, opacity .15s ease;
+  a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+    outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px;
   }
-  .skip-link:focus{transform:translateY(0);opacity:1}
+  .wrap{width:min(var(--maxw),92vw);margin-inline:auto}
+  .kicker{
+    display:inline-flex;align-items:center;gap:.55rem;font-family:var(--display);
+    font-weight:600;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--cyan);
+  }
+  .kicker::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan))}
+
+  /* skip link */
+  .skip-link{
+    position:absolute;left:1rem;top:1rem;z-index:200;background:var(--blue);color:#fff;
+    padding:.6rem 1rem;border-radius:10px;font-weight:600;text-decoration:none;
+    transform:translateY(-5rem);transition:transform .18s ease;
+  }
+  .skip-link:focus{transform:translateY(0)}
+
+  /* buttons */
+  .btn{
+    --gap:.9rem;position:relative;display:inline-flex;align-items:center;gap:.5rem;
+    font-family:var(--display);font-weight:600;font-size:.95rem;padding:.85rem 1.6rem;
+    border-radius:999px;text-decoration:none;cursor:pointer;border:1px solid transparent;
+    transition:transform .18s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease;
+    will-change:transform;
+  }
+  .btn-primary{
+    color:#04122e;background:linear-gradient(120deg,var(--blue-bright),var(--cyan));
+    box-shadow:0 8px 30px -8px rgba(91,157,255,.6),inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .btn-primary:hover{box-shadow:0 12px 40px -8px rgba(127,208,255,.75),inset 0 1px 0 rgba(255,255,255,.6)}
+  .btn-ghost{color:var(--ink);background:rgba(102,140,255,.06);border-color:var(--panel-line)}
+  .btn-ghost:hover{border-color:var(--blue-bright);background:rgba(102,140,255,.12)}
+  .btn svg{width:1.05em;height:1.05em}
 
   /* header */
   header.site{
-    position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);
-    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:80;
+    background:linear-gradient(180deg,rgba(5,6,15,.9),rgba(5,6,15,.55));
+    backdrop-filter:blur(10px);border-bottom:1px solid rgba(102,140,255,.1);
   }
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
-  .brand{font-family:"Sora",sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
-  .brand span{color:var(--navy)}
-  .nav-links{display:flex;gap:1.75rem;list-style:none;padding:0;margin:0}
-  .nav-links a{color:var(--ink-soft);text-decoration:none;font-weight:500;font-size:.95rem}
-  .nav-links a:hover{color:var(--navy)}
-  .nav-cta{
-    background:var(--navy);color:#fff;padding:.55rem 1.1rem;border-radius:999px;
-    text-decoration:none;font-weight:600;font-size:.9rem;white-space:nowrap;
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:var(--header-h)}
+  .brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:700}
+  .brand .mark{width:34px;height:34px;flex:none}
+  .brand .word{font-size:1.15rem;letter-spacing:-.02em;white-space:nowrap}
+  .brand .word b{color:var(--blue-bright);font-weight:700}
+  .brand .word span{color:var(--ink-faint);font-weight:500}
+  .nav-links{display:flex;gap:1.6rem;list-style:none;padding:0;margin:0}
+  .nav-links a{color:var(--ink-soft);text-decoration:none;font-weight:500;font-size:.92rem;transition:color .18s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav .btn{padding:.6rem 1.15rem;font-size:.88rem}
+  @media(max-width:52rem){.nav-links{display:none}}
+  @media(max-width:26rem){
+    .nav .btn{padding:.55rem .9rem;font-size:.82rem}
+    .brand .word{font-size:1.02rem}
+    .brand .mark{width:30px;height:30px}
   }
-  .nav-cta:hover{background:var(--navy-deep)}
-  @media (max-width:38rem){.nav-links{display:none}}
 
   /* hero */
-  .hero{padding:clamp(3.5rem,10vh,6.5rem) 0 clamp(3rem,8vh,5rem);border-bottom:1px solid var(--line)}
-  .hero-grid{display:grid;gap:2.5rem;align-items:center;grid-template-columns:1.1fr .9fr}
-  @media (max-width:52rem){.hero-grid{grid-template-columns:1fr}}
-  .kicker{
-    display:inline-flex;align-items:center;gap:.5rem;color:var(--navy);
-    font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
-    background:var(--navy-tint);padding:.35rem .8rem;border-radius:999px;
+  .hero{position:relative;min-height:calc(100svh - var(--header-h));display:flex;align-items:center;padding:3.5rem 0 4rem;isolation:isolate}
+  #scene{position:absolute;inset:0;z-index:-2;width:100%;height:100%;display:block}
+  .hero-fallback{
+    position:absolute;inset:0;z-index:-2;display:none;
+    background:
+      radial-gradient(50vw 50vw at 74% 32%,rgba(59,130,246,.4),transparent 62%),
+      radial-gradient(34vw 34vw at 82% 46%,rgba(127,208,255,.22),transparent 60%),
+      radial-gradient(2px 2px at 18% 24%,#cfe0ff,transparent),
+      radial-gradient(1.6px 1.6px at 62% 68%,#cfe0ff,transparent),
+      radial-gradient(2px 2px at 88% 18%,#cfe0ff,transparent),
+      radial-gradient(1.5px 1.5px at 34% 82%,#cfe0ff,transparent),
+      var(--bg);
   }
-  .hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.08;margin:1.1rem 0 1.1rem}
-  .hero .lede{font-size:1.1rem;color:var(--ink-soft);max-width:42ch}
-  .hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.8rem}
-  .btn{
-    display:inline-block;padding:.85rem 1.5rem;border-radius:999px;font-weight:600;
-    text-decoration:none;font-size:1rem;border:1.5px solid transparent;
+  .no-webgl .hero-fallback{display:block}
+  .no-webgl #scene{display:none}
+  .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:26%;z-index:-1;background:linear-gradient(180deg,transparent,var(--bg));pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;width:100%}
+  @media(max-width:60rem){.hero-grid{grid-template-columns:1fr;gap:2rem}}
+  .hero-copy{max-width:36rem}
+  .badge{
+    display:inline-flex;align-items:center;gap:.55rem;padding:.4rem .85rem;border-radius:999px;
+    background:rgba(102,140,255,.1);border:1px solid var(--panel-line);
+    font-size:.78rem;font-weight:500;color:var(--cyan);letter-spacing:.02em;margin-bottom:1.4rem;
   }
-  .btn-primary{background:var(--navy);color:#fff}
-  .btn-primary:hover{background:var(--navy-deep)}
-  .btn-ghost{border-color:var(--ink);color:var(--ink)}
-  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+  .hero h1{font-size:clamp(2.3rem,5.6vw,4rem);line-height:1.04;margin-bottom:1.3rem}
+  .hero h1 .grad{
+    background:linear-gradient(100deg,var(--blue-bright),var(--cyan) 55%,var(--white-glow));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .lede{color:var(--ink-soft);font-size:clamp(1rem,1.5vw,1.15rem);max-width:44ch}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+  .hero-stats{display:flex;gap:2rem;margin-top:2.6rem;flex-wrap:wrap}
+  .hero-stats .s b{font-family:var(--display);font-weight:700;font-size:1.5rem;display:block;color:var(--ink)}
+  .hero-stats .s span{font-size:.78rem;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase}
 
-  .price-card{
-    background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);
-    padding:2.25rem 2rem;text-align:center;box-shadow:0 1px 0 var(--line);
+  /* £0 signature — faux-3d extruded card */
+  .zero-stage{perspective:1100px;display:flex;justify-content:center}
+  .zero-card{
+    position:relative;width:min(24rem,84vw);padding:2.6rem 2rem 2.2rem;text-align:center;
+    border-radius:26px;background:linear-gradient(158deg,rgba(21,28,60,.9),rgba(10,14,34,.86));
+    border:1px solid var(--panel-line);
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(140,175,255,.18);
+    transform-style:preserve-3d;transition:transform .2s ease;
   }
-  .price-card .zero{
-    font-family:var(--serif-num);font-weight:800;font-size:clamp(4.5rem,10vw,6.5rem);
-    line-height:.9;color:var(--navy);letter-spacing:-.03em;
+  .zero-card::before{
+    content:"";position:absolute;inset:0;border-radius:26px;padding:1px;pointer-events:none;
+    background:linear-gradient(140deg,rgba(127,208,255,.6),transparent 40%,transparent 65%,rgba(91,157,255,.5));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
   }
-  .price-card .zero-label{color:var(--ink-soft);font-weight:500;margin-top:.4rem}
-  .price-card hr{border:none;border-top:1px solid var(--line);margin:1.5rem 0}
-  .price-card .then{font-size:.9rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
-  .price-card .fivepm{font-family:var(--serif-num);font-weight:700;font-size:1.9rem;margin-top:.35rem}
-  .price-card .fivepm small{font-family:"Work Sans",sans-serif;font-weight:500;font-size:1rem;color:var(--ink-soft)}
+  .zero-card .glare{
+    position:absolute;inset:0;border-radius:26px;pointer-events:none;opacity:0;
+    background:radial-gradient(160px 160px at var(--gx,50%) var(--gy,0%),rgba(160,200,255,.28),transparent 60%);
+    transition:opacity .2s ease;
+  }
+  .zero-card:hover .glare{opacity:1}
+  .zero-tag{font-family:var(--display);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);transform:translateZ(30px)}
+  .zero-num{
+    font-family:var(--display);font-weight:700;font-size:clamp(5.5rem,15vw,8.5rem);line-height:.86;
+    letter-spacing:-.04em;margin:.5rem 0 .3rem;color:#eef4ff;transform:translateZ(60px);
+    text-shadow:
+      1px 1px 0 #2a4f9e,2px 2px 0 #274793,3px 3px 0 #223f83,4px 4px 0 #1d3773,
+      5px 5px 0 #182f63,6px 6px 0 #132754,7px 7px 1px rgba(3,8,20,.5),
+      0 0 40px rgba(91,157,255,.55);
+  }
+  .zero-sub{color:var(--ink-soft);font-size:.95rem;transform:translateZ(30px)}
+  .zero-card hr{border:none;border-top:1px solid var(--panel-line);margin:1.5rem 0;transform:translateZ(20px)}
+  .zero-then{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);transform:translateZ(30px)}
+  .zero-five{font-family:var(--display);font-weight:700;font-size:2rem;margin-top:.3rem;color:var(--ink);transform:translateZ(40px)}
+  .zero-five small{font-family:var(--body);font-weight:500;font-size:1rem;color:var(--ink-soft)}
+  .scroll-hint{position:absolute;bottom:1.4rem;left:50%;transform:translateX(-50%);color:var(--ink-faint);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;animation:bob 2.6s ease-in-out infinite}
+  .scroll-hint::after{content:"";display:block;width:1px;height:26px;margin:.6rem auto 0;background:linear-gradient(var(--ink-faint),transparent)}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
 
-  /* sections generic */
-  section{padding:clamp(3rem,8vh,5rem) 0;scroll-margin-top:var(--header-h)}
-  section + section{border-top:1px solid var(--line)}
-  .section-head{max-width:38rem;margin:0 0 2.5rem}
-  .section-head .kicker{margin-bottom:.9rem}
-  .section-head h2{font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.15}
-  .section-head p{color:var(--ink-soft);margin-top:.8rem;font-size:1.05rem}
+  /* sections */
+  section{position:relative;padding:clamp(3.5rem,8vh,6rem) 0;scroll-margin-top:var(--header-h)}
+  .section-head{max-width:44rem;margin-bottom:3rem}
+  .section-head h2{font-size:clamp(1.8rem,3.8vw,2.7rem);margin:1rem 0 .8rem}
+  .section-head p{color:var(--ink-soft);font-size:1.05rem}
 
-  /* how it works */
-  .steps{display:grid;gap:1.75rem;grid-template-columns:repeat(3,1fr)}
-  @media (max-width:48rem){.steps{grid-template-columns:1fr}}
-  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem}
+  /* how it works — 3d step cards */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+  @media(max-width:52rem){.steps{grid-template-columns:1fr}}
+  .card3d{
+    position:relative;background:linear-gradient(160deg,var(--panel),var(--panel-2));
+    border:1px solid var(--panel-line);border-radius:var(--radius);padding:1.8rem;
+    transform-style:preserve-3d;transition:transform .2s ease,border-color .22s ease,box-shadow .22s ease;
+    will-change:transform;
+  }
+  .card3d:hover{border-color:rgba(102,140,255,.4);box-shadow:0 24px 50px -24px rgba(0,0,0,.7)}
+  .card3d .glare{
+    position:absolute;inset:0;border-radius:var(--radius);pointer-events:none;opacity:0;
+    background:radial-gradient(200px 200px at var(--gx,50%) var(--gy,50%),rgba(140,180,255,.16),transparent 60%);
+    transition:opacity .2s ease;
+  }
+  .card3d:hover .glare{opacity:1}
   .step .n{
-    font-family:var(--serif-num);font-weight:800;font-size:1.6rem;color:var(--navy);
-    display:inline-block;margin-bottom:.75rem;
+    display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;margin-bottom:1.1rem;
+    font-family:var(--display);font-weight:700;color:var(--cyan);
+    background:rgba(102,140,255,.1);border:1px solid var(--panel-line);transform:translateZ(38px);
   }
-  .step h3{font-size:1.1rem;margin-bottom:.5rem}
-  .step p{color:var(--ink-soft);font-size:.95rem}
+  .step h3{font-size:1.15rem;margin-bottom:.5rem;transform:translateZ(24px)}
+  .step p{color:var(--ink-soft);font-size:.95rem;transform:translateZ(16px)}
+  .deploy-note{margin-top:1.6rem;color:var(--ink-faint);font-size:.9rem;max-width:60ch}
+  .deploy-note strong{color:var(--ink-soft);font-weight:600}
 
   /* gallery */
-  .gallery-note{color:var(--ink-soft);font-size:.95rem;margin-bottom:2rem;max-width:44ch}
-  .gallery{list-style:none;padding:0;margin:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(17.5rem,1fr))}
-  .card{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    overflow:hidden;display:flex;flex-direction:column;
+  .gallery-lead{color:var(--ink-soft);max-width:52ch;margin-bottom:2.2rem;font-size:1rem}
+  .gallery-lead b{color:var(--ink)}
+  .gallery{list-style:none;padding:0;margin:0;display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr))}
+  .g-card{perspective:1000px}
+  .g-inner{
+    position:relative;background:var(--panel);border:1px solid var(--panel-line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;height:100%;
+    transform-style:preserve-3d;transition:transform .2s ease,border-color .22s ease,box-shadow .22s ease;
+    will-change:transform;
   }
-  .poster{
-    position:relative;aspect-ratio:16/10;display:flex;flex-direction:column;
-    justify-content:flex-end;padding:1rem;isolation:isolate;
-  }
+  .g-inner:hover{border-color:rgba(102,140,255,.45);box-shadow:0 30px 60px -28px rgba(0,0,0,.8)}
+  .poster{position:relative;aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:flex-end;padding:1rem;isolation:isolate}
   .poster::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--pbg)}
-  .poster .swatches{display:flex;gap:.4rem;position:absolute;top:.85rem;left:1rem}
-  .swatch{width:1rem;height:1rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.5)}
-  .poster .num{
-    position:absolute;top:.8rem;right:1rem;font-family:var(--serif-num);font-weight:700;
-    font-size:.8rem;color:var(--pfg);opacity:.75;letter-spacing:.05em;
-  }
-  .poster .pname{font-family:"Sora",sans-serif;font-weight:700;font-size:1.15rem;color:var(--pfg)}
-  .poster .ptag{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pfg);opacity:.7;margin-top:.15rem}
-  .poster-frame{width:100%;height:100%;border:0;background:#fff}
+  .poster::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.35))}
+  .poster .swatches{display:flex;gap:.35rem;position:absolute;top:.85rem;left:1rem}
+  .swatch{width:.95rem;height:.95rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.55)}
+  .poster .num{position:absolute;top:.7rem;right:1rem;font-family:var(--display);font-weight:700;font-size:.78rem;color:var(--pfg);opacity:.8}
+  .poster .pname{font-family:var(--display);font-weight:700;font-size:1.2rem;color:var(--pfg);transform:translateZ(28px)}
+  .poster .ptag{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pfg);opacity:.78;margin-top:.15rem;transform:translateZ(18px)}
+  .poster-frame{width:100%;height:100%;border:0;background:#fff;display:block}
   .preview-btn{
-    position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;
-    background:rgba(0,0,0,0);color:transparent;display:flex;align-items:center;justify-content:center;
+    position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;background:transparent;
+    display:flex;align-items:center;justify-content:center;color:transparent;
   }
   .preview-btn .pill{
-    background:rgba(255,255,255,.94);color:var(--ink);font-family:"Work Sans",sans-serif;
-    font-weight:600;font-size:.82rem;padding:.5rem 1rem;border-radius:999px;
-    opacity:0;transform:translateY(4px);transition:opacity .15s ease, transform .15s ease;
+    background:rgba(6,10,24,.82);color:var(--ink);border:1px solid var(--panel-line);
+    font-family:var(--display);font-weight:600;font-size:.8rem;padding:.5rem 1rem;border-radius:999px;
+    opacity:0;transform:translateY(6px) translateZ(40px);transition:opacity .18s ease,transform .18s ease;
+    backdrop-filter:blur(4px);
   }
-  .card:hover .pill,.card:focus-within .pill{opacity:1;transform:translateY(0)}
-  @media (prefers-reduced-motion:reduce){.card:hover .pill{transform:none}}
-  .card-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
-  .card-body p{color:var(--ink-soft);font-size:.9rem;flex:1}
-  .card-links{display:flex;justify-content:space-between;align-items:center;font-size:.85rem}
-  .card-links a{text-decoration:none;font-weight:600}
-  .card-links a:hover{text-decoration:underline}
+  .g-inner:hover .pill,.g-inner:focus-within .pill{opacity:1;transform:translateY(0) translateZ(40px)}
+  .g-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+  .g-body p{color:var(--ink-soft);font-size:.9rem;flex:1}
+  .g-links{display:flex;justify-content:flex-end;font-size:.85rem}
+  .g-links a{color:var(--cyan);text-decoration:none;font-weight:600;font-family:var(--display)}
+  .g-links a:hover{text-decoration:underline}
 
   /* pricing */
-  table.pricing{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  table.pricing th,table.pricing td{text-align:left;padding:.9rem 1.1rem;border-bottom:1px solid var(--line);font-size:.95rem}
-  table.pricing th{background:var(--navy-tint);color:var(--navy-deep);font-weight:600}
-  table.pricing tr:last-child td{border-bottom:0}
-  table.pricing td.amount{font-family:var(--serif-num);font-weight:700;font-variant-numeric:tabular-nums}
-  .compare{margin-top:1.25rem;color:var(--ink-soft);font-size:.92rem}
+  .pricing-wrap{max-width:52rem}
+  table.pricing{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--panel-line);border-radius:var(--radius);overflow:hidden}
+  table.pricing th,table.pricing td{text-align:left;padding:1rem 1.2rem;border-bottom:1px solid rgba(102,140,255,.1);font-size:.96rem}
+  table.pricing thead th{background:rgba(102,140,255,.08);color:var(--cyan);font-family:var(--display);font-weight:600;letter-spacing:.03em}
+  table.pricing tbody tr:last-child td{border-bottom:0}
+  table.pricing tbody tr:hover td{background:rgba(102,140,255,.05)}
+  td.amount{font-family:var(--display);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .compare{margin-top:1.3rem;color:var(--ink-soft);font-size:.92rem}
+  .compare b{color:var(--ink)}
 
   /* trust */
-  .trust-grid{display:grid;gap:1.5rem;grid-template-columns:repeat(3,1fr)}
-  @media (max-width:48rem){.trust-grid{grid-template-columns:1fr}}
-  .trust-grid h3{font-size:1.02rem;margin-bottom:.4rem}
+  .trust-grid{display:grid;gap:1.3rem;grid-template-columns:repeat(3,1fr)}
+  @media(max-width:52rem){.trust-grid{grid-template-columns:1fr}}
+  .trust-grid h3{font-size:1.05rem;margin-bottom:.5rem}
   .trust-grid p{color:var(--ink-soft);font-size:.92rem}
 
   /* faq */
-  .faq{max-width:44rem}
-  details{border-bottom:1px solid var(--line);padding:1.1rem 0}
-  details summary{
-    cursor:pointer;font-weight:600;font-size:1.02rem;list-style:none;
-    display:flex;justify-content:space-between;align-items:center;gap:1rem;
-  }
-  details summary::-webkit-details-marker{display:none}
-  details summary::after{content:"+";font-size:1.3rem;color:var(--navy);flex-shrink:0}
-  details[open] summary::after{content:"–"}
-  details p{color:var(--ink-soft);margin-top:.7rem;font-size:.95rem}
+  .faq{max-width:48rem;display:grid;gap:.8rem}
+  .faq details{border:1px solid var(--panel-line);border-radius:14px;background:var(--panel);overflow:hidden}
+  .faq summary{cursor:pointer;list-style:none;font-family:var(--display);font-weight:600;font-size:1.02rem;padding:1.1rem 1.3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--cyan);font-size:1.4rem;font-weight:400;flex:none;transition:transform .25s ease}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq .a{padding:0 1.3rem 1.2rem;color:var(--ink-soft);font-size:.95rem}
 
   /* contact */
   .contact-card{
-    background:var(--navy);color:#fff;border-radius:calc(var(--radius) + 6px);
-    padding:clamp(2rem,5vw,3rem);text-align:center;
+    position:relative;text-align:center;border-radius:26px;padding:clamp(2.4rem,6vw,4rem);overflow:hidden;
+    background:radial-gradient(60% 120% at 50% 0%,rgba(59,130,246,.28),transparent 68%),linear-gradient(180deg,var(--panel-2),var(--bg-2));
+    border:1px solid var(--panel-line);
   }
-  .contact-card h2{font-size:clamp(1.6rem,3.4vw,2.2rem);color:#fff}
-  .contact-card p{color:#cfd9e8;margin-top:.75rem;max-width:34ch;margin-inline:auto}
-  .contact-card .btn-primary{background:#fff;color:var(--navy);margin-top:1.6rem}
-  .contact-card .btn-primary:hover{background:var(--navy-tint)}
+  .contact-card h2{font-size:clamp(1.7rem,3.8vw,2.5rem);margin-bottom:.9rem}
+  .contact-card p{color:var(--ink-soft);max-width:46ch;margin:0 auto 2rem}
+  .contact-card .btn{font-size:1rem;padding:.95rem 1.8rem}
 
-  footer.site{padding:2.5rem 0;color:var(--ink-faint);font-size:.85rem}
-  .foot-row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
-  footer.site a{color:var(--ink-soft)}
-  footer.site a:hover{color:var(--navy)}
+  /* footer */
+  footer.site{border-top:1px solid rgba(102,140,255,.1);padding:3rem 0;color:var(--ink-faint);font-size:.88rem}
+  .foot-row{display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:space-between;align-items:center}
+  footer.site a{color:var(--ink-soft);text-decoration:none}
+  footer.site a:hover{color:var(--cyan)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+    .reveal{opacity:1;transform:none}
+    .card3d,.g-inner,.zero-card{transform:none !important}
+  }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
+<!-- reusable logo mark -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b9dff"/><stop offset="1" stop-color="#2f6bff"/>
+    </linearGradient>
+    <symbol id="freemark" viewBox="0 0 40 40">
+      <rect x="4" y="7" width="27" height="21" rx="3.5" fill="none" stroke="url(#lg)" stroke-width="2.4"/>
+      <line x1="4" y1="13" x2="31" y2="13" stroke="url(#lg)" stroke-width="2"/>
+      <circle cx="8" cy="10" r="1.1" fill="#7fd0ff"/><circle cx="11.5" cy="10" r="1.1" fill="#7fd0ff"/><circle cx="15" cy="10" r="1.1" fill="#7fd0ff"/>
+      <rect x="8" y="17" width="8" height="7" rx="1.4" fill="url(#lg)"/>
+      <line x1="19" y1="18.5" x2="27" y2="18.5" stroke="#7fd0ff" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="19" y1="22.5" x2="24" y2="22.5" stroke="#7fd0ff" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M24 22 L36 34 L30.5 39.5 L18.5 27.5 Z" fill="#2f6bff" stroke="#05060f" stroke-width="1.2"/>
+      <circle cx="22.4" cy="25.4" r="1.5" fill="#05060f"/>
+      <text x="30.5" y="34.5" font-family="Space Grotesk,sans-serif" font-size="5.4" font-weight="700" fill="#eaf0ff" text-anchor="middle" transform="rotate(45 30.5 33)">FREE</text>
+    </symbol>
+  </defs>
+</svg>
+
 <header class="site">
   <nav class="nav wrap" aria-label="Primary">
-    <a class="brand" href="#top">FREE<span>.</span></a>
+    <a class="brand" href="#top" aria-label="FREE — home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#freemark"/></svg>
+      <span class="word"><b>free</b><span>-websites</span></span>
+    </a>
     <ul class="nav-links">
       <li><a href="#how">How it works</a></li>
       <li><a href="#gallery">Designs</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="nav-cta" href="#contact">Get your free site</a>
+    <a class="btn btn-primary" href="#contact">Get your free site</a>
   </nav>
 </header>
 
 <main id="main">
 
-  <section class="hero" id="top">
+  <!-- HERO -->
+  <section class="hero" id="top" aria-label="Introduction">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="hero-fallback" aria-hidden="true"></div>
     <div class="wrap hero-grid">
-      <div>
-        <span class="kicker">Free website builds</span>
-        <h1>We build your website. It costs you <strong>nothing</strong>.</h1>
-        <p class="lede">A proper, professionally designed site for your business — built free, in whichever style suits you. Once it’s live, you pay one flat £5 a month to keep it hosted. No build fees, no contracts, no surprise invoices.</p>
+      <div class="hero-copy">
+        <span class="badge"><span class="dot" aria-hidden="true"></span>Design-studio websites · built for £0</span>
+        <h1>We build your website in <span class="grad">3D-grade design</span>. It costs you nothing.</h1>
+        <p class="lede">A proper, professionally designed site for your business — built free, in whichever style suits you. Once it's live, you pay one flat £5 a month to keep it hosted. No build fees, no contracts, no surprise invoices.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#contact">Get your free site</a>
-          <a class="btn btn-ghost" href="#gallery">See the designs</a>
+          <a class="btn btn-ghost" href="#gallery">Explore the designs
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="s"><b>£0</b><span>Build cost</span></div>
+          <div class="s"><b>£5/mo</b><span>Flat hosting</span></div>
+          <div class="s"><b>12</b><span>Live designs</span></div>
         </div>
       </div>
-      <div class="price-card">
-        <div class="zero">£0</div>
-        <p class="zero-label">to design and build your website</p>
-        <hr>
-        <p class="then">then just</p>
-        <p class="fivepm">£5<small>/month hosting</small></p>
+      <div class="zero-stage">
+        <div class="zero-card" id="zeroCard">
+          <span class="glare" aria-hidden="true"></span>
+          <p class="zero-tag">to design &amp; build</p>
+          <div class="zero-num">£0</div>
+          <p class="zero-sub">a complete, custom website for your business</p>
+          <hr>
+          <p class="zero-then">then just</p>
+          <p class="zero-five">£5<small> /month hosting</small></p>
+        </div>
       </div>
     </div>
+    <p class="scroll-hint" aria-hidden="true">Scroll</p>
   </section>
 
+  <!-- HOW IT WORKS -->
   <section id="how">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="kicker">How it works</span>
-        <h2>3 steps. You do the first one.</h2>
-        <p>We handle the design, the build and the deployment — you don’t need to touch a line of code or a hosting dashboard.</p>
+        <h2>Three steps. You only do the first.</h2>
+        <p>We handle the design, the build and the deployment — you never touch a line of code or a hosting dashboard.</p>
       </div>
       <div class="steps">
-        <div class="step">
+        <article class="card3d step reveal">
+          <span class="glare" aria-hidden="true"></span>
           <span class="n">01</span>
           <h3>Tell us about your business</h3>
-          <p>A short chat about what you do, who you’re for, and which of our styles feels right — or let us suggest one.</p>
-        </div>
-        <div class="step">
+          <p>A short chat about what you do, who you're for, and which of our styles feels right — or let us suggest one for you.</p>
+        </article>
+        <article class="card3d step reveal">
+          <span class="glare" aria-hidden="true"></span>
           <span class="n">02</span>
           <h3>We design and build it — free</h3>
           <p>Your site is built properly, in one of our 12 styles or something bespoke. No cost, no obligation to continue.</p>
-        </div>
-        <div class="step">
+        </article>
+        <article class="card3d step reveal">
+          <span class="glare" aria-hidden="true"></span>
           <span class="n">03</span>
           <h3>We deploy it, live in days</h3>
-          <p>Your site goes live on the same global network these pages run on — free SSL, fast everywhere, and any future changes are included in your £5/month.</p>
-        </div>
+          <p>Your site goes live on the same global edge network these pages run on — free SSL, fast everywhere, and future changes included in your £5/month.</p>
+        </article>
       </div>
+      <p class="deploy-note reveal"><strong>How deployment works:</strong> we publish your site to Cloudflare's global network — replicated to servers worldwide so it loads in milliseconds, secured with free SSL, with no build fees and updates rolled out for you. This very page is deployed through the exact same pipeline.</p>
     </div>
   </section>
 
+  <!-- GALLERY -->
   <section id="gallery">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="kicker">12 real designs</span>
-        <h2>Every one of these is a working site. Pick a favourite — yours is free.</h2>
-        <p>We built 12 completely different designs to prove the point: whatever look suits your business, we can build it. Preview one below, or open it full-screen.</p>
+        <h2>Twelve ways we could build yours.</h2>
+        <p>We built 12 completely different, fully working sites to prove the point: whatever look suits your business, we can build it.</p>
       </div>
-      <p class="gallery-note">Swatches show each design’s actual colour palette. Click “Preview” to load the real page inline, or open it full-screen in a new tab.</p>
-
+      <p class="gallery-lead reveal"><b>Every one of these is a real, working site.</b> Tilt a card, preview it live inline, or open it full-screen — then pick a favourite. Yours is free.</p>
       <ul class="gallery" id="gallery-list"></ul>
     </div>
   </section>
 
+  <!-- PRICING -->
   <section id="pricing">
-    <div class="wrap">
-      <div class="section-head">
+    <div class="wrap pricing-wrap">
+      <div class="section-head reveal">
         <span class="kicker">Pricing</span>
         <h2>Everything, in one table.</h2>
-        <p>No asterisks, no “starting from”, no setup fee buried in the small print. This is the whole price list.</p>
+        <p>No asterisks, no "starting from", no setup fee buried in the small print. This is the whole price list.</p>
       </div>
-      <table class="pricing">
-        <thead>
-          <tr><th>What</th><th>Cost</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Website design &amp; build</td><td class="amount">£0</td></tr>
-          <tr><td>Hosting, once you’re live</td><td class="amount">£5 / month</td></tr>
-          <tr><td>Custom domain — .co.uk or .uk</td><td class="amount">from £2 / month</td></tr>
-          <tr><td>Custom domain — .com, .org or .net</td><td class="amount">from £3 / month</td></tr>
-          <tr><td>Other domain endings</td><td class="amount">quoted per TLD</td></tr>
-        </tbody>
-      </table>
-      <p class="compare">A custom domain is entirely optional — your site works perfectly well on the free address we give you. £5/month hosting undercuts typical site builders (commonly £10–£30/month) by 50–80%.</p>
+      <div class="reveal">
+        <table class="pricing">
+          <thead><tr><th scope="col">What</th><th scope="col">Cost</th></tr></thead>
+          <tbody>
+            <tr><td>Website design &amp; build</td><td class="amount">£0</td></tr>
+            <tr><td>Hosting, once you're live</td><td class="amount">£5 / month</td></tr>
+            <tr><td>Custom domain — .co.uk or .uk</td><td class="amount">from £2 / month</td></tr>
+            <tr><td>Custom domain — .com, .org or .net</td><td class="amount">from £3 / month</td></tr>
+            <tr><td>Other domain endings</td><td class="amount">quoted per TLD</td></tr>
+          </tbody>
+        </table>
+        <p class="compare">A custom domain is entirely optional — your site works perfectly well on the free address we give you. <b>£5/month hosting undercuts typical site builders (commonly £10–£30/month) by 50–80%.</b></p>
+      </div>
     </div>
   </section>
 
+  <!-- TRUST -->
   <section id="trust">
     <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">What’s the catch?</span>
-        <h2>Genuinely, there isn’t one.</h2>
+      <div class="section-head reveal">
+        <span class="kicker">What's the catch?</span>
+        <h2>Genuinely, there isn't one.</h2>
       </div>
       <div class="trust-grid">
-        <div>
+        <div class="card3d reveal">
+          <span class="glare" aria-hidden="true"></span>
           <h3>Why is the build free?</h3>
           <p>Our hosting infrastructure costs us almost nothing to run at scale, so we make our margin on the £5/month rather than on the build. The build being free is simply good business, not a loss leader.</p>
         </div>
-        <div>
+        <div class="card3d reveal">
+          <span class="glare" aria-hidden="true"></span>
           <h3>Is my site actually mine?</h3>
-          <p>Yes. If you register a custom domain with us, it’s registered in your name. You can leave at any time and take your content with you.</p>
+          <p>Yes. If you register a custom domain with us, it's registered in your name. You can leave at any time and take your content with you.</p>
         </div>
-        <div>
+        <div class="card3d reveal">
+          <span class="glare" aria-hidden="true"></span>
           <h3>What if I need changes?</h3>
           <p>Reasonable updates to your live site are included in your £5/month — just get in touch and tell us what needs changing.</p>
         </div>
@@ -331,46 +481,49 @@
     </div>
   </section>
 
+  <!-- FAQ -->
   <section id="faq">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="kicker">Questions</span>
         <h2>Frequently asked</h2>
       </div>
-      <div class="faq">
+      <div class="faq reveal">
         <details>
           <summary>What do I actually pay?</summary>
-          <p>Nothing to have your site designed and built. Once it’s live, £5 a month covers hosting, security (SSL) and reasonable updates. A custom domain is optional, from £2/month.</p>
+          <p class="a">Nothing to have your site designed and built. Once it's live, £5 a month covers hosting, security (SSL) and reasonable updates. A custom domain is optional, from £2/month.</p>
         </details>
         <details>
           <summary>How long does it take to go live?</summary>
-          <p>Most sites are designed, built and deployed within a few days of our first conversation, depending on how much content you can give us.</p>
+          <p class="a">Most sites are designed, built and deployed within a few days of our first conversation, depending on how much content you can give us.</p>
         </details>
         <details>
           <summary>Can I get changes made after launch?</summary>
-          <p>Yes — reasonable content and design updates are included in your £5/month hosting. Just let us know what you’d like changed.</p>
+          <p class="a">Yes — reasonable content and design updates are included in your £5/month hosting. Just let us know what you'd like changed.</p>
         </details>
         <details>
           <summary>What about my own domain name?</summary>
-          <p>Optional. We can register one for you (from £2/month depending on the ending) or point an existing domain you own at your new site.</p>
+          <p class="a">Optional. We can register one for you (from £2/month depending on the ending) or point an existing domain you own at your new site.</p>
         </details>
         <details>
           <summary>What if I want to cancel?</summary>
-          <p>Cancel your hosting whenever you like. If you registered a domain through us, it’s yours — we’ll help you transfer it out.</p>
+          <p class="a">Cancel your hosting whenever you like. If you registered a domain through us, it's yours — we'll help you transfer it out.</p>
         </details>
         <details>
           <summary>Do I own my website?</summary>
-          <p>Yes. It’s built for your business, not licensed to you — there’s no vendor lock-in beyond the hosting itself.</p>
+          <p class="a">Yes. It's built for your business, not licensed to you — there's no vendor lock-in beyond the hosting itself.</p>
         </details>
       </div>
     </div>
   </section>
 
+  <!-- CONTACT -->
   <section id="contact">
     <div class="wrap">
-      <div class="contact-card">
-        <h2>Ready for a website that costs you nothing to build?</h2>
-        <p>Tell us about your business and we’ll get started — no cost, no obligation.</p>
+      <div class="contact-card reveal">
+        <span class="kicker" style="justify-content:center">Get started</span>
+        <h2>Ready for a website that costs nothing to build?</h2>
+        <p>Tell us about your business and we'll get started — no cost, no obligation.</p>
         <!-- placeholder inbox: replace with the operator's real address before launch -->
         <a class="btn btn-primary" href="mailto:hello@getfree.example?subject=Free%20website%20enquiry">Email hello@getfree.example</a>
       </div>
@@ -381,13 +534,23 @@
 
 <footer class="site">
   <div class="wrap foot-row">
-    <span>FREE — websites for £0, hosting £5/month.</span>
+    <a class="brand" href="#top" aria-label="FREE — home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#freemark"/></svg>
+      <span class="word"><b>free</b><span>-websites</span></span>
+    </a>
+    <span>Websites for £0, hosting £5/month.</span>
     <a href="https://free-prototypes.pages.dev/" target="_blank" rel="noopener">See all 12 designs ↗</a>
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var finePointer = window.matchMedia('(pointer:fine)').matches;
+
+  /* ---------- gallery ---------- */
   var prototypes = [
     {n:"01",slug:"01-lumina-glass",name:"Lumina Glass",desc:"Frosted glassmorphism over an aurora gradient — the polished SaaS look.",tag:"Glassmorphism · light",bg:"linear-gradient(135deg,#f4f1ff,#eaf6ff)",fg:"#4c3bcf",colors:["#6d5ae6","#8ed0ff","#a7f0d1"]},
     {n:"02",slug:"02-brutalist-forge",name:"Brutalist Forge",desc:"Thick borders, hard shadows, clashing colour and oversized raw type.",tag:"Neo-brutalism · loud",bg:"#FFF6E8",fg:"#111111",colors:["#FFD60A","#FF5D8F","#3A86FF"]},
@@ -402,59 +565,192 @@
     {n:"11",slug:"11-paper-collage",name:"Paper Collage",desc:"Torn edges, tape, stickers and craft textures — handmade and warm.",tag:"Collage · tactile",bg:"#FBF5E8",fg:"#33291B",colors:["#C29A66","#C93A20","#1D6B60"]},
     {n:"12",slug:"12-liquid-chrome",name:"Liquid Chrome",desc:"Y2K liquid metal: chrome text, SVG-filter goo and holographic sheen.",tag:"Y2K · extreme",bg:"#05060a",fg:"#eef1f7",colors:["#a0e9ff","#ffb3f0","#c9b3ff"]}
   ];
-
   var base = "https://free-prototypes.pages.dev/";
   var list = document.getElementById("gallery-list");
   var frag = document.createDocumentFragment();
-
   prototypes.forEach(function(p){
     var url = base + p.slug + "/";
     var li = document.createElement("li");
-    li.className = "card";
-
-    var swatchesHtml = p.colors.map(function(c){
-      return '<span class="swatch" style="background:'+c+'"></span>';
-    }).join("");
-
+    li.className = "g-card";
+    var swatches = p.colors.map(function(c){return '<span class="swatch" style="background:'+c+'"></span>';}).join("");
     li.innerHTML =
-      '<div class="poster" style="--pbg:'+p.bg+';--pfg:'+p.fg+'">'+
-        '<div class="swatches">'+swatchesHtml+'</div>'+
-        '<span class="num">'+p.n+'</span>'+
-        '<div class="poster-inner">'+
-          '<div class="pname">'+p.name+'</div>'+
-          '<div class="ptag">'+p.tag+'</div>'+
+      '<div class="g-inner">'+
+        '<div class="poster" style="--pbg:'+p.bg+';--pfg:'+p.fg+'">'+
+          '<div class="swatches">'+swatches+'</div>'+
+          '<span class="num">'+p.n+'</span>'+
+          '<div><div class="pname">'+p.name+'</div><div class="ptag">'+p.tag+'</div></div>'+
+          '<button type="button" class="preview-btn" data-url="'+url+'" aria-label="Preview '+p.name+' live inline"><span class="pill">Preview live ↻</span></button>'+
         '</div>'+
-        '<button type="button" class="preview-btn" data-url="'+url+'" aria-label="Preview '+p.name+' live">'+
-          '<span class="pill">Preview live ↻</span>'+
-        '</button>'+
-      '</div>'+
-      '<div class="card-body">'+
-        '<p>'+p.desc+'</p>'+
-        '<div class="card-links">'+
-          '<a href="'+url+'" target="_blank" rel="noopener">Open full page ↗</a>'+
+        '<div class="g-body">'+
+          '<p>'+p.desc+'</p>'+
+          '<div class="g-links"><a href="'+url+'" target="_blank" rel="noopener">Open full page ↗</a></div>'+
         '</div>'+
       '</div>';
-
     frag.appendChild(li);
   });
   list.appendChild(frag);
 
   list.addEventListener("click", function(e){
     var btn = e.target.closest(".preview-btn");
-    if (!btn) return;
+    if(!btn) return;
     var poster = btn.closest(".poster");
-    var url = btn.getAttribute("data-url");
     var iframe = document.createElement("iframe");
     iframe.className = "poster-frame";
-    iframe.src = url;
+    iframe.src = btn.getAttribute("data-url");
     iframe.loading = "lazy";
     iframe.title = poster.querySelector(".pname").textContent + " — live preview";
-    iframe.setAttribute("tabindex", "0");
+    iframe.setAttribute("tabindex","0");
     poster.innerHTML = "";
     poster.appendChild(iframe);
   });
+
+  /* ---------- scroll reveal ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if(reduce || !("IntersectionObserver" in window)){
+    reveals.forEach(function(el){el.classList.add("in");});
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    },{threshold:.14});
+    reveals.forEach(function(el){io.observe(el);});
+  }
+
+  /* ---------- 3D tilt on cards ---------- */
+  if(finePointer && !reduce){
+    var tilters = document.querySelectorAll(".card3d, .g-inner, #zeroCard");
+    tilters.forEach(function(el){
+      var max = el.id === "zeroCard" ? 9 : 7;
+      el.addEventListener("pointermove", function(e){
+        var r = el.getBoundingClientRect();
+        var px = (e.clientX - r.left)/r.width, py = (e.clientY - r.top)/r.height;
+        el.style.transform = "rotateY("+((px-.5)*max*2).toFixed(2)+"deg) rotateX("+((.5-py)*max*2).toFixed(2)+"deg)";
+        var glare = el.querySelector(".glare");
+        if(glare){ glare.style.setProperty("--gx",(px*100).toFixed(1)+"%"); glare.style.setProperty("--gy",(py*100).toFixed(1)+"%"); }
+      });
+      el.addEventListener("pointerleave", function(){ el.style.transform = ""; });
+    });
+  }
+
+  /* ---------- Three.js hero scene ---------- */
+  var canvas = document.getElementById("scene");
+  function noWebGL(){ document.body.classList.add("no-webgl"); }
+  if(typeof THREE === "undefined"){ noWebGL(); return; }
+  var testGL;
+  try{ var tc = document.createElement("canvas"); testGL = tc.getContext("webgl") || tc.getContext("experimental-webgl"); }catch(e){ testGL = null; }
+  if(!testGL){ noWebGL(); return; }
+
+  var renderer;
+  try{ renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true}); }
+  catch(e){ noWebGL(); return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  var scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x05060f, 0.05);
+  var camera = new THREE.PerspectiveCamera(52, 1, 0.1, 100);
+  camera.position.set(0, 0, 10);
+
+  scene.add(new THREE.AmbientLight(0x4a6cff, 0.5));
+  var key = new THREE.PointLight(0x7fd0ff, 2.2, 60); key.position.set(6, 5, 8); scene.add(key);
+  var rim = new THREE.PointLight(0x3b6bff, 2.6, 60); rim.position.set(-7, -4, 5); scene.add(rim);
+  var fill = new THREE.PointLight(0xa9c7ff, 1.1, 40); fill.position.set(0, 6, -4); scene.add(fill);
+
+  var group = new THREE.Group(); scene.add(group);
+
+  /* faceted crystal core (icosahedron) + wireframe shell */
+  var core = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.85, 0),
+    new THREE.MeshStandardMaterial({color:0x2547a0, metalness:0.86, roughness:0.22, emissive:0x0c1e52, emissiveIntensity:0.65, flatShading:true})
+  );
+  group.add(core);
+  var shell = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(2.55, 1),
+    new THREE.MeshBasicMaterial({color:0x7fb2ff, wireframe:true, transparent:true, opacity:0.14})
+  );
+  group.add(shell);
+
+  /* orbiting glass "website panels" — thin lit boxes with glowing edges */
+  var panels = [];
+  var panelGeo = new THREE.BoxGeometry(1.35, 0.92, 0.05);
+  var edgeGeo = new THREE.EdgesGeometry(panelGeo);
+  for(var i=0;i<7;i++){
+    var pivot = new THREE.Group();
+    pivot.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, (Math.random()-0.5)*0.8);
+    var panel = new THREE.Mesh(panelGeo, new THREE.MeshStandardMaterial({
+      color:0x0e1a3e, metalness:0.5, roughness:0.35, emissive:0x14337a, emissiveIntensity:0.5,
+      transparent:true, opacity:0.9
+    }));
+    var edges = new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({color:0x7fd0ff, transparent:true, opacity:0.7}));
+    panel.add(edges);
+    var radius = 3.7 + Math.random()*1.9;
+    panel.position.x = radius;
+    panel.rotation.y = Math.PI/2;
+    pivot.add(panel);
+    group.add(pivot);
+    panels.push({pivot:pivot, panel:panel, speed:0.12+Math.random()*0.26, spin:0.2+Math.random()*0.7});
+  }
+
+  /* starfield */
+  var starCount = 1100;
+  var pos = new Float32Array(starCount*3);
+  for(var s=0;s<starCount;s++){
+    pos[s*3]=(Math.random()-0.5)*70; pos[s*3+1]=(Math.random()-0.5)*46; pos[s*3+2]=-10-Math.random()*46;
+  }
+  var starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute("position", new THREE.BufferAttribute(pos,3));
+  var stars = new THREE.Points(starGeo, new THREE.PointsMaterial({color:0xcfe0ff, size:0.06, sizeAttenuation:true, transparent:true, opacity:0.85}));
+  scene.add(stars);
+
+  var mouseX=0, mouseY=0, targetX=0, targetY=0, scrollT=0;
+  window.addEventListener("pointermove", function(e){
+    targetX = (e.clientX/window.innerWidth)*2-1;
+    targetY = (e.clientY/window.innerHeight)*2-1;
+  }, {passive:true});
+  window.addEventListener("scroll", function(){
+    scrollT = window.scrollY/Math.max(1, document.documentElement.scrollHeight-window.innerHeight);
+  }, {passive:true});
+
+  function resize(){
+    var host = canvas.parentElement;
+    var w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h;
+    camera.setViewOffset(w, h, w>960 ? -w*0.2 : 0, 0, w, h);
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  var heroVisible = true;
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(en){ heroVisible = en[0].isIntersecting; }).observe(canvas.parentElement);
+  }
+  var clock = new THREE.Clock();
+
+  function render(){
+    var dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    mouseX += (targetX-mouseX)*0.05;
+    mouseY += (targetY-mouseY)*0.05;
+    if(!reduce){
+      core.rotation.x += dt*0.18; core.rotation.y += dt*0.26;
+      shell.rotation.y -= dt*0.06; shell.rotation.x += dt*0.03;
+      panels.forEach(function(p){ p.pivot.rotation.y += dt*p.speed; p.panel.rotation.x += dt*p.spin*0.2; });
+      stars.rotation.z += dt*0.008;
+      group.position.y = Math.sin(t*0.6)*0.16;
+    }
+    group.rotation.y += ((mouseX*0.5 + scrollT*Math.PI*1.1) - group.rotation.y)*0.06;
+    group.rotation.x += ((mouseY*0.3) - group.rotation.x)*0.06;
+    camera.position.x += (mouseX*0.7 - camera.position.x)*0.04;
+    camera.position.y += (-mouseY*0.45 - camera.position.y)*0.04;
+    camera.lookAt(0,0,0);
+    renderer.render(scene, camera);
+  }
+
+  if(reduce){
+    render(); // one static frame
+  } else {
+    (function loop(){ requestAnimationFrame(loop); if(heroVisible) render(); })();
+  }
 })();
 </script>
-
 </body>
 </html>
