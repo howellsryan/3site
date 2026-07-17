@@ -1,0 +1,12 @@
+{
+  "slug": "3site",
+  "displayName": "3site",
+  "createdAt": "2026-07-17T17:45:10.265Z",
+  "pagesProject": "3site",
+  "customDomains": ["3site.co.uk"],
+  "billing": {
+    "hostingMonthlyGBP": 0,
+    "domainMonthlyGBP": null,
+    "notes": "Not a customer — this is the 3site business's own marketing site."
+  }
+}

@@ -16,7 +16,7 @@ import { spawnSync } from "node:child_process";
 import { assertSlug, ensurePagesProject, fail } from "./cf.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const PROTOTYPES_PROJECT = process.env.PROTOTYPES_PROJECT || "free-prototypes";
+const PROTOTYPES_PROJECT = process.env.PROTOTYPES_PROJECT || "3site-prototypes";
 
 const arg = process.argv[2];
 if (!arg) {

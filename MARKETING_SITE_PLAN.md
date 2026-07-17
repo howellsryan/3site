@@ -1,7 +1,7 @@
-# Plan — Build the FREE Marketing Site
+# Plan — Build the 3site Marketing Site
 
 *Instructions for the implementing agent. This is the production marketing
-site for the FREE business itself: the page a prospective customer lands on,
+site for the 3site business itself: the page a prospective customer lands on,
 learns the offer is genuinely £0, browses the twelve prototype designs as
 proof, and gets in touch.*
 
@@ -13,7 +13,7 @@ Build and deploy one distinctive, production-quality static marketing site that:
 
 1. **Sells the offer**: website build = **£0**, hosting = **£5/month flat**,
    optional custom domain at a small monthly markup (see `BUSINESS_PLAN.md`
-   price card). "FREE" is the headline message — lead with it everywhere.
+   price card). "3site" is the headline message — lead with it everywhere.
 2. **Uses the 12 prototypes as the proof and the product**: they are live,
    radically different designs a customer can open, play with, and choose
    from ("pick a style, we build yours in it — free").
@@ -42,22 +42,20 @@ so the existing tooling and CI work with zero changes:
 
 ```bash
 # 1. Scaffold
-node scripts/new-site.mjs free --name "FREE"
-# If the Pages project name "free" is taken on first deploy, use the slug
-# "getfree" (or "free-websites") instead — same steps throughout.
+node scripts/new-site.mjs 3site --name "3site"
 
-# 2. Build the site in sites/free/public/  (single index.html, inline CSS/JS)
+# 2. Build the site in sites/3site/public/  (single index.html, inline CSS/JS)
 
-# 3. First deploy — creates the Pages project, goes live at https://free.pages.dev
-node scripts/deploy-site.mjs free
+# 3. First deploy — creates the Pages project, goes live at https://3site.pages.dev
+node scripts/deploy-site.mjs 3site
 
 # 4. Deploy the prototype gallery too, so the showcase links resolve:
-node scripts/deploy-site.mjs --prototypes   # → https://free-prototypes.pages.dev
+node scripts/deploy-site.mjs --prototypes   # → https://3site-prototypes.pages.dev
 ```
 
-After that, any push to `main` touching `sites/free/**` or `prototypes/**`
+After that, any push to `main` touching `sites/3site/**` or `prototypes/**`
 redeploys automatically via `.github/workflows/deploy-sites.yml`. Record the
-site in `sites/free/site.config.json` (hosting £0 — it's our own). A custom
+site in `sites/3site/site.config.json` (hosting £0 — it's our own). A custom
 domain comes later via `scripts/provision-domain.mjs`; don't block on it —
 note the command in your handoff summary instead.
 
@@ -98,7 +96,7 @@ claim the site is live.
 3. **The style gallery — the centrepiece.** All 12 prototypes, presented as
    "twelve ways we could build yours". For each: name, number, one-line
    description, style tags (reuse the copy from `prototypes/index.html`),
-   and a **live link** to `https://free-prototypes.pages.dev/NN-slug/`
+   and a **live link** to `https://3site-prototypes.pages.dev/NN-slug/`
    (opens in a new tab). Presentation options, in order of preference:
    - **Live thumbnails**: lazy-loaded, `pointer-events:none`, scaled-down
      `<iframe>` previews that only load when scrolled into view **and** are
@@ -124,12 +122,12 @@ claim the site is live.
    backend exists — do not build a form that posts nowhere), restating the
    offer once more.
 8. **Footer** — pricing one-liner, link to the full prototype gallery
-   (`free-prototypes.pages.dev`).
+   (`3site-prototypes.pages.dev`).
 
 ## 6. Technical requirements
 
 - Static, single-file, zero-build: one `index.html` with inline CSS/JS in
-  `sites/free/public/`. CDN `<script>` tags allowed but likely unnecessary.
+  `sites/3site/public/`. CDN `<script>` tags allowed but likely unnecessary.
 - Responsive from 320 px to ultrawide; no horizontal scroll anywhere.
 - Fully keyboard-navigable; visible focus states; skip-link if nav is long.
 - `prefers-reduced-motion` honoured for every animation and any live iframe.
@@ -141,7 +139,7 @@ claim the site is live.
 
 ## 7. Acceptance checklist
 
-- [ ] Lives at `sites/free/public/index.html` with `site.config.json` filled in.
+- [ ] Lives at `sites/3site/public/index.html` with `site.config.json` filled in.
 - [ ] Headline communicates £0 build + £5/month within the first screen.
 - [ ] All 12 prototypes showcased with working live links; gallery deployed.
 - [ ] Deployment story ("live in days on Cloudflare, we handle everything")
@@ -149,8 +147,8 @@ claim the site is live.
 - [ ] Pricing matches `BUSINESS_PLAN.md` exactly; British English throughout.
 - [ ] Distinct from all 12 prototypes; reduced-motion, keyboard, responsive
       checks pass; `web-design-guidelines` review done.
-- [ ] Deployed via `node scripts/deploy-site.mjs free` (or deploy noted as
+- [ ] Deployed via `node scripts/deploy-site.mjs 3site` (or deploy noted as
       pending credentials), plus `--prototypes` for the gallery.
 - [ ] Committed to `claude/marketing-site-free-builder-a4alnp` with scoped
-      messages (e.g. `sites: add FREE marketing site (customer zero)`) and
+      messages (e.g. `sites: add 3site marketing site (customer zero)`) and
       pushed with `git push -u origin claude/marketing-site-free-builder-a4alnp`.
