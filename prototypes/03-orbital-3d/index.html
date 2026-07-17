@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbital — Free website builds in orbit. £5/month hosting.</title>
+<meta name="description" content="Orbital builds your website for £0 and keeps it in orbit for £5 a month flat. Custom domains at cost plus a small markup. A WebGL-powered studio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --space:#060714;
+    --panel:#0d0f22;
+    --panel-2:#12152e;
+    --star:#e8e9ff;
+    --dim:#a3a6c7;
+    --violet:#8b7cff;
+    --violet-deep:#5e4be0;
+    --gold:#ffc466;
+    --line:rgba(139,124,255,.22);
+    --display:"Unbounded",sans-serif;
+    --body:"Manrope",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--space);color:var(--star);font-family:var(--body);
+    line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--violet);color:#060714}
+  a{color:var(--violet)}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+  .wrap{width:min(1120px,92vw);margin-inline:auto}
+
+  h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.12;letter-spacing:-.01em}
+
+  .btn{
+    display:inline-block;font-family:var(--display);font-weight:700;font-size:.88rem;
+    padding:.9rem 1.7rem;border-radius:999px;text-decoration:none;cursor:pointer;
+    transition:transform .18s,box-shadow .18s,background .18s;letter-spacing:.02em;
+  }
+  .btn-solar{
+    background:linear-gradient(120deg,var(--gold),#ff9d5c);color:#1c1204;
+    box-shadow:0 0 28px -6px rgba(255,196,102,.55);
+  }
+  .btn-solar:hover{transform:translateY(-2px);box-shadow:0 0 40px -6px rgba(255,196,102,.75)}
+  .btn-void{
+    background:transparent;color:var(--star);border:1px solid var(--line);
+  }
+  .btn-void:hover{border-color:var(--violet);box-shadow:0 0 22px -8px var(--violet)}
+
+  /* ---------- nav ---------- */
+  header.site{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    background:linear-gradient(rgba(6,7,20,.85),rgba(6,7,20,.55) 70%,transparent);
+    backdrop-filter:blur(8px);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 0}
+  .logo{
+    font-family:var(--display);font-weight:900;font-size:1.15rem;letter-spacing:.08em;
+    color:var(--star);text-decoration:none;display:flex;align-items:center;gap:.55rem;
+  }
+  .logo .ring{
+    width:22px;height:22px;border-radius:50%;border:2px solid var(--violet);position:relative;flex:none;
+  }
+  .logo .ring::after{
+    content:"";position:absolute;width:6px;height:6px;border-radius:50%;
+    background:var(--gold);top:-3px;left:50%;transform:translateX(-50%);
+  }
+  .nav ul{display:flex;gap:1.8rem;list-style:none}
+  .nav ul a{color:var(--dim);text-decoration:none;font-weight:600;font-size:.9rem;transition:color .18s}
+  .nav ul a:hover{color:var(--star)}
+  @media(max-width:800px){.nav ul{display:none}}
+
+  /* ---------- hero + canvas ---------- */
+  .hero{
+    position:relative;min-height:100svh;display:flex;align-items:center;
+    padding:7rem 0 4rem;
+  }
+  #scene{
+    position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;
+  }
+  .hero .fallback{
+    position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(60vw 60vw at 72% 40%,rgba(139,124,255,.35),transparent 60%),
+      radial-gradient(38vw 38vw at 78% 46%,rgba(255,196,102,.18),transparent 55%),
+      radial-gradient(2px 2px at 15% 25%,#fff,transparent),
+      radial-gradient(1.5px 1.5px at 45% 70%,#fff,transparent),
+      radial-gradient(2px 2px at 85% 15%,#fff,transparent),
+      radial-gradient(1.5px 1.5px at 30% 85%,#fff,transparent),
+      var(--space);
+    display:none;
+  }
+  .no-webgl .fallback{display:block}
+  .hero-copy{position:relative;z-index:2;max-width:640px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.6rem;font-weight:700;font-size:.8rem;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+  h1{
+    font-size:clamp(2.1rem,5.6vw,4rem);font-weight:900;margin-bottom:1.4rem;
+  }
+  h1 .grad{
+    background:linear-gradient(100deg,var(--violet) 0%,#b9afff 50%,var(--gold) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lede{color:var(--dim);font-size:clamp(1rem,1.6vw,1.15rem);max-width:50ch;margin-bottom:2.2rem}
+  .hero .cta-row{display:flex;gap:1rem;flex-wrap:wrap}
+  .hero .orbit-stats{
+    display:flex;gap:2.2rem;margin-top:3rem;flex-wrap:wrap;
+  }
+  .orbit-stats .stat b{font-family:var(--display);font-size:1.35rem;display:block;color:var(--star)}
+  .orbit-stats .stat span{font-size:.8rem;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+  .scroll-hint{
+    position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;
+    color:var(--dim);font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+  /* ---------- sections ---------- */
+  section{padding:5.5rem 0;position:relative}
+  .kicker{
+    font-weight:700;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:1rem;
+  }
+  h2{font-size:clamp(1.6rem,3.6vw,2.5rem);margin-bottom:1rem;max-width:22ch}
+  .section-head p{color:var(--dim);max-width:56ch}
+
+  /* mission (features) */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem}
+  .module{
+    background:linear-gradient(160deg,var(--panel),var(--panel-2));
+    border:1px solid var(--line);border-radius:18px;padding:1.8rem 1.6rem;
+    position:relative;overflow:hidden;transition:transform .22s,border-color .22s;
+  }
+  .module:hover{transform:translateY(-5px);border-color:rgba(139,124,255,.5)}
+  .module::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--violet),transparent);
+    opacity:.6;
+  }
+  .module .glyph{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(139,124,255,.12);border:1px solid var(--line);margin-bottom:1.2rem;
+  }
+  .module h3{font-size:1rem;font-weight:700;margin-bottom:.6rem}
+  .module p{color:var(--dim);font-size:.94rem}
+  @media(max-width:940px){.grid-3{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.grid-3{grid-template-columns:1fr}}
+
+  /* flight plan (how it works) */
+  .flight{margin-top:3rem;display:grid;gap:0}
+  .leg{
+    display:grid;grid-template-columns:72px 1fr;gap:1.4rem;padding:1.6rem 0;
+    border-top:1px solid var(--line);align-items:start;
+  }
+  .leg:last-child{border-bottom:1px solid var(--line)}
+  .leg .no{
+    font-family:var(--display);font-weight:900;font-size:1rem;color:var(--gold);
+    padding-top:.2rem;
+  }
+  .leg h3{font-size:1.05rem;margin-bottom:.4rem}
+  .leg p{color:var(--dim);font-size:.95rem;max-width:62ch}
+
+  /* pricing */
+  #pricing .orbits{
+    display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:1.4rem;margin-top:3rem;align-items:stretch;
+  }
+  .tier{
+    border-radius:20px;padding:2rem 1.7rem;display:flex;flex-direction:column;
+    background:linear-gradient(165deg,var(--panel),var(--panel-2));
+    border:1px solid var(--line);position:relative;
+  }
+  .tier.core{
+    border:1px solid rgba(255,196,102,.45);
+    box-shadow:0 0 60px -20px rgba(255,196,102,.35);
+  }
+  .tier .plan{font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  .tier.core .plan{color:var(--gold)}
+  .tier .amount{font-family:var(--display);font-weight:900;font-size:clamp(2.4rem,4.6vw,3.4rem);margin:.9rem 0 .2rem}
+  .tier .amount small{font-size:.95rem;font-weight:700;color:var(--dim)}
+  .tier .sub{color:var(--dim);font-size:.9rem;margin-bottom:1.5rem}
+  .tier ul{list-style:none;display:grid;gap:.65rem;margin-bottom:2rem;font-size:.93rem;color:#cdd0ea}
+  .tier ul li{padding-left:1.4rem;position:relative}
+  .tier ul li::before{
+    content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;
+    background:var(--violet);box-shadow:0 0 8px var(--violet);
+  }
+  .tier.core ul li::before{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+  .tier .btn{margin-top:auto;text-align:center}
+  .price-note{margin-top:1.8rem;color:var(--dim);font-size:.85rem;text-align:center}
+  @media(max-width:940px){#pricing .orbits{grid-template-columns:1fr;max-width:460px;margin-inline:auto}}
+
+  /* transmissions (testimonials) */
+  .tx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem}
+  .tx{
+    border:1px solid var(--line);border-radius:18px;padding:1.8rem 1.6rem;
+    background:linear-gradient(160deg,var(--panel),transparent);
+    display:flex;flex-direction:column;gap:1.3rem;
+  }
+  .tx .meta{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .tx blockquote{color:#d8daf2;font-size:.97rem}
+  .tx figcaption{margin-top:auto;font-weight:700;font-size:.9rem}
+  .tx figcaption span{display:block;font-weight:500;color:var(--dim);font-size:.82rem}
+  @media(max-width:940px){.tx-grid{grid-template-columns:1fr}}
+
+  /* FAQ */
+  .faq{max-width:780px;margin-top:2.6rem;display:grid;gap:.9rem}
+  .faq details{border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  .faq summary{
+    cursor:pointer;list-style:none;font-weight:700;font-size:.98rem;
+    padding:1.15rem 1.4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--gold);font-size:1.35rem;font-weight:400;flex:none;transition:transform .25s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq .a{padding:0 1.4rem 1.3rem;color:var(--dim);font-size:.94rem}
+
+  /* final CTA */
+  .launch{
+    text-align:center;border:1px solid var(--line);border-radius:24px;
+    padding:4rem clamp(1.4rem,5vw,4rem);position:relative;overflow:hidden;
+    background:
+      radial-gradient(50% 120% at 50% 0%,rgba(139,124,255,.18),transparent 70%),
+      linear-gradient(180deg,var(--panel),var(--space));
+  }
+  .launch h2{margin-inline:auto}
+  .launch p{color:var(--dim);max-width:46ch;margin:0 auto 2.2rem}
+
+  /* footer */
+  footer.site{border-top:1px solid var(--line);margin-top:5rem;padding:3rem 0 5rem;color:var(--dim);font-size:.9rem}
+  .foot{display:flex;flex-wrap:wrap;gap:2.5rem;justify-content:space-between}
+  .foot address{font-style:normal;line-height:1.9;margin-top:.7rem}
+  .foot ul{list-style:none;line-height:2.1}
+  .foot a{color:var(--dim);text-decoration:none}
+  .foot a:hover{color:var(--star)}
+  .legal{margin-top:2.4rem;padding-top:1.3rem;border-top:1px solid var(--line);font-size:.8rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between}
+
+  .gallery-badge{
+    position:fixed;bottom:14px;right:14px;z-index:70;
+    background:rgba(13,15,34,.9);border:1px solid var(--line);border-radius:999px;
+    color:var(--dim);font-size:.75rem;font-weight:600;text-decoration:none;
+    padding:.5rem .95rem;backdrop-filter:blur(6px);
+  }
+  .gallery-badge:hover{color:var(--star);border-color:var(--violet)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+    .reveal{opacity:1;transform:none}
+    .scroll-hint{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="logo" href="#top"><span class="ring" aria-hidden="true"></span>ORBITAL</a>
+    <ul>
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="#flight">Flight plan</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-solar" href="#launch">Launch for £0</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" aria-label="Introduction">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="fallback" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Mission control for small business websites</p>
+        <h1>Your website, <span class="grad">built for £0.</span> Kept in orbit for £5 a month.</h1>
+        <p class="lede">Orbital designs and builds your site for nothing, then keeps it flying on fast global infrastructure for a flat £5 a month. Custom domains at cost plus a small markup. No gravity-defying invoices.</p>
+        <div class="cta-row">
+          <a class="btn btn-solar" href="#launch">Begin launch sequence</a>
+          <a class="btn btn-void" href="#flight">View flight plan</a>
+        </div>
+        <div class="orbit-stats" role="list" aria-label="Key figures">
+          <div class="stat" role="listitem"><b>£0</b><span>Build cost</span></div>
+          <div class="stat" role="listitem"><b>£5/mo</b><span>Flat hosting</span></div>
+          <div class="stat" role="listitem"><b>~5 days</b><span>To launch</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="scroll-hint" aria-hidden="true">Scroll to explore</p>
+  </section>
+
+  <!-- MISSION / FEATURES -->
+  <section id="mission" class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">Mission systems</p>
+      <h2>Everything on board, nothing bolted on later</h2>
+      <p>We run hundreds of sites on edge infrastructure that costs pennies per site — which is exactly how the build can be free and the hosting can stay at £5.</p>
+    </div>
+    <div class="grid-3">
+      <article class="module reveal">
+        <div class="glyph" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b7cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z"/></svg></div>
+        <h3>Designed &amp; built free</h3>
+        <p>A designer builds your site around your business — pages, photos, copy polish. The invoice for this stage reads £0.00.</p>
+      </article>
+      <article class="module reveal">
+        <div class="glyph" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b7cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20a15.3 15.3 0 010-20z"/></svg></div>
+        <h3>Global edge hosting</h3>
+        <p>Your site is replicated to servers around the planet, so it loads in milliseconds whether visitors are in Truro or Tokyo.</p>
+      </article>
+      <article class="module reveal">
+        <div class="glyph" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b7cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Shielded by default</h3>
+        <p>SSL certificate, daily backups and security monitoring are all inside the £5. Nothing to configure, nothing extra to buy.</p>
+      </article>
+      <article class="module reveal">
+        <div class="glyph" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b7cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 11-14 0 7 7 0 0114 0z" opacity=".4"/><path d="M22 12a10 10 0 11-20 0 10 10 0 0120 0z" opacity=".2"/></svg></div>
+        <h3>Domains at cost + markup</h3>
+        <p>Want yourname.co.uk? We register it at cost plus a small markup, quote you the exact yearly price first, and register it in your name.</p>
+      </article>
+      <article class="module reveal">
+        <div class="glyph" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b7cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <h3>Course corrections included</h3>
+        <p>New opening hours, a fresh gallery, a price change — send a message and we adjust your orbit at no extra charge.</p>
+      </article>
+      <article class="module reveal">
+        <div class="glyph" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b7cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6M10 14L21 3"/></svg></div>
+        <h3>Eject any time</h3>
+        <p>No contract, no minimum term. Cancel and we hand over your content and re-point your domain wherever you choose.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FLIGHT PLAN -->
+  <section id="flight" class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">Flight plan</p>
+      <h2>From ground to orbit in four stages</h2>
+    </div>
+    <div class="flight reveal">
+      <div class="leg">
+        <span class="no" aria-hidden="true">T-04</span>
+        <div><h3>Briefing</h3><p>Tell us what your business does, who it serves, and share your logo and photos. Ten minutes by form or phone.</p></div>
+      </div>
+      <div class="leg">
+        <span class="no" aria-hidden="true">T-03</span>
+        <div><h3>Assembly</h3><p>We design and build your site — free — and send you a private preview link, usually within five working days.</p></div>
+      </div>
+      <div class="leg">
+        <span class="no" aria-hidden="true">T-02</span>
+        <div><h3>Systems check</h3><p>You request changes until everything is exactly right. Unlimited revisions before launch; we don't lift off until you say go.</p></div>
+      </div>
+      <div class="leg">
+        <span class="no" aria-hidden="true">T-01</span>
+        <div><h3>Launch</h3><p>We publish your site and connect your domain. Hosting starts at £5 a month from launch day — and only from launch day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">Pricing</p>
+      <h2>Three numbers. Zero fine print.</h2>
+      <p>The build is free because our economics work at £5 a month. We profit only if your site stays in orbit — which means only if you're happy.</p>
+    </div>
+    <div class="orbits">
+      <article class="tier reveal">
+        <p class="plan">Stage 1 · The build</p>
+        <p class="amount">£0</p>
+        <p class="sub">One-off. Genuinely free.</p>
+        <ul>
+          <li>Custom design, no templates</li>
+          <li>Up to five pages</li>
+          <li>Responsive on every device</li>
+          <li>Unlimited pre-launch revisions</li>
+        </ul>
+        <a class="btn btn-void" href="#launch">Start the build</a>
+      </article>
+      <article class="tier core reveal">
+        <p class="plan">Stage 2 · Orbit (hosting)</p>
+        <p class="amount">£5<small>/month</small></p>
+        <p class="sub">Flat rate. Cancel any time.</p>
+        <ul>
+          <li>Global edge hosting</li>
+          <li>SSL certificate included</li>
+          <li>Daily backups &amp; monitoring</li>
+          <li>Content edits included</li>
+          <li>Human support, UK hours</li>
+        </ul>
+        <a class="btn btn-solar" href="#launch">Enter orbit</a>
+      </article>
+      <article class="tier reveal">
+        <p class="plan">Add-on · Custom domain</p>
+        <p class="amount">At cost<small> + markup</small></p>
+        <p class="sub">Optional. Quoted per ending.</p>
+        <ul>
+          <li>.co.uk typically ~£12/year</li>
+          <li>.com typically ~£15/year</li>
+          <li>Renewals quoted up front</li>
+          <li>Registered in your name</li>
+        </ul>
+        <a class="btn btn-void" href="#launch">Request a quote</a>
+      </article>
+    </div>
+    <p class="price-note reveal">All prices in GBP, VAT included. Already own a domain? We'll connect it for free.</p>
+  </section>
+
+  <!-- TRANSMISSIONS -->
+  <section class="wrap" aria-label="Customer transmissions">
+    <div class="section-head reveal">
+      <p class="kicker">Transmissions</p>
+      <h2>Signals from businesses in orbit</h2>
+    </div>
+    <div class="tx-grid">
+      <figure class="tx reveal">
+        <span class="meta">TX-047 · Falmouth</span>
+        <blockquote>“I run a kayak hire shed on the harbour. I now have a website that looks like a tech company's — and it cost me the price of a coffee each month.”</blockquote>
+        <figcaption>Ed Trevithick<span>Harbourline Kayaks, Falmouth</span></figcaption>
+      </figure>
+      <figure class="tx reveal">
+        <span class="meta">TX-112 · Nottingham</span>
+        <blockquote>“The preview link arrived four days after our first call. We asked for two changes, approved it, and were live that evening. Faultless.”</blockquote>
+        <figcaption>Amara Diallo<span>Diallo Legal Services, Nottingham</span></figcaption>
+      </figure>
+      <figure class="tx reveal">
+        <span class="meta">TX-203 · Aberdeen</span>
+        <blockquote>“Two years, zero downtime, and every edit I've asked for done within a day. The £5 direct debit is the best line on my bank statement.”</blockquote>
+        <figcaption>Rory MacIntyre<span>Granite City Joinery, Aberdeen</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">Mission FAQ</p>
+      <h2>Pre-flight questions</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal">
+        <summary>How can the build cost £0?</summary>
+        <p class="a">Because hosting is where our economics live. Each site costs us pennies a month to run on shared edge infrastructure, so the £5 covers everything with room to spare. We'd rather earn £5 a month for years than £2,000 once.</p>
+      </details>
+      <details class="reveal">
+        <summary>Is £5 a month really everything?</summary>
+        <p class="a">For hosting, yes: servers, SSL, backups, monitoring and small content edits. The only optional extra is a custom domain, which we sell at cost plus a small markup with the exact price quoted first.</p>
+      </details>
+      <details class="reveal">
+        <summary>What happens if I cancel?</summary>
+        <p class="a">Your direct debit stops, we send you an archive of your content and images, and if you own a domain we point it wherever you ask. De-orbiting is free and drama-free.</p>
+      </details>
+      <details class="reveal">
+        <summary>Do you build web apps or shops?</summary>
+        <p class="a">No — we build fast, beautiful brochure sites of up to five pages. That focus is why we can do it free and host it for £5. If you need a shop or an app, we'll say so straight away.</p>
+      </details>
+      <details class="reveal">
+        <summary>Who actually builds the site?</summary>
+        <p class="a">A small UK-based design crew. You'll deal with the same person from briefing to launch, and the same team handles your edits afterwards.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- LAUNCH CTA -->
+  <section class="wrap" id="launch">
+    <div class="launch reveal">
+      <p class="kicker">Launch window: open</p>
+      <h2>Begin your launch sequence</h2>
+      <p>One email starts the countdown. We'll reply within a working day with your flight plan — and no invoice.</p>
+      <a class="btn btn-solar" href="mailto:launch@orbitalsites.example">Email launch@orbitalsites.example</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><span class="ring" aria-hidden="true"></span>ORBITAL</a>
+        <address>
+          Orbital Web Studio Ltd (fictional)<br>
+          3 Telemetry House, Jodrell Way,<br>
+          Manchester M15 9QT<br>
+          <a href="mailto:launch@orbitalsites.example">launch@orbitalsites.example</a><br>
+          <a href="tel:+441614960000">0161 496 0000</a>
+        </address>
+      </div>
+      <ul>
+        <li><a href="#mission">Mission systems</a></li>
+        <li><a href="#flight">Flight plan</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <ul>
+        <li><a href="#launch">Start now</a></li>
+        <li><a href="../index.html">Prototype gallery</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>© 2026 Orbital Web Studio Ltd. A fictional brand for demonstration.</span>
+      <span>Prices in GBP, VAT included.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="gallery-badge" href="../index.html">Part of the FREE prototype gallery</a>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll reveal */
+  var els = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12});
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- Three.js scene ---------- */
+  var canvas = document.getElementById('scene');
+  function noWebGL(){
+    document.body.classList.add('no-webgl');
+    canvas.style.display = 'none';
+  }
+  if (typeof THREE === 'undefined') { noWebGL(); return; }
+  var gl;
+  try {
+    var test = document.createElement('canvas');
+    gl = test.getContext('webgl') || test.getContext('experimental-webgl');
+  } catch(e){ gl = null; }
+  if (!gl) { noWebGL(); return; }
+
+  var renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true});
+  } catch(e){ noWebGL(); return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  var scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x060714, 0.035);
+
+  var camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+  camera.position.set(0, 0, 9);
+
+  /* lights */
+  scene.add(new THREE.AmbientLight(0x8b7cff, 0.35));
+  var key = new THREE.PointLight(0xffc466, 1.6, 40);
+  key.position.set(6, 4, 6);
+  scene.add(key);
+  var rim = new THREE.PointLight(0x8b7cff, 2.2, 40);
+  rim.position.set(-6, -3, 4);
+  scene.add(rim);
+
+  var group = new THREE.Group();
+  scene.add(group);
+
+  /* hero torus knot */
+  var knot = new THREE.Mesh(
+    new THREE.TorusKnotGeometry(1.7, 0.44, 220, 36),
+    new THREE.MeshStandardMaterial({
+      color:0x2a2450, metalness:0.85, roughness:0.25,
+      emissive:0x1a1140, emissiveIntensity:0.6
+    })
+  );
+  group.add(knot);
+
+  /* wireframe halo */
+  var halo = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(3.1, 1),
+    new THREE.MeshBasicMaterial({color:0x8b7cff, wireframe:true, transparent:true, opacity:0.10})
+  );
+  group.add(halo);
+
+  /* orbiting shards */
+  var shards = [];
+  var shardGeo = [
+    new THREE.OctahedronGeometry(0.32),
+    new THREE.TetrahedronGeometry(0.36),
+    new THREE.IcosahedronGeometry(0.28)
+  ];
+  var shardMats = [
+    new THREE.MeshStandardMaterial({color:0x8b7cff, metalness:0.7, roughness:0.3, emissive:0x5e4be0, emissiveIntensity:0.5}),
+    new THREE.MeshStandardMaterial({color:0xffc466, metalness:0.7, roughness:0.3, emissive:0xa06a1c, emissiveIntensity:0.5})
+  ];
+  for (var i = 0; i < 9; i++){
+    var m = new THREE.Mesh(shardGeo[i % 3], shardMats[i % 2]);
+    var pivot = new THREE.Group();
+    pivot.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, Math.random()*Math.PI);
+    m.position.x = 3.6 + Math.random()*1.6;
+    pivot.add(m);
+    group.add(pivot);
+    shards.push({pivot:pivot, mesh:m, speed:0.15 + Math.random()*0.35, spin:0.4 + Math.random()*1.2});
+  }
+
+  /* starfield */
+  var starCount = 900;
+  var pos = new Float32Array(starCount*3);
+  for (var s = 0; s < starCount; s++){
+    pos[s*3]   = (Math.random()-0.5)*60;
+    pos[s*3+1] = (Math.random()-0.5)*40;
+    pos[s*3+2] = -8 - Math.random()*40;
+  }
+  var starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  var stars = new THREE.Points(starGeo, new THREE.PointsMaterial({color:0xd9dbff, size:0.06, sizeAttenuation:true, transparent:true, opacity:0.8}));
+  scene.add(stars);
+
+  /* interaction state */
+  var mouseX = 0, mouseY = 0, targetX = 0, targetY = 0, scrollT = 0;
+  window.addEventListener('pointermove', function(e){
+    targetX = (e.clientX / window.innerWidth) * 2 - 1;
+    targetY = (e.clientY / window.innerHeight) * 2 - 1;
+  }, {passive:true});
+  window.addEventListener('scroll', function(){
+    scrollT = window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight);
+  }, {passive:true});
+
+  function resize(){
+    var hero = canvas.parentElement;
+    var w = hero.clientWidth, h = hero.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    /* push scene right of copy on wide screens, centre on narrow */
+    camera.setViewOffset(w, h, w > 900 ? -w*0.18 : 0, 0, w, h);
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  var clock = new THREE.Clock();
+  var heroVisible = true;
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      heroVisible = entries[0].isIntersecting;
+    }).observe(canvas.parentElement);
+  }
+
+  function frame(){
+    requestAnimationFrame(frame);
+    if (!heroVisible) return;
+    var dt = Math.min(clock.getDelta(), 0.05);
+    var t = clock.elapsedTime;
+
+    mouseX += (targetX - mouseX) * 0.05;
+    mouseY += (targetY - mouseY) * 0.05;
+
+    if (!reduce){
+      knot.rotation.x += dt * 0.25;
+      knot.rotation.y += dt * 0.35;
+      halo.rotation.y -= dt * 0.08;
+      halo.rotation.x += dt * 0.04;
+      shards.forEach(function(sh){
+        sh.pivot.rotation.y += dt * sh.speed;
+        sh.mesh.rotation.x += dt * sh.spin;
+        sh.mesh.rotation.z += dt * sh.spin * 0.6;
+      });
+      stars.rotation.z += dt * 0.01;
+      group.position.y = Math.sin(t * 0.6) * 0.15;
+    }
+
+    /* mouse + scroll always steer (gentle, user-driven) */
+    group.rotation.y += ((mouseX * 0.5 + scrollT * Math.PI * 1.2) - group.rotation.y) * 0.06;
+    group.rotation.x += ((mouseY * 0.3) - group.rotation.x) * 0.06;
+    camera.position.x += (mouseX * 0.6 - camera.position.x) * 0.04;
+    camera.position.y += (-mouseY * 0.4 - camera.position.y) * 0.04;
+    camera.lookAt(0, 0, 0);
+
+    renderer.render(scene, camera);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>

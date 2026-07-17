@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEONWORKS — Free websites, wired for the night city</title>
+<meta name="description" content="NEONWORKS builds your website for £0 and keeps it live for £5 a month. Cyberpunk-grade sites, no upfront cost, no downtime.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07070d;
+    --bg2:#0c0c17;
+    --panel:#0f0f1c;
+    --cyan:#00f0ff;
+    --mag:#ff2bd6;
+    --lime:#c6ff00;
+    --ink:#eaf6ff;
+    --dim:#7f8bb0;
+    --line:rgba(0,240,255,.22);
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1100px 600px at 80% -10%, rgba(255,43,214,.14), transparent 60%),
+      radial-gradient(900px 600px at 0% 20%, rgba(0,240,255,.12), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Rajdhani",system-ui,sans-serif;
+    font-size:18px;line-height:1.55;overflow-x:hidden;
+  }
+  h1,h2,h3,.mono{font-family:"Chakra Petch",monospace}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,92vw);margin-inline:auto}
+  ::selection{background:var(--mag);color:#07070d}
+
+  /* grid backdrop */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),
+                     linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(circle at 50% 30%,#000 0%,transparent 75%);
+    opacity:.5;
+  }
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(8px);
+    background:linear-gradient(#07070de6,#07070d99);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:"Chakra Petch";font-weight:700;letter-spacing:.14em;font-size:1.05rem}
+  .logo b{color:var(--cyan)}
+  .logo i{color:var(--mag);font-style:normal}
+  .navlinks{display:flex;gap:1.6rem;font-weight:600;letter-spacing:.06em;font-size:.85rem;text-transform:uppercase}
+  .navlinks a{color:var(--dim);transition:color .2s}
+  .navlinks a:hover,.navlinks a:focus-visible{color:var(--cyan)}
+  @media(max-width:720px){.navlinks{display:none}}
+
+  .btn{
+    --c:var(--cyan);
+    display:inline-block;font-family:"Chakra Petch";font-weight:600;
+    letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;
+    padding:.7rem 1.3rem;color:#04121a;background:var(--c);
+    clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+    box-shadow:0 0 18px -2px var(--c);transition:transform .12s,box-shadow .2s;
+  }
+  .btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 0 30px 0 var(--c)}
+  .btn.mag{--c:var(--mag)}
+  .btn.ghost{background:transparent;color:var(--cyan);border:1px solid var(--cyan);box-shadow:none}
+  .btn.ghost:hover{box-shadow:0 0 22px -4px var(--cyan)}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+
+  /* hero */
+  header.hero{padding:clamp(3rem,9vw,7rem) 0 clamp(3rem,7vw,5rem);position:relative}
+  .tagchip{display:inline-flex;gap:.6rem;align-items:center;font-family:"Chakra Petch";
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);
+    border:1px solid var(--line);padding:.4rem .8rem;border-radius:2px;background:#0a0a17}
+  .tagchip .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);
+    animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  h1{font-size:clamp(2.6rem,8vw,5.4rem);line-height:.98;letter-spacing:-.01em;margin:1.4rem 0 1rem;font-weight:700}
+  h1 .glitch{position:relative;color:#fff;display:inline-block}
+  h1 .glitch::before,h1 .glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden}
+  h1 .glitch::before{color:var(--mag);animation:gl1 3s infinite steps(2)}
+  h1 .glitch::after{color:var(--cyan);animation:gl2 3s infinite steps(2)}
+  @keyframes gl1{0%,92%,100%{clip-path:inset(0 0 100% 0);transform:none}93%{clip-path:inset(0 0 40% 0);transform:translate(-3px,-2px)}96%{clip-path:inset(60% 0 0 0);transform:translate(3px,1px)}}
+  @keyframes gl2{0%,92%,100%{clip-path:inset(100% 0 0 0);transform:none}94%{clip-path:inset(40% 0 20% 0);transform:translate(3px,2px)}97%{clip-path:inset(10% 0 60% 0);transform:translate(-3px,-1px)}}
+  .hero p.lede{max-width:42ch;color:var(--dim);font-size:1.15rem;margin-bottom:2rem}
+  .hero .cta{display:flex;gap:1rem;flex-wrap:wrap}
+  .stats{display:flex;gap:2.4rem;flex-wrap:wrap;margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+  .stats div span{display:block;font-family:"Chakra Petch";font-size:1.8rem;font-weight:700;color:var(--cyan)}
+  .stats div small{color:var(--dim);letter-spacing:.06em;text-transform:uppercase;font-size:.72rem}
+
+  /* angled section */
+  .angle{position:relative;margin-top:4rem;padding:clamp(3rem,7vw,5.5rem) 0;background:var(--bg2);
+    border-block:1px solid var(--line)}
+  .angle::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+    background:linear-gradient(90deg,transparent,var(--mag),var(--cyan),transparent)}
+  .eyebrow{font-family:"Chakra Petch";color:var(--mag);letter-spacing:.24em;text-transform:uppercase;font-size:.74rem;margin-bottom:.6rem}
+  h2{font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:700;letter-spacing:-.01em}
+  .section-head{margin-bottom:2.4rem;max-width:52ch}
+  .section-head p{color:var(--dim);margin-top:.6rem}
+
+  .cards{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);padding:1.5rem;position:relative;
+    clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);
+    transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--cyan);transform:translateY(-4px)}
+  .card .ix{font-family:"Chakra Petch";font-size:.8rem;color:var(--lime);letter-spacing:.12em}
+  .card h3{margin:.6rem 0 .4rem;font-size:1.2rem}
+  .card p{color:var(--dim);font-size:.95rem}
+
+  /* pricing */
+  .pricing{padding:clamp(3rem,7vw,5.5rem) 0}
+  .price-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .plan{border:1px solid var(--line);background:var(--panel);padding:1.8rem;position:relative;
+    clip-path:polygon(14px 0,100% 0,100% 100%,0 100%,0 14px)}
+  .plan.feature{border-color:var(--mag);box-shadow:0 0 40px -18px var(--mag)}
+  .plan .badge{position:absolute;top:1.2rem;right:1.2rem;font-family:"Chakra Petch";font-size:.64rem;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--mag);border:1px solid var(--mag);padding:.2rem .5rem}
+  .plan h3{font-size:1.15rem;letter-spacing:.05em}
+  .plan .amt{font-family:"Chakra Petch";font-size:3rem;font-weight:700;margin:.6rem 0 .2rem;line-height:1}
+  .plan.free .amt{color:var(--lime)}
+  .plan.host .amt{color:var(--cyan)}
+  .plan.dom .amt{color:var(--mag)}
+  .plan .per{color:var(--dim);font-size:.9rem}
+  .plan ul{list-style:none;margin:1.2rem 0 0;display:grid;gap:.55rem}
+  .plan li{padding-left:1.3rem;position:relative;color:#c3d0ec;font-size:.95rem}
+  .plan li::before{content:"▸";position:absolute;left:0;color:var(--cyan)}
+  .plan .btn{margin-top:1.5rem;width:100%;text-align:center}
+
+  /* testimonials */
+  .quotes{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  blockquote{margin:0;border-left:2px solid var(--mag);background:var(--panel);padding:1.4rem;font-size:1rem;color:#d5def5}
+  blockquote footer{margin-top:1rem;color:var(--dim);font-size:.85rem;font-family:"Chakra Petch";letter-spacing:.05em}
+  blockquote footer b{color:var(--cyan);font-weight:600}
+
+  /* faq */
+  details{border:1px solid var(--line);background:var(--panel);margin-bottom:.7rem;padding:0 1.2rem}
+  details summary{cursor:pointer;padding:1.1rem 0;font-family:"Chakra Petch";font-weight:600;letter-spacing:.03em;
+    list-style:none;display:flex;justify-content:space-between;gap:1rem}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--cyan);font-size:1.4rem;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--dim);padding:0 0 1.2rem;margin:0}
+
+  /* cta band */
+  .band{margin-top:4rem;padding:clamp(3rem,7vw,5rem) 0;text-align:center;position:relative;
+    background:linear-gradient(120deg,rgba(255,43,214,.12),rgba(0,240,255,.1));border-block:1px solid var(--line)}
+  .band h2{font-size:clamp(2rem,6vw,3.4rem)}
+  .band p{color:var(--dim);margin:.8rem auto 2rem;max-width:40ch}
+
+  footer.foot{padding:3rem 0 4rem;border-top:1px solid var(--line);color:var(--dim);font-size:.9rem}
+  footer.foot .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:flex-start}
+  footer.foot a{color:var(--dim)}footer.foot a:hover{color:var(--cyan)}
+  .foot-cols{display:flex;gap:3rem;flex-wrap:wrap}
+  .foot-cols b{display:block;color:var(--ink);font-family:"Chakra Petch";letter-spacing:.08em;font-size:.8rem;margin-bottom:.6rem;text-transform:uppercase}
+  .foot-cols a{display:block;margin-bottom:.35rem}
+
+  .gallery-badge{position:fixed;left:12px;bottom:12px;z-index:40;font-family:"Chakra Petch";font-size:.68rem;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--lime);background:#0a0a17cc;border:1px solid var(--line);
+    padding:.45rem .7rem;backdrop-filter:blur(6px)}
+  .gallery-badge:hover{border-color:var(--lime)}
+
+  section{padding-block:clamp(3rem,7vw,5rem)}
+  section.pricing{scroll-margin-top:80px}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<a class="gallery-badge" href="../index.html">◄ FREE prototype gallery</a>
+<nav>
+  <div class="wrap">
+    <span class="logo"><b>NEON</b><i>WORKS</i></span>
+    <div class="navlinks">
+      <a href="#how">Protocol</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn mag" href="#pricing">Jack in</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tagchip"><span class="dot"></span> Uptime 99.98% · Night city grid online</span>
+    <h1>Your website,<br><span class="glitch" data-text="free to build.">free to build.</span></h1>
+    <p class="lede">NEONWORKS wires up a razor-sharp site for your business at zero upfront cost. You only pay to keep it lit — a flat £5 a month, forever.</p>
+    <div class="cta">
+      <a class="btn mag" href="#pricing">See the pricing</a>
+      <a class="btn ghost" href="#how">How it works</a>
+    </div>
+    <div class="stats">
+      <div><span>£0</span><small>To build</small></div>
+      <div><span>£5</span><small>Per month hosting</small></div>
+      <div><span>72h</span><small>Typical launch</small></div>
+      <div><span>240+</span><small>Sites lit up</small></div>
+    </div>
+  </div>
+</header>
+
+<section class="angle" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">// The protocol</p>
+      <h2>Four moves from dark to online</h2>
+      <p>No dashboards to learn, no builders to fight. We do the work; you approve the result.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="ix">01</span><h3>Brief</h3><p>Tell us your trade, your colours, your vibe. Five minutes on the phone is plenty.</p></div>
+      <div class="card"><span class="ix">02</span><h3>Build</h3><p>We design and code a bespoke one-page site — no templates, no filler.</p></div>
+      <div class="card"><span class="ix">03</span><h3>Light up</h3><p>Approve it and we push it live to a global edge network in seconds.</p></div>
+      <div class="card"><span class="ix">04</span><h3>Maintain</h3><p>£5/month keeps it hosted, secured and edited. Cancel any month you like.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">// Straight-up pricing</p>
+      <h2>No setup fee. No contract. No small print.</h2>
+    </div>
+    <div class="price-grid">
+      <div class="plan free">
+        <h3>The Build</h3>
+        <div class="amt">£0</div>
+        <p class="per">one-off, always</p>
+        <ul>
+          <li>Bespoke design, coded by hand</li>
+          <li>Mobile, tablet & desktop ready</li>
+          <li>Copywriting & image sourcing</li>
+          <li>You own every pixel</li>
+        </ul>
+        <a class="btn ghost" href="#contact">Start free</a>
+      </div>
+      <div class="plan host feature">
+        <span class="badge">Core</span>
+        <h3>Hosting</h3>
+        <div class="amt">£5<span class="per" style="font-size:1rem">/mo</span></div>
+        <p class="per">flat, forever</p>
+        <ul>
+          <li>Blazing edge hosting + free SSL</li>
+          <li>Unlimited traffic, no throttling</li>
+          <li>Two content edits a month</li>
+          <li>Daily backups & monitoring</li>
+        </ul>
+        <a class="btn mag" href="#contact">Go live</a>
+      </div>
+      <div class="plan dom">
+        <h3>Custom Domain</h3>
+        <div class="amt">£2<span class="per" style="font-size:1rem">/mo</span></div>
+        <p class="per">from — priced per TLD</p>
+        <ul>
+          <li>yourbrand.co.uk from £2/mo</li>
+          <li>.com from £3/mo</li>
+          <li>Registration & renewals handled</li>
+          <li>Domain stays in your name</li>
+        </ul>
+        <a class="btn ghost" href="#contact">Add a domain</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">// Voices from the grid</p>
+      <h2>Traders who stopped paying builder tax</h2>
+    </div>
+    <div class="quotes">
+      <blockquote>“Went live in two days and it looks better than my competitor's £2,000 site. Five quid a month is nothing.”<footer><b>Priya Solanki</b> · Solanki Electrical, Leeds</footer></blockquote>
+      <blockquote>“I was quoted £40 a month elsewhere. NEONWORKS built mine free and I've never touched a dashboard.”<footer><b>Dev Okonkwo</b> · Nightshade Barbers, Manchester</footer></blockquote>
+      <blockquote>“Bookings doubled after launch. The neon look pulls people in — exactly the crowd I wanted.”<footer><b>Marta Lindqvist</b> · Circuit Coffee, Bristol</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">// Questions</p>
+      <h2>The bits everyone asks</h2>
+    </div>
+    <details open><summary>How is the build actually free?</summary><p>We make our money on the £5/month hosting, not the build. It only works because our hosting runs on a near-zero-cost edge network — so we can give the design away and still keep the lights on.</p></details>
+    <details><summary>What's the catch on £5 a month?</summary><p>None. It's flat, month-to-month, and cancellable any time. No setup fee, no bandwidth surcharge, no "premium" tier holding features hostage.</p></details>
+    <details><summary>Do I own my site and domain?</summary><p>Yes to both. The site is yours — we'll hand you a zip of the files if you ever leave. Domains are registered in your name.</p></details>
+    <details><summary>Can you change my site later?</summary><p>Two content edits a month are included. Bigger redesigns are quoted up front — no surprise invoices.</p></details>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap">
+    <h2>Ready to light it up?</h2>
+    <p>Free build, £5/month, live this week. Tell us about your business.</p>
+    <a class="btn mag" href="mailto:hello@neonworks.example">hello@neonworks.example</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <span class="logo"><b>NEON</b><i>WORKS</i></span>
+      <p style="margin-top:.6rem;max-width:28ch">Free websites for the businesses of the night city. Est. 2077-ish.</p>
+    </div>
+    <div class="foot-cols">
+      <div><b>Studio</b><a href="#how">Protocol</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+      <div><b>Contact</b><a href="mailto:hello@neonworks.example">hello@neonworks.example</a><a href="tel:+441610000000">0161 000 0000</a><span>Northern Quarter, Manchester</span></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

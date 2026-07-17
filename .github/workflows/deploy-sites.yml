@@ -1,0 +1,43 @@
+name: Deploy sites to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sites/**"
+      - "prototypes/**"
+  workflow_dispatch:
+    inputs:
+      deploy_all:
+        description: "Deploy every site regardless of what changed"
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-sites
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Deploy changed sites
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BASE_SHA: ${{ github.event.before }}
+        run: |
+          if [ "${{ inputs.deploy_all }}" = "true" ]; then
+            node scripts/deploy-changed.mjs --all
+          else
+            node scripts/deploy-changed.mjs
+          fi

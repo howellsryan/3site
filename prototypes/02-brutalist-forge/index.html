@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORGE — Free websites. £5 hosting. No nonsense.</title>
+<meta name="description" content="FORGE builds your website for £0 and hosts it for a flat £5 a month. Custom domains at cost plus a small markup. Loud, fast, honest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFF6E8;
+    --ink:#111111;
+    --yellow:#FFD60A;
+    --pink:#FF5D8F;
+    --blue:#3A86FF;
+    --green:#5FF0A0;
+    --orange:#FF7B2E;
+    --shadow:8px 8px 0 var(--ink);
+    --shadow-sm:5px 5px 0 var(--ink);
+    --border:3.5px solid var(--ink);
+    --display:"Archivo Black",sans-serif;
+    --body:"Space Grotesk",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body);background:var(--paper);color:var(--ink);
+    line-height:1.55;overflow-x:hidden;
+  }
+  ::selection{background:var(--pink);color:var(--ink)}
+  a{color:var(--ink)}
+  :focus-visible{outline:4px dashed var(--ink);outline-offset:3px}
+  .wrap{width:min(1140px,92vw);margin-inline:auto}
+  img,svg{max-width:100%}
+
+  h1,h2,h3,.display{font-family:var(--display);text-transform:uppercase;line-height:1.02;letter-spacing:-.01em}
+
+  .btn{
+    display:inline-block;font-family:var(--display);text-transform:uppercase;
+    font-size:1rem;padding:.95rem 1.7rem;border:var(--border);cursor:pointer;
+    text-decoration:none;background:var(--yellow);color:var(--ink);
+    box-shadow:var(--shadow-sm);transition:transform .12s,box-shadow .12s;
+  }
+  .btn:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
+  .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+  .btn.pink{background:var(--pink)}
+  .btn.blue{background:var(--blue);color:#fff}
+  .btn.white{background:#fff}
+
+  /* ---------- top marquee ---------- */
+  .marquee{
+    background:var(--ink);color:var(--yellow);border-bottom:var(--border);
+    overflow:hidden;white-space:nowrap;padding:.55rem 0;
+  }
+  .marquee .track{
+    display:inline-block;font-family:var(--display);text-transform:uppercase;
+    font-size:.95rem;letter-spacing:.06em;
+    animation:scroll 22s linear infinite;
+  }
+  .marquee .track span{margin-right:3rem}
+  .marquee .track .star{color:var(--pink)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- nav ---------- */
+  header.site{background:var(--paper);border-bottom:var(--border);position:sticky;top:0;z-index:40}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0;gap:1rem}
+  .logo{
+    font-family:var(--display);font-size:1.6rem;text-decoration:none;
+    background:var(--pink);border:var(--border);padding:.15rem .7rem;
+    box-shadow:var(--shadow-sm);display:inline-block;transform:rotate(-2deg);
+  }
+  .nav ul{display:flex;gap:1.4rem;list-style:none}
+  .nav ul a{
+    font-weight:700;text-decoration:none;text-transform:uppercase;font-size:.9rem;
+    border-bottom:3px solid transparent;
+  }
+  .nav ul a:hover{border-bottom-color:var(--pink)}
+  @media(max-width:820px){.nav ul{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:4.5rem 0 3.5rem;position:relative}
+  .hero h1{
+    font-size:clamp(2.7rem,9vw,6.8rem);max-width:14ch;
+  }
+  .hero h1 .free{
+    display:inline-block;background:var(--yellow);border:var(--border);
+    box-shadow:var(--shadow);padding:0 1.2rem;transform:rotate(-2.5deg);
+    margin:.35rem 0;
+  }
+  .hero h1 .price{
+    display:inline-block;background:var(--blue);color:#fff;border:var(--border);
+    box-shadow:var(--shadow);padding:0 1.2rem;transform:rotate(1.5deg);
+  }
+  .hero .sub{
+    font-size:clamp(1.05rem,2vw,1.3rem);font-weight:500;max-width:48ch;
+    margin:2rem 0 2.2rem;
+  }
+  .hero .sub b{background:var(--green);padding:0 .3rem;border:2px solid var(--ink)}
+  .cta-row{display:flex;gap:1.1rem;flex-wrap:wrap}
+  .sticker{
+    position:absolute;right:2%;top:9%;width:150px;height:150px;
+    background:var(--pink);border:var(--border);border-radius:50%;
+    display:grid;place-items:center;text-align:center;
+    font-family:var(--display);font-size:.95rem;text-transform:uppercase;
+    box-shadow:var(--shadow-sm);transform:rotate(10deg);
+    animation:wobble 5s ease-in-out infinite;
+  }
+  @keyframes wobble{0%,100%{transform:rotate(10deg)}50%{transform:rotate(2deg)}}
+  @media(max-width:920px){.sticker{display:none}}
+
+  /* ---------- ticker facts ---------- */
+  .facts{border-top:var(--border);border-bottom:var(--border);background:var(--green)}
+  .facts .row{
+    display:grid;grid-template-columns:repeat(3,1fr);
+  }
+  .facts .cell{
+    padding:1.5rem 1.2rem;text-align:center;
+  }
+  .facts .cell + .cell{border-left:var(--border)}
+  .facts .num{font-family:var(--display);font-size:clamp(1.7rem,4vw,2.6rem)}
+  .facts .lbl{text-transform:uppercase;font-weight:700;font-size:.82rem;letter-spacing:.06em}
+  @media(max-width:640px){
+    .facts .row{grid-template-columns:1fr}
+    .facts .cell + .cell{border-left:0;border-top:var(--border)}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:4.5rem 0}
+  .sec-title{
+    font-size:clamp(2rem,5.5vw,3.6rem);margin-bottom:.6rem;
+  }
+  .sec-title .hl{background:var(--yellow);border:3px solid var(--ink);padding:0 .5rem;display:inline-block}
+  .sec-sub{font-size:1.05rem;font-weight:500;max-width:56ch;margin-bottom:2.6rem}
+
+  /* features */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+  .card{
+    border:var(--border);background:#fff;box-shadow:var(--shadow);
+    padding:1.7rem 1.5rem;transition:transform .15s,box-shadow .15s;
+  }
+  .card:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--ink)}
+  .card.c-yellow{background:var(--yellow)}
+  .card.c-pink{background:var(--pink)}
+  .card.c-blue{background:var(--blue);color:#fff}
+  .card.c-green{background:var(--green)}
+  .card.c-orange{background:var(--orange)}
+  .card .badge{
+    display:inline-block;font-family:var(--display);font-size:.75rem;
+    text-transform:uppercase;background:var(--ink);color:#fff;
+    padding:.3rem .7rem;margin-bottom:1rem;
+  }
+  .card h3{font-size:1.25rem;margin-bottom:.6rem}
+  .card p{font-weight:500;font-size:.96rem}
+  @media(max-width:960px){.cards{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.cards{grid-template-columns:1fr}}
+
+  /* mid marquee */
+  .marquee.mid{border-top:var(--border);background:var(--blue);color:#fff}
+  .marquee.mid .star{color:var(--yellow)}
+
+  /* ---------- pricing ---------- */
+  #pricing{background:var(--pink);border-top:var(--border);border-bottom:var(--border)}
+  .price-grid{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:1.7rem;align-items:stretch}
+  .price{
+    background:#fff;border:var(--border);box-shadow:var(--shadow);
+    padding:1.9rem 1.6rem;display:flex;flex-direction:column;position:relative;
+  }
+  .price .plan{font-family:var(--display);text-transform:uppercase;font-size:1rem}
+  .price .amount{font-family:var(--display);font-size:clamp(3rem,6vw,4.4rem);line-height:1;margin:.8rem 0 .2rem}
+  .price .amount small{font-size:1.1rem}
+  .price .note{font-weight:700;text-transform:uppercase;font-size:.8rem;letter-spacing:.05em;margin-bottom:1.3rem}
+  .price ul{list-style:none;margin-bottom:1.8rem;display:grid;gap:.55rem;font-weight:500;font-size:.95rem}
+  .price ul li::before{content:"→ ";font-weight:700}
+  .price .btn{margin-top:auto;text-align:center}
+  .price.star-deal{background:var(--yellow)}
+  .price .flash{
+    position:absolute;top:-1.1rem;right:1rem;background:var(--ink);color:var(--yellow);
+    font-family:var(--display);text-transform:uppercase;font-size:.75rem;
+    padding:.35rem .8rem;transform:rotate(3deg);
+  }
+  @media(max-width:940px){.price-grid{grid-template-columns:1fr;max-width:480px;margin-inline:auto}}
+  .fine{margin-top:2rem;font-weight:700;text-transform:uppercase;font-size:.8rem;letter-spacing:.04em}
+
+  /* ---------- testimonials ---------- */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+  .quote{
+    border:var(--border);box-shadow:var(--shadow);padding:1.7rem 1.5rem;
+    background:#fff;display:flex;flex-direction:column;gap:1.2rem;
+  }
+  .quote:nth-child(1){transform:rotate(-1.2deg);background:var(--green)}
+  .quote:nth-child(2){transform:rotate(.8deg)}
+  .quote:nth-child(3){transform:rotate(-.6deg);background:var(--yellow)}
+  .quote blockquote{font-weight:500;font-size:1rem}
+  .quote blockquote::before{content:"“";font-family:var(--display);font-size:2.4rem;display:block;line-height:.8}
+  .quote figcaption{margin-top:auto;font-weight:700;text-transform:uppercase;font-size:.82rem;letter-spacing:.04em}
+  .quote figcaption span{display:block;font-weight:500;text-transform:none;letter-spacing:0}
+  @media(max-width:940px){.quotes{grid-template-columns:1fr}}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:780px;display:grid;gap:1.1rem}
+  .faq details{border:var(--border);background:#fff;box-shadow:var(--shadow-sm)}
+  .faq summary{
+    cursor:pointer;list-style:none;font-family:var(--display);text-transform:uppercase;
+    font-size:.98rem;padding:1.1rem 1.3rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.6rem;flex:none}
+  .faq details[open]{background:var(--yellow)}
+  .faq details[open] summary::after{content:"–"}
+  .faq .a{padding:0 1.3rem 1.2rem;font-weight:500;font-size:.96rem}
+
+  /* ---------- big CTA ---------- */
+  .smash{background:var(--ink);color:var(--paper);border-top:var(--border);text-align:center}
+  .smash h2{font-size:clamp(2.2rem,7vw,4.6rem);color:#fff;max-width:16ch;margin:0 auto 1rem}
+  .smash h2 .zero{color:var(--yellow)}
+  .smash p{font-weight:500;max-width:44ch;margin:0 auto 2.2rem;color:#e9e2d4}
+  .smash .btn{box-shadow:6px 6px 0 var(--pink)}
+  .smash .btn:hover{box-shadow:9px 9px 0 var(--pink)}
+
+  /* ---------- footer ---------- */
+  footer.site{border-top:var(--border);background:var(--paper);padding:3rem 0 5.5rem}
+  .foot{display:flex;flex-wrap:wrap;gap:2.5rem;justify-content:space-between}
+  .foot .brand{font-family:var(--display);font-size:1.6rem;text-transform:uppercase}
+  .foot address{font-style:normal;font-weight:500;line-height:1.9;margin-top:.7rem}
+  .foot ul{list-style:none;line-height:2.1;font-weight:700;text-transform:uppercase;font-size:.86rem}
+  .foot a{text-decoration:none}
+  .foot a:hover{background:var(--yellow)}
+  .legal{margin-top:2.4rem;border-top:3px solid var(--ink);padding-top:1.2rem;font-weight:500;font-size:.85rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between}
+
+  .gallery-badge{
+    position:fixed;bottom:14px;left:14px;z-index:50;background:#fff;border:var(--border);
+    box-shadow:var(--shadow-sm);font-weight:700;text-transform:uppercase;font-size:.72rem;
+    padding:.5rem .8rem;text-decoration:none;
+  }
+  .gallery-badge:hover{background:var(--yellow)}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+    .marquee .track{animation:none;transform:none;white-space:normal}
+  }
+</style>
+</head>
+<body>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Website build £0 <span class="star">★</span></span><span>Hosting £5/month flat <span class="star">★</span></span><span>No contracts <span class="star">★</span></span><span>No design fees <span class="star">★</span></span><span>Cancel any time <span class="star">★</span></span><span>Website build £0 <span class="star">★</span></span><span>Hosting £5/month flat <span class="star">★</span></span><span>No contracts <span class="star">★</span></span><span>No design fees <span class="star">★</span></span><span>Cancel any time <span class="star">★</span></span>
+  </div>
+</div>
+
+<header class="site">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="logo" href="#top">FORGE</a>
+    <ul>
+      <li><a href="#deal">The deal</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#proof">Proof</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn pink" href="#smash">Start now</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="sticker" aria-hidden="true">Zero.<br>Quid.<br>Build.</div>
+    <h1>We build your website for <span class="free">free.</span> You pay <span class="price">£5/mo.</span> That's it.</h1>
+    <p class="sub">No £2,000 agency invoice. No "premium plan". FORGE builds your site for <b>£0</b>, hosts it for a <b>flat £5 a month</b>, and sorts your domain <b>at cost plus a small markup</b>. Done.</p>
+    <div class="cta-row">
+      <a class="btn" href="#smash">Get my free site</a>
+      <a class="btn white" href="#deal">Wait — what's the catch?</a>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <div class="facts" role="list" aria-label="Key numbers">
+    <div class="wrap row">
+      <div class="cell" role="listitem"><div class="num">£0</div><div class="lbl">To build your site</div></div>
+      <div class="cell" role="listitem"><div class="num">£5/mo</div><div class="lbl">Hosting. Flat. Forever.</div></div>
+      <div class="cell" role="listitem"><div class="num">5 days</div><div class="lbl">Typical time to launch</div></div>
+    </div>
+  </div>
+
+  <!-- FEATURES / THE DEAL -->
+  <section id="deal" class="wrap">
+    <h2 class="sec-title">The catch? <span class="hl">There isn't one.</span></h2>
+    <p class="sec-sub">Modern hosting costs us pennies per site. We build for free, you pay a fiver a month, everybody wins. Here's what you actually get.</p>
+    <div class="cards">
+      <article class="card c-yellow">
+        <span class="badge">Design</span>
+        <h3>Built by a human</h3>
+        <p>A real designer builds your pages around your business. No drag-and-drop template that looks like everyone else's.</p>
+      </article>
+      <article class="card">
+        <span class="badge">Speed</span>
+        <h3>Live in about five days</h3>
+        <p>Send your logo, photos and blurb. We send back a preview link. You approve it. It goes live. Done.</p>
+      </article>
+      <article class="card c-blue">
+        <span class="badge">Hosting</span>
+        <h3>Fast edge hosting</h3>
+        <p>Your fiver buys global hosting, SSL, backups and monitoring. Your site loads fast in Leeds and in Lagos.</p>
+      </article>
+      <article class="card c-green">
+        <span class="badge">Edits</span>
+        <h3>Free small changes</h3>
+        <p>New prices? New hours? New photo of the dog? Email us. We change it. No invoice appears.</p>
+      </article>
+      <article class="card c-pink">
+        <span class="badge">Domains</span>
+        <h3>Domains at cost + a bit</h3>
+        <p>We register your domain at cost plus a small markup and show you the exact price per ending first. It's registered in YOUR name.</p>
+      </article>
+      <article class="card c-orange">
+        <span class="badge">Freedom</span>
+        <h3>Leave whenever</h3>
+        <p>No contract. No minimum term. Cancel and we hand over your content and point your domain wherever you say.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="marquee mid" aria-hidden="true">
+    <div class="track">
+      <span>No templates <span class="star">★</span></span><span>No lock-in <span class="star">★</span></span><span>No upsells <span class="star">★</span></span><span>No jargon <span class="star">★</span></span><span>Just a fiver <span class="star">★</span></span><span>No templates <span class="star">★</span></span><span>No lock-in <span class="star">★</span></span><span>No upsells <span class="star">★</span></span><span>No jargon <span class="star">★</span></span><span>Just a fiver <span class="star">★</span></span>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <h2 class="sec-title">Pricing you can <span class="hl">read in one breath</span></h2>
+      <p class="sec-sub">Three numbers. No asterisks, no "from", no annual-billing trickery.</p>
+      <div class="price-grid">
+        <article class="price">
+          <p class="plan">The build</p>
+          <p class="amount">£0</p>
+          <p class="note">One-off · actually free</p>
+          <ul>
+            <li>Custom design &amp; build</li>
+            <li>Up to five pages</li>
+            <li>Works on every phone</li>
+            <li>Unlimited preview tweaks</li>
+          </ul>
+          <a class="btn white" href="#smash">Claim it</a>
+        </article>
+        <article class="price star-deal">
+          <span class="flash">The whole business model</span>
+          <p class="plan">Hosting</p>
+          <p class="amount">£5<small>/month</small></p>
+          <p class="note">Flat rate · cancel any time</p>
+          <ul>
+            <li>Fast global edge hosting</li>
+            <li>SSL certificate included</li>
+            <li>Daily backups</li>
+            <li>Small edits included</li>
+            <li>Support from actual humans</li>
+          </ul>
+          <a class="btn blue" href="#smash">Start now</a>
+        </article>
+        <article class="price">
+          <p class="plan">Custom domain</p>
+          <p class="amount">Cost<small> + markup</small></p>
+          <p class="note">Optional · quoted per ending</p>
+          <ul>
+            <li>.co.uk usually about £12/yr</li>
+            <li>.com usually about £15/yr</li>
+            <li>Renewal price shown up front</li>
+            <li>Registered in your name</li>
+          </ul>
+          <a class="btn white" href="#smash">Get a quote</a>
+        </article>
+      </div>
+      <p class="fine">All prices in GBP, VAT included. Already own a domain? We connect it free.</p>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="proof" class="wrap">
+    <h2 class="sec-title">People who <span class="hl">paid nothing</span></h2>
+    <p class="sec-sub">Fictional customers, real enthusiasm.</p>
+    <div class="quotes">
+      <figure class="quote">
+        <blockquote>Two agencies quoted me four figures. FORGE did it for nothing and it slaps. My mates think I spent thousands.</blockquote>
+        <figcaption>Kel Adeyemi <span>Kel's Kitchen, Manchester</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>I emailed them my new price list at 9am. Site was updated by lunch. Still a fiver a month. I don't understand it and I don't care.</blockquote>
+        <figcaption>Stu Barrett <span>Barrett Plumbing &amp; Heating, Sheffield</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>Booked three weddings in the first month off the new site. It cost me literally zero pounds to get built. Ridiculous.</blockquote>
+        <figcaption>Freya Lindqvist <span>Northlight Photography, Glasgow</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="wrap">
+    <h2 class="sec-title">Questions? <span class="hl">Obviously.</span></h2>
+    <p class="sec-sub">"Free website" sounds like a scam. Here's why it isn't.</p>
+    <div class="faq">
+      <details>
+        <summary>How is the build free?</summary>
+        <p class="a">Hosting hundreds of small sites on modern infrastructure costs us pennies each. Your £5 a month more than covers your site's share over time, so we don't need to charge for the build. We only make money if you stick around — which means we only make money if the site's good.</p>
+      </details>
+      <details>
+        <summary>Will the £5 go up?</summary>
+        <p class="a">No. It's flat. It doesn't rise with traffic, pages or time. If that ever changed for new customers, existing customers keep their price.</p>
+      </details>
+      <details>
+        <summary>What's the markup on domains?</summary>
+        <p class="a">A couple of quid a year on top of what the registry charges us, quoted per ending before you buy. A .co.uk is usually about £12 a year all-in. The domain is registered in your name — you own it, not us.</p>
+      </details>
+      <details>
+        <summary>What if I want to leave?</summary>
+        <p class="a">Cancel by email, any time. We send you every word and image from your site and point your domain wherever you tell us. No exit fee, no guilt trip.</p>
+      </details>
+      <details>
+        <summary>Do you build online shops?</summary>
+        <p class="a">No. We build brilliant brochure sites — up to five pages that tell people what you do, show your work and get them to call you. If you need a full shop, we'll say so honestly and point you elsewhere.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- SMASH CTA -->
+  <section class="smash" id="smash">
+    <div class="wrap">
+      <h2>Stop paying <span class="zero">£0</span>-worthy money for websites</h2>
+      <p>Email us what your business does. We'll reply within one working day with a plan and zero invoices.</p>
+      <a class="btn" href="mailto:oi@forgesites.example">Email oi@forgesites.example</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <p class="brand">FORGE</p>
+        <address>
+          Forge Sites Ltd (fictional)<br>
+          Unit 9, Anvil Yard, Digbeth,<br>
+          Birmingham B9 4AA<br>
+          <a href="mailto:oi@forgesites.example">oi@forgesites.example</a><br>
+          <a href="tel:+441214960000">0121 496 0000</a>
+        </address>
+      </div>
+      <ul>
+        <li><a href="#deal">The deal</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#proof">Proof</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <ul>
+        <li><a href="#smash">Start now</a></li>
+        <li><a href="../index.html">Prototype gallery</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>© 2026 Forge Sites Ltd. A fictional brand for demonstration.</span>
+      <span>Prices in GBP. VAT included. No nonsense included either.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="gallery-badge" href="../index.html">Part of the FREE prototype gallery</a>
+
+</body>
+</html>

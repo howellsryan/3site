@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumina — Free website builds, £5/month hosting</title>
+<meta name="description" content="Lumina builds your business website for £0. You pay £5 a month for hosting, nothing more. Custom domains at cost plus a small markup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1e1b3a;
+    --ink-soft:#4c4869;
+    --surface:rgba(255,255,255,.55);
+    --surface-strong:rgba(255,255,255,.78);
+    --line:rgba(255,255,255,.65);
+    --violet:#6d5ae6;
+    --violet-deep:#4c3bcf;
+    --sky:#8ed0ff;
+    --mint:#a7f0d1;
+    --peach:#ffd4b8;
+    --radius:22px;
+    --font-display:"Sora",sans-serif;
+    --font-body:"Inter",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:#eef1fb;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--violet);color:#fff}
+
+  /* ---------- aurora backdrop ---------- */
+  .aurora{
+    position:fixed;inset:0;z-index:-1;overflow:hidden;
+    background:linear-gradient(160deg,#f2f4ff 0%,#eaf2ff 40%,#f6efff 100%);
+  }
+  .aurora span{
+    position:absolute;border-radius:50%;filter:blur(90px);opacity:.65;
+    animation:drift 26s ease-in-out infinite alternate;
+  }
+  .aurora .b1{width:52vw;height:52vw;min-width:420px;min-height:420px;background:#b9a8ff;top:-18%;left:-12%}
+  .aurora .b2{width:44vw;height:44vw;min-width:380px;min-height:380px;background:var(--sky);top:8%;right:-14%;animation-delay:-8s}
+  .aurora .b3{width:40vw;height:40vw;min-width:340px;min-height:340px;background:var(--mint);bottom:-16%;left:14%;animation-delay:-16s}
+  .aurora .b4{width:34vw;height:34vw;min-width:300px;min-height:300px;background:var(--peach);bottom:6%;right:6%;animation-delay:-4s;opacity:.5}
+  @keyframes drift{
+    from{transform:translate3d(0,0,0) scale(1)}
+    to{transform:translate3d(6vw,-5vh,0) scale(1.12)}
+  }
+
+  a{color:var(--violet-deep)}
+  :focus-visible{outline:3px solid var(--violet-deep);outline-offset:3px;border-radius:6px}
+
+  .wrap{width:min(1120px,92vw);margin-inline:auto}
+
+  /* ---------- glass primitives ---------- */
+  .glass{
+    background:var(--surface);
+    backdrop-filter:blur(18px) saturate(150%);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:0 18px 48px -22px rgba(78,66,180,.28), inset 0 1px 0 rgba(255,255,255,.8);
+  }
+
+  /* ---------- nav ---------- */
+  header.site{
+    position:sticky;top:14px;z-index:40;
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:.7rem 1.2rem;margin-top:14px;
+  }
+  .logo{
+    font-family:var(--font-display);font-weight:800;font-size:1.25rem;
+    letter-spacing:-.02em;text-decoration:none;color:var(--ink);
+    display:flex;align-items:center;gap:.5rem;
+  }
+  .logo svg{flex:none}
+  .nav ul{display:flex;gap:1.6rem;list-style:none}
+  .nav ul a{
+    text-decoration:none;color:var(--ink-soft);font-weight:500;font-size:.95rem;
+    transition:color .18s;
+  }
+  .nav ul a:hover{color:var(--violet-deep)}
+  .btn{
+    display:inline-block;font-family:var(--font-display);font-weight:700;
+    padding:.78rem 1.6rem;border-radius:999px;text-decoration:none;cursor:pointer;
+    font-size:.98rem;border:1px solid transparent;
+    transition:transform .18s,box-shadow .18s,background .18s;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--violet) 0%,var(--violet-deep) 100%);
+    color:#fff;box-shadow:0 10px 26px -10px rgba(76,59,207,.55);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px rgba(76,59,207,.6)}
+  .btn-ghost{
+    background:var(--surface-strong);color:var(--ink);border-color:var(--line);
+    backdrop-filter:blur(12px);
+  }
+  .btn-ghost:hover{transform:translateY(-2px)}
+  @media(max-width:760px){.nav ul{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:5.5rem 0 4rem;text-align:center}
+  .hero .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-size:.85rem;font-weight:600;color:var(--violet-deep);
+    padding:.45rem 1.05rem;border-radius:999px;margin-bottom:1.6rem;
+  }
+  .hero .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--violet);box-shadow:0 0 12px var(--violet)}
+  h1{
+    font-family:var(--font-display);
+    font-size:clamp(2.4rem,6.4vw,4.6rem);
+    line-height:1.06;letter-spacing:-.035em;font-weight:800;
+    max-width:17ch;margin:0 auto 1.3rem;
+  }
+  h1 .shine{
+    background:linear-gradient(100deg,var(--violet-deep),#7a9bff 55%,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lede{
+    max-width:52ch;margin:0 auto 2.2rem;color:var(--ink-soft);
+    font-size:clamp(1.02rem,1.6vw,1.2rem);
+  }
+  .hero .cta-row{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+  .hero .price-chips{
+    display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:2.6rem;
+  }
+  .chip{
+    padding:.55rem 1.1rem;border-radius:999px;font-size:.88rem;font-weight:600;
+    color:var(--ink);
+  }
+  .chip strong{color:var(--violet-deep)}
+
+  /* hero glass mock */
+  .hero-panel{
+    margin:3.4rem auto 0;max-width:860px;padding:1.1rem;
+    text-align:left;
+  }
+  .browser-bar{display:flex;align-items:center;gap:.45rem;padding:.2rem .3rem .85rem}
+  .browser-bar i{width:11px;height:11px;border-radius:50%;background:#d9d5f5;display:block}
+  .browser-bar .url{
+    flex:1;margin-left:.6rem;background:rgba(255,255,255,.6);border-radius:8px;
+    font-size:.78rem;color:var(--ink-soft);padding:.3rem .8rem;border:1px solid var(--line);
+  }
+  .mock{
+    border-radius:14px;overflow:hidden;
+    background:linear-gradient(150deg,#ffffffcc,#f0edffcc);
+    border:1px solid var(--line);
+    padding:clamp(1.2rem,4vw,2.4rem);
+    display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+  }
+  .mock .m-title{font-family:var(--font-display);font-weight:700;font-size:clamp(1.1rem,2.6vw,1.6rem);letter-spacing:-.02em}
+  .mock .m-line{height:10px;border-radius:6px;background:linear-gradient(90deg,#dcd8f8,#e9e6fb);margin-top:.7rem}
+  .mock .m-line.short{width:62%}
+  .mock .m-cta{
+    display:inline-block;margin-top:1.2rem;background:var(--violet);color:#fff;
+    font-size:.8rem;font-weight:600;padding:.5rem 1rem;border-radius:8px;
+  }
+  .mock .m-art{
+    aspect-ratio:4/3;border-radius:12px;
+    background:
+      radial-gradient(circle at 30% 30%,var(--sky),transparent 60%),
+      radial-gradient(circle at 75% 70%,var(--peach),transparent 55%),
+      linear-gradient(135deg,#cfd8ff,#e8dcff);
+  }
+  @media(max-width:640px){.mock{grid-template-columns:1fr}}
+
+  /* ---------- sections shared ---------- */
+  section{padding:4.4rem 0}
+  .kicker{
+    font-family:var(--font-display);font-size:.82rem;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--violet-deep);
+    margin-bottom:.7rem;
+  }
+  h2{
+    font-family:var(--font-display);font-size:clamp(1.7rem,3.6vw,2.5rem);
+    letter-spacing:-.03em;line-height:1.15;margin-bottom:.9rem;max-width:24ch;
+  }
+  .section-head p{color:var(--ink-soft);max-width:56ch}
+  .center .section-head{text-align:center}
+  .center .section-head h2,.center .section-head p{margin-inline:auto}
+
+  /* ---------- features ---------- */
+  .feat-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2.6rem;
+  }
+  .feat{
+    padding:1.7rem 1.6rem;transition:transform .22s,box-shadow .22s;
+  }
+  .feat:hover{transform:translateY(-5px)}
+  .feat .icon{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(135deg,#eae6ff,#dcefff);margin-bottom:1.1rem;
+    border:1px solid var(--line);
+  }
+  .feat h3{font-family:var(--font-display);font-size:1.08rem;font-weight:700;letter-spacing:-.01em;margin-bottom:.5rem}
+  .feat p{font-size:.95rem;color:var(--ink-soft)}
+  @media(max-width:900px){.feat-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.feat-grid{grid-template-columns:1fr}}
+
+  /* ---------- how it works ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2.6rem;counter-reset:step}
+  .step{padding:1.7rem 1.6rem;position:relative}
+  .step::before{
+    counter-increment:step;content:"0" counter(step);
+    font-family:var(--font-display);font-weight:800;font-size:2.2rem;
+    background:linear-gradient(135deg,var(--violet),#8ea8ff);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    display:block;margin-bottom:.6rem;
+  }
+  .step h3{font-family:var(--font-display);font-size:1.05rem;margin-bottom:.45rem}
+  .step p{font-size:.95rem;color:var(--ink-soft)}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+
+  /* ---------- pricing ---------- */
+  .price-grid{
+    display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:1.3rem;
+    margin-top:2.8rem;align-items:stretch;
+  }
+  .price-card{padding:2rem 1.8rem;display:flex;flex-direction:column}
+  .price-card.hero-card{
+    background:linear-gradient(160deg,rgba(109,90,230,.92),rgba(76,59,207,.95));
+    color:#fff;border:1px solid rgba(255,255,255,.35);
+    box-shadow:0 26px 60px -22px rgba(76,59,207,.6);
+  }
+  .price-card .plan{font-family:var(--font-display);font-weight:700;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+  .price-card .amount{
+    font-family:var(--font-display);font-weight:800;
+    font-size:clamp(2.6rem,5vw,3.6rem);letter-spacing:-.04em;margin:.7rem 0 .1rem;
+  }
+  .price-card .amount small{font-size:1rem;font-weight:600;letter-spacing:0}
+  .price-card .tagline{font-size:.92rem;opacity:.85;margin-bottom:1.4rem}
+  .price-card ul{list-style:none;margin:0 0 1.8rem;display:grid;gap:.6rem;font-size:.94rem}
+  .price-card ul li{display:flex;gap:.6rem;align-items:flex-start}
+  .price-card ul li::before{
+    content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;
+    background:
+      linear-gradient(135deg,var(--mint),var(--sky));
+    -webkit-mask:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>') center/100% no-repeat;
+    mask:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>') center/100% no-repeat;
+  }
+  .price-card.hero-card ul li::before{background:#fff}
+  .price-card .btn{margin-top:auto;text-align:center}
+  .price-card.hero-card .btn{background:#fff;color:var(--violet-deep)}
+  .price-note{text-align:center;margin-top:1.6rem;font-size:.88rem;color:var(--ink-soft)}
+  @media(max-width:900px){.price-grid{grid-template-columns:1fr;max-width:460px;margin-inline:auto}}
+
+  /* ---------- testimonials ---------- */
+  .quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2.6rem}
+  .quote{padding:1.8rem 1.6rem;display:flex;flex-direction:column;gap:1.2rem}
+  .quote blockquote{font-size:.98rem;line-height:1.65;color:var(--ink)}
+  .quote blockquote::before{
+    content:"“";display:block;font-family:var(--font-display);font-size:2.6rem;
+    line-height:.6;color:var(--violet);margin-bottom:.6rem;
+  }
+  .quote figcaption{display:flex;align-items:center;gap:.8rem;margin-top:auto}
+  .avatar{
+    width:42px;height:42px;border-radius:50%;flex:none;
+    display:grid;place-items:center;color:#fff;font-weight:700;font-size:.9rem;
+    font-family:var(--font-display);
+  }
+  .quote figcaption b{display:block;font-size:.92rem}
+  .quote figcaption span{font-size:.82rem;color:var(--ink-soft)}
+  @media(max-width:900px){.quote-grid{grid-template-columns:1fr}}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:760px;margin:2.4rem auto 0;display:grid;gap:.9rem}
+  .faq details{padding:0;overflow:hidden}
+  .faq summary{
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;
+    align-items:center;gap:1rem;padding:1.15rem 1.4rem;
+    font-family:var(--font-display);font-weight:600;font-size:1rem;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{
+    content:"+";font-size:1.4rem;font-weight:400;color:var(--violet-deep);
+    transition:transform .25s;flex:none;
+  }
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq .a{padding:0 1.4rem 1.25rem;color:var(--ink-soft);font-size:.95rem}
+
+  /* ---------- final CTA ---------- */
+  .final{
+    text-align:center;padding:3.6rem clamp(1.4rem,5vw,4rem);
+    background:linear-gradient(150deg,rgba(255,255,255,.7),rgba(240,236,255,.55));
+  }
+  .final h2{margin-inline:auto}
+  .final p{color:var(--ink-soft);max-width:46ch;margin:0 auto 2rem}
+
+  /* ---------- footer ---------- */
+  footer.site{
+    margin:4rem 0 2rem;padding:2.4rem clamp(1.4rem,4vw,3rem);
+    font-size:.9rem;color:var(--ink-soft);
+  }
+  .foot-grid{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between}
+  .foot-grid .col{min-width:180px}
+  footer .logo{font-size:1.1rem;margin-bottom:.6rem}
+  footer address{font-style:normal;line-height:1.8}
+  footer ul{list-style:none;line-height:2}
+  footer a{color:var(--ink-soft);text-decoration:none}
+  footer a:hover{color:var(--violet-deep);text-decoration:underline}
+  .legal{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(30,27,58,.1);font-size:.82rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+
+  /* gallery badge */
+  .gallery-badge{
+    position:fixed;bottom:16px;right:16px;z-index:50;
+    font-size:.78rem;font-weight:600;text-decoration:none;color:var(--ink);
+    padding:.5rem .95rem;border-radius:999px;
+  }
+  .gallery-badge:hover{color:var(--violet-deep)}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
+
+<header class="site wrap">
+  <nav class="nav glass" aria-label="Main">
+    <a class="logo" href="#top" aria-label="Lumina home">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13" r="11" stroke="url(#lg)" stroke-width="3"/><circle cx="13" cy="13" r="4.5" fill="#6d5ae6"/><defs><linearGradient id="lg" x1="0" y1="0" x2="26" y2="26"><stop stop-color="#6d5ae6"/><stop offset="1" stop-color="#8ed0ff"/></linearGradient></defs></svg>
+      Lumina
+    </a>
+    <ul>
+      <li><a href="#features">Why Lumina</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#pricing">Start free</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <p class="eyebrow glass reveal"><span class="dot" aria-hidden="true"></span> The website is free. Really.</p>
+    <h1 class="reveal">Your business website, <span class="shine">built for £0</span></h1>
+    <p class="lede reveal">We design and build your site for nothing, then host it for a flat £5 a month. No design fees, no surprise invoices, no lock-in — cancel whenever you like and keep your content.</p>
+    <div class="cta-row reveal">
+      <a class="btn btn-primary" href="#pricing">Get my free website</a>
+      <a class="btn btn-ghost" href="#how">See how it works</a>
+    </div>
+    <div class="price-chips reveal" role="list" aria-label="Pricing at a glance">
+      <span class="chip glass" role="listitem">Build — <strong>£0</strong></span>
+      <span class="chip glass" role="listitem">Hosting — <strong>£5/month</strong></span>
+      <span class="chip glass" role="listitem">Domain — <strong>at cost + small markup</strong></span>
+    </div>
+
+    <div class="hero-panel glass reveal" aria-hidden="true">
+      <div class="browser-bar"><i></i><i></i><i></i><span class="url">https://your-business.co.uk</span></div>
+      <div class="mock">
+        <div>
+          <div class="m-title">Your name up in lights</div>
+          <div class="m-line"></div>
+          <div class="m-line short"></div>
+          <span class="m-cta">Book now</span>
+        </div>
+        <div class="m-art"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="wrap center">
+    <div class="section-head reveal">
+      <p class="kicker">Why Lumina</p>
+      <h2>Everything a small business site needs, nothing it doesn't</h2>
+      <p>We keep our costs low by hosting hundreds of sites on fast, modern infrastructure — so we can afford to build yours for free and charge only for the hosting.</p>
+    </div>
+    <div class="feat-grid">
+      <article class="feat glass reveal">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4c3bcf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+        <h3>Live in days, not months</h3>
+        <p>Send us your logo, a few photos and what you do. Most sites go live within five working days.</p>
+      </article>
+      <article class="feat glass reveal">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4c3bcf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <h3>Designed by humans</h3>
+        <p>No cookie-cutter templates. A designer lays out your pages around your business, your colours and your voice.</p>
+      </article>
+      <article class="feat glass reveal">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4c3bcf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Fast, secure hosting</h3>
+        <p>Your £5 covers global edge hosting, an SSL certificate, backups and updates. It loads quickly everywhere.</p>
+      </article>
+      <article class="feat glass reveal">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4c3bcf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20a15.3 15.3 0 010-20z"/></svg></div>
+        <h3>Your own domain</h3>
+        <p>We register yourbusiness.co.uk at cost plus a small markup, quoted per ending before you commit.</p>
+      </article>
+      <article class="feat glass reveal">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4c3bcf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <h3>Small edits included</h3>
+        <p>New opening hours, a price change, a fresh photo — email us and we'll update it, no extra charge.</p>
+      </article>
+      <article class="feat glass reveal">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4c3bcf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="10"/></svg></div>
+        <h3>No lock-in, ever</h3>
+        <p>Cancel any time. We'll hand over your content and point your domain wherever you ask. No exit fees.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="wrap center">
+    <div class="section-head reveal">
+      <p class="kicker">How it works</p>
+      <h2>From first email to live site in three steps</h2>
+    </div>
+    <div class="steps">
+      <article class="step glass reveal">
+        <h3>Tell us about your business</h3>
+        <p>A ten-minute form or a phone call. What you do, who it's for, and anything you'd like us to include.</p>
+      </article>
+      <article class="step glass reveal">
+        <h3>We build it — free</h3>
+        <p>A designer builds your site and sends you a private preview link. Ask for changes until you're happy.</p>
+      </article>
+      <article class="step glass reveal">
+        <h3>Go live for £5 a month</h3>
+        <p>Approve the preview and we publish it. Hosting is a flat £5 a month from that day, cancel any time.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="wrap center">
+    <div class="section-head reveal">
+      <p class="kicker">Pricing</p>
+      <h2>One price, no asterisks</h2>
+      <p>The build costs nothing because we only earn when your site is live and you're happy to keep it.</p>
+    </div>
+    <div class="price-grid">
+      <article class="price-card glass reveal">
+        <p class="plan">Website build</p>
+        <p class="amount">£0</p>
+        <p class="tagline">One-off. Genuinely free.</p>
+        <ul>
+          <li>Custom design, built for you</li>
+          <li>Up to five pages of content</li>
+          <li>Mobile-friendly and accessible</li>
+          <li>Unlimited preview revisions</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">Start your build</a>
+      </article>
+      <article class="price-card hero-card glass reveal">
+        <p class="plan">Hosting</p>
+        <p class="amount">£5<small>/month</small></p>
+        <p class="tagline">Flat. Forever. Cancel any time.</p>
+        <ul>
+          <li>Fast global edge hosting</li>
+          <li>SSL certificate included</li>
+          <li>Daily backups &amp; monitoring</li>
+          <li>Small content edits included</li>
+          <li>Email support from real people</li>
+        </ul>
+        <a class="btn" href="#contact">Get started</a>
+      </article>
+      <article class="price-card glass reveal">
+        <p class="plan">Custom domain</p>
+        <p class="amount">At cost<small> + markup</small></p>
+        <p class="tagline">Optional add-on, quoted per ending.</p>
+        <ul>
+          <li>.co.uk typically £12/year</li>
+          <li>.com typically £15/year</li>
+          <li>Renewal price shown up front</li>
+          <li>You own the domain, always</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">Ask for a quote</a>
+      </article>
+    </div>
+    <p class="price-note reveal">All prices in GBP and include VAT. Domain prices vary by ending; we quote before you buy.</p>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="wrap center" aria-label="Customer stories">
+    <div class="section-head reveal">
+      <p class="kicker">Customer stories</p>
+      <h2>Small businesses, properly online</h2>
+    </div>
+    <div class="quote-grid">
+      <figure class="quote glass reveal">
+        <blockquote>I'd been quoted £1,800 for a website. Lumina built ours for nothing and it looks better than the quote did. The £5 a month feels almost too fair.</blockquote>
+        <figcaption>
+          <span class="avatar" style="background:linear-gradient(135deg,#6d5ae6,#8ed0ff)" aria-hidden="true">PB</span>
+          <span><b>Priya Bhatt</b><span>Wildfern Florists, Harrogate</span></span>
+        </figcaption>
+      </figure>
+      <figure class="quote glass reveal">
+        <blockquote>Went from a Facebook page to a proper site with online booking in a week. Customers keep telling me how easy it is to find our opening hours now.</blockquote>
+        <figcaption>
+          <span class="avatar" style="background:linear-gradient(135deg,#4c3bcf,#a7f0d1)" aria-hidden="true">DO</span>
+          <span><b>Daniel Okafor</b><span>Okafor &amp; Sons Barbers, Bristol</span></span>
+        </figcaption>
+      </figure>
+      <figure class="quote glass reveal">
+        <blockquote>When we changed our menu they updated the site the same afternoon, at no charge. Three years in and it still costs a fiver a month. Astonishing.</blockquote>
+        <figcaption>
+          <span class="avatar" style="background:linear-gradient(135deg,#8ed0ff,#ffd4b8)" aria-hidden="true">MK</span>
+          <span><b>Mairi Kerr</b><span>The Copper Kettle Café, Oban</span></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="wrap center">
+    <div class="section-head reveal">
+      <p class="kicker">FAQ</p>
+      <h2>Fair questions, straight answers</h2>
+    </div>
+    <div class="faq">
+      <details class="glass reveal">
+        <summary>How can the build really be free?</summary>
+        <p class="a">We host hundreds of sites on modern edge infrastructure, so each one costs us pennies to run. The £5 monthly hosting comfortably covers our costs over time — we don't need to charge for the build, and we only profit if you stay because you're happy.</p>
+      </details>
+      <details class="glass reveal">
+        <summary>What does the £5 a month actually cover?</summary>
+        <p class="a">Hosting on a fast global network, your SSL certificate, daily backups, security updates and small content edits (opening hours, prices, photos). It's flat — it never goes up because your site gets more visitors.</p>
+      </details>
+      <details class="glass reveal">
+        <summary>Do I have to buy a domain from you?</summary>
+        <p class="a">No. If you already own a domain we'll connect it for free. If you'd like a new one, we register it at cost plus a small markup and quote the exact price — including renewals — before you commit. The domain is registered in your name, so it's yours.</p>
+      </details>
+      <details class="glass reveal">
+        <summary>What happens if I cancel?</summary>
+        <p class="a">You stop paying, we take the site down, and we send you your content and images. If you own your domain you can point it anywhere you like. There are no exit fees and no minimum term.</p>
+      </details>
+      <details class="glass reveal">
+        <summary>What kind of sites do you build?</summary>
+        <p class="a">Brochure-style sites of up to five pages: home, about, services or menu, gallery and contact. Perfect for cafés, trades, salons, studios and clinics. We don't build online shops or web apps — we'd rather do one thing brilliantly.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="wrap" id="contact">
+    <div class="final glass reveal">
+      <p class="kicker">Ready when you are</p>
+      <h2>Get your free website this week</h2>
+      <p>Tell us about your business today and you could be live by Friday. No deposit, no contract — just a site you're proud of.</p>
+      <a class="btn btn-primary" href="mailto:hello@lumina.example">Email hello@lumina.example</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site wrap glass">
+  <div class="foot-grid">
+    <div class="col">
+      <a class="logo" href="#top">Lumina</a>
+      <p>Free website builds, honest £5 hosting. Made in the UK for small businesses everywhere.</p>
+    </div>
+    <div class="col">
+      <address>
+        Lumina Web Studio Ltd (fictional)<br>
+        14 Prism Court, Leeds LS1 4XX<br>
+        <a href="mailto:hello@lumina.example">hello@lumina.example</a><br>
+        <a href="tel:+441134960000">0113 496 0000</a>
+      </address>
+    </div>
+    <div class="col">
+      <ul>
+        <li><a href="#features">Why Lumina</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <span>© 2026 Lumina Web Studio Ltd. A fictional brand for demonstration.</span>
+    <span>All prices in GBP, VAT included.</span>
+  </div>
+</footer>
+
+<a class="gallery-badge glass" href="../index.html">Part of the FREE prototype gallery</a>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>

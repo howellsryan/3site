@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Paste-Up Club — Free website builds, stuck together properly</title>
+<meta name="description" content="The Paste-Up Club builds handcrafted websites for £0 and hosts them for £5 a month flat. Custom domains at cost plus a small markup. Cut out the middleman, keep the glue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --kraft:#C29A66;
+    --kraft-deep:#A87F4C;
+    --paper:#FBF5E8;
+    --paper-warm:#F6EBD4;
+    --ink:#33291B;
+    --ink-soft:#5C5040;
+    --tomato:#C93A20;
+    --teal:#1D6B60;
+    --mustard:#DFA326;
+    --pencil:#8A7A63;
+    --wiggle:cubic-bezier(.34,1.56,.64,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Karla',sans-serif;
+    color:var(--ink);
+    font-size:1.05rem;
+    line-height:1.65;
+    overflow-x:hidden;
+    background:
+      radial-gradient(ellipse 120% 70% at 20% 0%,rgba(255,240,210,.25),transparent 60%),
+      repeating-linear-gradient(94deg,rgba(120,85,40,.05) 0 3px,transparent 3px 9px),
+      repeating-linear-gradient(-3deg,rgba(255,235,200,.05) 0 2px,transparent 2px 7px),
+      linear-gradient(160deg,var(--kraft),var(--kraft-deep));
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;line-height:1.08}
+  .hand{font-family:'Caveat',cursive}
+  a{color:var(--teal)}
+  :focus-visible{outline:3px dashed var(--tomato);outline-offset:4px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* ---------- paper + torn edges ---------- */
+  .sheet{
+    background:
+      repeating-linear-gradient(0deg,rgba(150,120,80,.035) 0 1px,transparent 1px 26px),
+      var(--paper);
+    box-shadow:0 14px 34px rgba(60,40,10,.3);
+    position:relative;
+  }
+  .torn{
+    clip-path:polygon(
+      0% 1.6%, 3% 0.4%, 7% 1.9%, 12% 0.6%, 18% 1.8%, 25% 0.5%, 31% 1.7%, 38% 0.8%,
+      45% 1.9%, 52% 0.4%, 59% 1.6%, 66% 0.7%, 73% 1.8%, 80% 0.5%, 87% 1.7%, 93% 0.6%, 100% 1.8%,
+      100% 98.4%, 96% 99.6%, 90% 98.2%, 84% 99.5%, 77% 98.3%, 70% 99.6%, 63% 98.2%,
+      56% 99.4%, 49% 98.3%, 42% 99.6%, 35% 98.2%, 28% 99.5%, 21% 98.4%, 14% 99.6%, 8% 98.2%, 3% 99.4%, 0% 98.3%
+    );
+  }
+  .tape{
+    position:absolute;width:120px;height:34px;
+    background:linear-gradient(105deg,rgba(255,250,225,.65),rgba(255,246,210,.85) 45%,rgba(250,240,205,.6));
+    border-left:2px dashed rgba(160,130,80,.35);
+    border-right:2px dashed rgba(160,130,80,.35);
+    box-shadow:0 3px 8px rgba(70,45,10,.18);
+    pointer-events:none;
+  }
+  .tilt-l{transform:rotate(-1.2deg)}
+  .tilt-r{transform:rotate(1.1deg)}
+  .sticker{
+    display:inline-block;
+    font-family:'Fraunces',serif;font-weight:800;
+    background:var(--tomato);color:var(--paper);
+    padding:10px 22px;border-radius:50% 46% 52% 48%/60% 52% 56% 44%;
+    box-shadow:0 5px 12px rgba(70,40,10,.3),inset 0 -3px 0 rgba(0,0,0,.14);
+    transform:rotate(-3deg);
+  }
+
+  /* ---------- header ---------- */
+  header{padding:26px 0 8px}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .logo{
+    font-family:'Fraunces',serif;font-weight:800;font-size:1.5rem;color:var(--paper);
+    text-decoration:none;
+    background:var(--ink);padding:8px 18px;transform:rotate(-1.6deg);display:inline-block;
+    box-shadow:0 5px 12px rgba(60,35,5,.35);
+  }
+  .logo em{font-style:normal;color:var(--mustard)}
+  .nav-links{display:flex;gap:8px;list-style:none;flex-wrap:wrap}
+  .nav-links a{
+    text-decoration:none;color:var(--ink);font-weight:700;font-size:.92rem;
+    background:var(--paper);padding:7px 15px;
+    box-shadow:0 3px 8px rgba(60,35,5,.25);
+    transform:rotate(-.6deg);display:inline-block;
+    transition:transform .25s var(--wiggle);
+  }
+  .nav-links li:nth-child(2n) a{transform:rotate(.9deg)}
+  .nav-links a:hover{transform:rotate(0) scale(1.06)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 84px}
+  .hero-sheet{padding:64px 56px 72px;max-width:860px;margin:0 auto}
+  .hero-sheet .tape{top:-14px;left:8%;transform:rotate(-5deg)}
+  .hero-sheet .tape.t2{left:auto;right:10%;transform:rotate(4deg)}
+  .hero h1{
+    font-size:clamp(2.5rem,6.6vw,4.5rem);font-weight:800;
+    max-width:16ch;
+  }
+  .hero h1 .snip{
+    color:var(--tomato);font-style:italic;font-weight:500;
+  }
+  .hero h1 .glued{
+    display:inline-block;background:var(--mustard);padding:0 .2em;
+    transform:rotate(-1.6deg);box-shadow:0 4px 8px rgba(70,45,10,.2);
+  }
+  .hero .lede{max-width:52ch;margin:24px 0 34px;color:var(--ink-soft);font-size:1.14rem}
+  .hero-ctas{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;font-family:'Karla',sans-serif;font-weight:700;font-size:1rem;
+    text-decoration:none;cursor:pointer;
+    padding:14px 30px;border:none;
+    box-shadow:0 6px 0 rgba(60,35,5,.35);
+    transform:rotate(-1deg);
+    transition:transform .25s var(--wiggle),box-shadow .25s ease;
+  }
+  .btn:hover{transform:rotate(0) translateY(-3px);box-shadow:0 9px 0 rgba(60,35,5,.3)}
+  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(60,35,5,.35)}
+  .btn-tomato{background:var(--tomato);color:#FFF6E8}
+  .btn-teal{background:var(--teal);color:#F2FBF4;transform:rotate(1deg)}
+  .hero-note{
+    font-family:'Caveat',cursive;font-size:1.5rem;color:var(--ink);
+    transform:rotate(-2deg);display:inline-block;
+  }
+  .hero-note svg{vertical-align:-8px}
+  .price-scrap{
+    position:absolute;right:-16px;top:-30px;
+    background:var(--teal);color:#F2FBF4;text-align:center;
+    padding:22px 26px;transform:rotate(6deg);
+    clip-path:polygon(4% 0,100% 3%,97% 96%,0 100%);
+    box-shadow:0 8px 18px rgba(50,30,5,.35);
+  }
+  .price-scrap b{font-family:'Fraunces',serif;font-size:2.3rem;font-weight:800;display:block;line-height:1}
+  .price-scrap span{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0}
+  .sec-label{
+    text-align:center;margin-bottom:46px;position:relative;
+  }
+  .sec-label h2{
+    display:inline-block;font-size:clamp(1.9rem,4.4vw,2.8rem);font-weight:800;
+    background:var(--paper);padding:14px 34px;transform:rotate(-1deg);
+    box-shadow:0 8px 20px rgba(60,35,5,.3);position:relative;
+  }
+  .sec-label .tape{width:90px;height:26px;top:-12px;left:50%;margin-left:-45px;transform:rotate(-3deg)}
+  .sec-label .hand-note{
+    display:block;font-family:'Caveat',cursive;font-size:1.45rem;color:#4A3413;margin-top:16px;transform:rotate(-1deg);
+  }
+
+  /* index cards (how it works) */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+  .card{
+    padding:36px 28px 32px;position:relative;
+    transition:transform .3s var(--wiggle);
+  }
+  .card:hover{transform:rotate(0) translateY(-6px) scale(1.02)}
+  .card .tape{top:-13px;left:50%;width:96px;margin-left:-48px;transform:rotate(-2deg)}
+  .card:nth-child(2) .tape{transform:rotate(3deg)}
+  .card .step-hand{
+    font-family:'Caveat',cursive;font-size:1.6rem;font-weight:600;color:var(--tomato);
+    display:block;margin-bottom:8px;
+  }
+  .card h3{font-size:1.4rem;font-weight:600;margin-bottom:10px}
+  .card p{color:var(--ink-soft);font-size:.98rem}
+
+  /* sticker wall (features) */
+  .wall{display:flex;flex-wrap:wrap;gap:26px;justify-content:center}
+  .patch{
+    flex:1 1 280px;max-width:340px;padding:26px 24px;position:relative;
+    transition:transform .3s var(--wiggle);
+  }
+  .patch:hover{transform:rotate(0) scale(1.03)}
+  .patch h3{font-size:1.25rem;font-weight:600;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+  .patch p{color:var(--ink-soft);font-size:.95rem}
+  .patch .pin{
+    position:absolute;top:-11px;left:24px;width:20px;height:20px;border-radius:50%;
+    box-shadow:0 3px 6px rgba(60,35,5,.4),inset -3px -3px 5px rgba(0,0,0,.25),inset 2px 3px 4px rgba(255,255,255,.5);
+  }
+  .pin-t{background:var(--tomato)}.pin-g{background:var(--teal)}.pin-m{background:var(--mustard)}
+  .patch .scissor{flex:none;width:24px;height:24px}
+
+  /* price tags (pricing) */
+  .tags{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;align-items:start}
+  .tag-card{
+    padding:40px 30px 34px;text-align:center;position:relative;
+    transition:transform .3s var(--wiggle);
+  }
+  .tag-card:hover{transform:rotate(0) translateY(-6px)}
+  .tag-hole{
+    width:22px;height:22px;border-radius:50%;
+    background:var(--kraft);box-shadow:inset 0 2px 5px rgba(60,35,5,.4);
+    margin:0 auto 16px;position:relative;
+  }
+  .tag-hole::after{
+    content:"";position:absolute;top:9px;left:50%;width:2px;height:26px;
+    background:rgba(90,60,20,.55);transform:rotate(14deg);transform-origin:top;
+  }
+  .tag-card h3{font-size:1.3rem;font-weight:600}
+  .tag-price{font-family:'Fraunces',serif;font-weight:800;font-size:3rem;line-height:1;margin:12px 0 2px}
+  .tag-per{font-weight:700;color:var(--ink-soft);font-size:.9rem;margin-bottom:18px}
+  .tag-card ul{list-style:none;text-align:left;max-width:240px;margin:0 auto 24px}
+  .tag-card li{padding:6px 0 6px 26px;position:relative;color:var(--ink-soft);font-size:.95rem}
+  .tag-card li::before{
+    content:"✂";position:absolute;left:0;top:5px;color:var(--tomato);font-size:.9rem;transform:rotate(-90deg);
+  }
+  .tag-card.best{outline:4px dashed var(--tomato);outline-offset:6px}
+  .best-flag{
+    position:absolute;top:-16px;right:-10px;
+    font-family:'Caveat',cursive;font-size:1.35rem;font-weight:600;color:var(--paper);
+    background:var(--tomato);padding:4px 16px;transform:rotate(5deg);
+    box-shadow:0 5px 10px rgba(70,40,10,.3);
+  }
+  .tags-foot{text-align:center;margin-top:34px}
+  .tags-foot .hand{font-size:1.5rem;color:#4A3413;transform:rotate(-1deg);display:inline-block}
+
+  /* notes (testimonials) */
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+  .note{padding:34px 26px;position:relative;transition:transform .3s var(--wiggle)}
+  .note:hover{transform:rotate(0) scale(1.02)}
+  .note .tape{top:-14px;right:16px;left:auto;width:88px;transform:rotate(7deg)}
+  .note:nth-child(2) .tape{right:auto;left:16px;transform:rotate(-6deg)}
+  .note blockquote{font-family:'Caveat',cursive;font-size:1.5rem;line-height:1.35;color:var(--ink)}
+  .note figcaption{margin-top:18px;font-weight:700;font-size:.9rem}
+  .note figcaption span{display:block;font-weight:400;color:var(--ink-soft);font-size:.84rem}
+
+  /* FAQ */
+  .faq{max-width:700px;margin:0 auto}
+  .faq details{
+    background:var(--paper-warm);margin-bottom:16px;position:relative;
+    box-shadow:0 8px 18px rgba(60,35,5,.25);
+    transform:rotate(-.4deg);
+  }
+  .faq details:nth-child(2n){transform:rotate(.5deg)}
+  .faq summary{
+    cursor:pointer;list-style:none;padding:20px 26px;
+    font-family:'Fraunces',serif;font-weight:600;font-size:1.12rem;
+    display:flex;justify-content:space-between;gap:16px;align-items:center;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{
+    content:"unfold";font-family:'Caveat',cursive;font-size:1.2rem;color:var(--tomato);flex:none;
+  }
+  .faq details[open] summary::after{content:"fold up"}
+  .faq details p{padding:0 26px 22px;color:var(--ink-soft)}
+
+  /* CTA */
+  .cta-sheet{max-width:720px;margin:0 auto;padding:56px 44px;text-align:center}
+  .cta-sheet .tape{top:-14px;left:12%;transform:rotate(-6deg)}
+  .cta-sheet .tape.t2{left:auto;right:12%;transform:rotate(5deg)}
+  .cta-sheet h2{font-size:clamp(2rem,4.8vw,3rem);font-weight:800;margin-bottom:14px}
+  .cta-sheet p{color:var(--ink-soft);margin-bottom:28px}
+
+  /* footer */
+  footer{padding:70px 0 120px;color:#3B2A12}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  footer h3{
+    font-family:'Fraunces',serif;font-weight:800;font-size:1.05rem;margin-bottom:12px;
+    color:#2E2008;
+  }
+  footer ul{list-style:none}
+  footer li{margin-bottom:8px;font-weight:500}
+  footer a{color:#2E2008;font-weight:700;text-decoration-thickness:2px}
+  footer a:hover{color:var(--tomato)}
+  footer address{font-style:normal}
+  .foot-small{
+    margin-top:44px;padding-top:20px;border-top:2px dashed rgba(60,35,5,.35);
+    font-size:.88rem;font-weight:500;
+  }
+
+  /* gallery badge */
+  .proto-badge{
+    position:fixed;bottom:16px;right:16px;z-index:50;
+    font-family:'Caveat',cursive;font-size:1.15rem;font-weight:600;
+    color:var(--ink);text-decoration:none;background:var(--paper);
+    padding:8px 18px;transform:rotate(-2deg);
+    box-shadow:0 5px 12px rgba(60,35,5,.35);
+    transition:transform .25s var(--wiggle);
+  }
+  .proto-badge:hover{transform:rotate(0) scale(1.05)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px) rotate(-2deg)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{transition:opacity .6s ease,transform .7s var(--wiggle)}
+  }
+
+  /* responsive */
+  @media (max-width:920px){
+    .cards,.tags,.notes{grid-template-columns:1fr}
+    .cards,.notes{max-width:520px;margin:0 auto}
+    .tags{max-width:440px;margin:0 auto}
+    .foot-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .hero-sheet{padding:46px 28px 56px}
+    .price-scrap{position:static;display:inline-block;margin-top:30px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top">The <em>Paste-Up</em> Club</a>
+    <ul class="nav-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#kit">What's in the kit</a></li>
+      <li><a href="#tags">Price tags</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="sheet torn hero-sheet tilt-l">
+      <span class="tape" aria-hidden="true"></span>
+      <span class="tape t2" aria-hidden="true"></span>
+      <div class="price-scrap" role="img" aria-label="The build costs zero pounds">
+        <b>£0</b>
+        <span>the build</span>
+      </div>
+      <h1 id="hero-title">We <span class="snip">cut out</span> the build fee and <span class="glued">glued in</span> a fiver.</h1>
+      <p class="lede">The Paste-Up Club makes handcrafted websites for small businesses. The making costs £0 — properly nothing — and the keeping costs £5 a month for hosting. Everything else on this page is just the details, nicely stuck down.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-tomato" href="#contact">Start my free site</a>
+        <a class="btn btn-teal" href="#tags">See the price tags</a>
+        <span class="hero-note" aria-hidden="true">no catch, promise ↷</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-label reveal">
+        <h2 id="how-title"><span class="tape" aria-hidden="true"></span>How the club works</h2>
+        <span class="hand-note" aria-hidden="true">three index cards, that's the whole process</span>
+      </div>
+      <div class="cards">
+        <article class="card sheet torn tilt-l reveal">
+          <span class="tape" aria-hidden="true"></span>
+          <span class="step-hand">first —</span>
+          <h3>Bring us your story</h3>
+          <p>A cuppa-length chat about your business: who you serve, what makes you good, what the site needs to do. We scribble notes; that's the brief sorted.</p>
+        </article>
+        <article class="card sheet torn tilt-r reveal">
+          <span class="tape" aria-hidden="true"></span>
+          <span class="step-hand">then —</span>
+          <h3>We cut, paste &amp; build</h3>
+          <p>Design, layout, words and pictures, assembled by hand into a proper website. You get a preview link and unlimited "hmm, bit more to the left" rounds. All free.</p>
+        </article>
+        <article class="card sheet torn tilt-l reveal">
+          <span class="tape" aria-hidden="true"></span>
+          <span class="step-hand">finally —</span>
+          <h3>Stick it to the internet</h3>
+          <p>Your site goes live on fast, secure hosting for £5 a month, flat. Want your own domain? We'll register it in your name at cost plus a small markup.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="kit" aria-labelledby="kit-title">
+    <div class="wrap">
+      <div class="sec-label reveal">
+        <h2 id="kit-title"><span class="tape" aria-hidden="true"></span>What's in the kit</h2>
+        <span class="hand-note" aria-hidden="true">everything below is included, nothing costs extra</span>
+      </div>
+      <div class="wall">
+        <article class="patch sheet torn tilt-l reveal">
+          <span class="pin pin-t" aria-hidden="true"></span>
+          <h3>A design that's yours</h3>
+          <p>Cut and pasted around your brand, not squeezed out of a template tube. If your shopfront is quirky, your site will be too.</p>
+        </article>
+        <article class="patch sheet torn tilt-r reveal">
+          <span class="pin pin-g" aria-hidden="true"></span>
+          <h3>Neat on every screen</h3>
+          <p>From big desktop monitors to cracked hand-me-down phones, the layout re-folds itself beautifully.</p>
+        </article>
+        <article class="patch sheet torn tilt-l reveal">
+          <span class="pin pin-m" aria-hidden="true"></span>
+          <h3>Google-friendly glue</h3>
+          <p>Fast pages, tidy structure and honest titles, so local searches find your business rather than the chain up the road.</p>
+        </article>
+        <article class="patch sheet torn tilt-r reveal">
+          <span class="pin pin-g" aria-hidden="true"></span>
+          <h3>Padlock &amp; backups in</h3>
+          <p>SSL certificate, daily backups and security patches, all covered by your fiver. Nothing peels off in the rain.</p>
+        </article>
+        <article class="patch sheet torn tilt-l reveal">
+          <span class="pin pin-m" aria-hidden="true"></span>
+          <h3>Free little edits</h3>
+          <p>New menu? New prices? Post us an email and small changes are pasted in within two working days.</p>
+        </article>
+        <article class="patch sheet torn tilt-r reveal">
+          <span class="pin pin-t" aria-hidden="true"></span>
+          <h3>Unstick any time</h3>
+          <p>No contracts, no exit fees. If you leave, we hand over your files and wave you off — no soggy guilt trip.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tags" aria-labelledby="tags-title">
+    <div class="wrap">
+      <div class="sec-label reveal">
+        <h2 id="tags-title"><span class="tape" aria-hidden="true"></span>The price tags</h2>
+        <span class="hand-note" aria-hidden="true">all three tags, written out in full</span>
+      </div>
+      <div class="tags">
+        <article class="tag-card sheet torn tilt-l reveal">
+          <span class="tag-hole" aria-hidden="true"></span>
+          <h3>The build</h3>
+          <p class="tag-price">£0</p>
+          <p class="tag-per">one-off — really</p>
+          <ul>
+            <li>Handcrafted design &amp; build</li>
+            <li>Up to five pages</li>
+            <li>Contact form included</li>
+            <li>Unlimited tweak rounds</li>
+          </ul>
+          <a class="btn btn-teal" href="#contact">Claim the free bit</a>
+        </article>
+        <article class="tag-card sheet torn best reveal">
+          <span class="best-flag" aria-hidden="true">the only bill!</span>
+          <span class="tag-hole" aria-hidden="true"></span>
+          <h3>Hosting</h3>
+          <p class="tag-price">£5</p>
+          <p class="tag-per">per month, flat</p>
+          <ul>
+            <li>Fast, secure hosting</li>
+            <li>SSL padlock included</li>
+            <li>Daily backups</li>
+            <li>Small edits included</li>
+            <li>Cancel whenever</li>
+          </ul>
+          <a class="btn btn-tomato" href="#contact">Go live</a>
+        </article>
+        <article class="tag-card sheet torn tilt-r reveal">
+          <span class="tag-hole" aria-hidden="true"></span>
+          <h3>Your own domain</h3>
+          <p class="tag-price">£12<span style="font-size:.4em">ish</span></p>
+          <p class="tag-per">per year, optional</p>
+          <ul>
+            <li>.co.uk from £12 a year</li>
+            <li>.com from £15 a year</li>
+            <li>Cost + small markup, per ending</li>
+            <li>Registered in your name</li>
+          </ul>
+          <a class="btn btn-teal" href="#contact">Add a domain</a>
+        </article>
+      </div>
+      <div class="tags-foot reveal">
+        <span class="hand">we make our pocket money on hosting &amp; domains — the build really is free ✂</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes" aria-labelledby="notes-title">
+    <div class="wrap">
+      <div class="sec-label reveal">
+        <h2 id="notes-title"><span class="tape" aria-hidden="true"></span>Notes from members</h2>
+        <span class="hand-note" aria-hidden="true">stuck to our studio wall, reproduced with permission</span>
+      </div>
+      <div class="notes">
+        <figure class="note sheet torn tilt-l reveal">
+          <span class="tape" aria-hidden="true"></span>
+          <blockquote>Quotes elsewhere started at £1,800. The Paste-Up lot built ours for nothing and it's the prettiest thing our chippy has ever owned.</blockquote>
+          <figcaption>Tommy &amp; June Ashworth <span>The Golden Batter, Blackpool</span></figcaption>
+        </figure>
+        <figure class="note sheet torn tilt-r reveal">
+          <span class="tape" aria-hidden="true"></span>
+          <blockquote>Five pounds a month! I spend more on washi tape. The enquiry form has brought in nine commissions since March.</blockquote>
+          <figcaption>Freya Lindqvist <span>Lindqvist Ceramics, Falmouth</span></figcaption>
+        </figure>
+        <figure class="note sheet torn tilt-l reveal">
+          <span class="tape" aria-hidden="true"></span>
+          <blockquote>Emailed about new opening hours at 9am. Fixed by 11. They even spotted a typo I'd missed for three years.</blockquote>
+          <figcaption>Bilal Hussain <span>Hussain &amp; Sons Hardware, Bradford</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-label reveal">
+        <h2 id="faq-title"><span class="tape" aria-hidden="true"></span>Folded-up answers</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Why is the build free? What's the trick?</summary>
+          <p>No trick — just arithmetic. Building your site costs us time once; hosting earns us £5 a month for years. We'd rather have hundreds of happy members on tiny bills than a few on enormous ones. This page is the entire agreement.</p>
+        </details>
+        <details>
+          <summary>What does my fiver actually pay for?</summary>
+          <p>Fast hosting, your SSL certificate, daily backups, security updates, and small content edits done within two working days. In short: everything needed to keep the site stuck up and looking fresh.</p>
+        </details>
+        <details>
+          <summary>Do I need my own domain?</summary>
+          <p>Not to start — we can launch you on a free address. When you want yourbusiness.co.uk, we register it at the registry cost plus a small, clearly quoted markup per ending. It's yours, in your name, forever.</p>
+        </details>
+        <details>
+          <summary>What if I want to leave the club?</summary>
+          <p>Just stop paying. No contract, no notice period, no exit fee. We'll hand over your site files and help repoint your domain. Membership was always voluntary.</p>
+        </details>
+        <details>
+          <summary>How long until I'm live?</summary>
+          <p>Usually five to ten working days from our first chat, mostly depending on how quickly you can send photos and details. The glue itself dries instantly.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="sheet torn cta-sheet tilt-r reveal">
+        <span class="tape" aria-hidden="true"></span>
+        <span class="tape t2" aria-hidden="true"></span>
+        <h2 id="cta-title">Fancy joining?</h2>
+        <p>Send one email about your business. We'll reply within a working day with a start date — and then we get the scissors out.</p>
+        <a class="btn btn-tomato" href="mailto:stick@pasteupclub.example">Email stick@pasteupclub.example</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>The Paste-Up Club</h3>
+        <p>Handcrafted websites, built for £0 and hosted for £5 a month. A fictional studio assembled for this design prototype.</p>
+      </div>
+      <div>
+        <h3>Write to us</h3>
+        <address>
+          <ul>
+            <li><a href="mailto:stick@pasteupclub.example">stick@pasteupclub.example</a></li>
+            <li><a href="tel:+441134960531">0113 496 0531</a></li>
+            <li>The Old Print Room, 7 Cartol Lane,<br>Leeds LS2 8JR</li>
+          </ul>
+        </address>
+      </div>
+      <div>
+        <h3>Rifle through</h3>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#kit">What's in the kit</a></li>
+          <li><a href="#tags">Price tags</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-small">© 2026 The Paste-Up Club — cut, pasted and entirely made up. Please recycle this footer.</p>
+  </div>
+</footer>
+
+<a class="proto-badge" href="../index.html">Part of the FREE prototype gallery</a>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: .12 });
+    reveals.forEach(el => io.observe(el));
+  }
+</script>
+</body>
+</html>

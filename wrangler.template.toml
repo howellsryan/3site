@@ -1,0 +1,9 @@
+# Generic Wrangler config for a customer site on Cloudflare Pages.
+# Stamped out per site by scripts/new-site.mjs — do not deploy this file directly.
+#
+# {{SLUG}}         -> customer slug, becomes the Pages project name
+# The deployable unit is always the static ./public directory.
+
+name = "{{SLUG}}"
+compatibility_date = "2026-07-01"
+pages_build_output_dir = "public"

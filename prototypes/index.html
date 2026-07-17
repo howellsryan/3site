@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FREE — Landing Page Prototype Gallery</title>
+<meta name="description" content="Twelve radically different landing-page designs for the FREE website business. Pick a favourite, or show a customer what £0 buys.">
+<style>
+  :root{
+    --bg:#0d0d0f; --panel:#151519; --line:#26262c; --ink:#f2f0ea; --dim:#9b9892;
+    --acc:#e8c547;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"Space Grotesk",system-ui,sans-serif;
+    line-height:1.55;min-height:100dvh;
+  }
+  a{color:inherit}
+  .wrap{max-width:72rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+  header{padding:clamp(3rem,10vh,6rem) 0 2.5rem;border-bottom:1px solid var(--line)}
+  .kicker{color:var(--acc);font-size:.8rem;letter-spacing:.25em;text-transform:uppercase}
+  h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;letter-spacing:-.02em;margin:.5rem 0 1rem}
+  h1 em{font-style:normal;color:var(--acc)}
+  .lede{color:var(--dim);max-width:44ch;font-size:1.05rem}
+  .grid{
+    list-style:none;padding:2.5rem 0 4rem;
+    display:grid;gap:1rem;
+    grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));
+  }
+  .card{
+    position:relative;border:1px solid var(--line);background:var(--panel);
+    border-radius:.75rem;padding:1.4rem 1.4rem 1.2rem;
+    display:flex;flex-direction:column;gap:.55rem;
+    transition:transform .18s ease,border-color .18s ease;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-3px);border-color:var(--acc)}
+  @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+  .num{font-size:.75rem;color:var(--dim);font-variant-numeric:tabular-nums;letter-spacing:.15em}
+  .card h2{font-size:1.15rem;letter-spacing:-.01em}
+  .card h2 a{text-decoration:none}
+  .card h2 a::after{content:"";position:absolute;inset:0}
+  .card h2 a:focus-visible{outline:none}
+  .card:has(a:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+  .card p{color:var(--dim);font-size:.9rem;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:.4rem}
+  .tag{
+    font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+    border:1px solid var(--line);border-radius:99px;padding:.15rem .6rem;color:var(--dim);
+  }
+  .tag.hot{border-color:var(--acc);color:var(--acc)}
+  footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.85rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">Prototype gallery · 12 designs</p>
+    <h1>One business.<br><em>Twelve</em> ways to sell it.</h1>
+    <p class="lede">Every page below pitches the same offer — a free website build with £5/month hosting — in a completely different visual language. Open them, break them, pick a favourite.</p>
+  </div>
+</header>
+<main class="wrap">
+  <ul class="grid">
+    <li class="card"><span class="num">01</span><h2><a href="01-lumina-glass/">Lumina Glass</a></h2><p>Frosted glassmorphism over an aurora gradient — the polished SaaS look.</p><div class="tags"><span class="tag">glassmorphism</span><span class="tag">light</span></div></li>
+    <li class="card"><span class="num">02</span><h2><a href="02-brutalist-forge/">Brutalist Forge</a></h2><p>Thick borders, hard shadows, clashing colour and oversized raw type.</p><div class="tags"><span class="tag">neo-brutalism</span><span class="tag">loud</span></div></li>
+    <li class="card"><span class="num">03</span><h2><a href="03-orbital-3d/">Orbital 3D</a></h2><p>A real Three.js WebGL scene as the hero — geometry that follows your cursor.</p><div class="tags"><span class="tag hot">3D · WebGL</span><span class="tag">extreme</span></div></li>
+    <li class="card"><span class="num">04</span><h2><a href="04-editorial-swiss/">Editorial Swiss</a></h2><p>Strict grid, huge serifs, hairline rules — a design magazine, not a website.</p><div class="tags"><span class="tag">editorial</span><span class="tag">print</span></div></li>
+    <li class="card"><span class="num">05</span><h2><a href="05-terminal-retro/">Terminal Retro</a></h2><p>Green phosphor, scanlines and a typewriter hero; pricing as a shell session.</p><div class="tags"><span class="tag">CRT</span><span class="tag">mono</span></div></li>
+    <li class="card"><span class="num">06</span><h2><a href="06-neon-cyber/">Neon Cyber</a></h2><p>Magenta-cyan neon on black, glitch hovers and angled sections.</p><div class="tags"><span class="tag">cyberpunk</span><span class="tag">dark</span></div></li>
+    <li class="card"><span class="num">07</span><h2><a href="07-soft-clay/">Soft Clay</a></h2><p>Squishy pastel claymorphism with playful micro-interactions.</p><div class="tags"><span class="tag">claymorphism</span><span class="tag">friendly</span></div></li>
+    <li class="card"><span class="num">08</span><h2><a href="08-noir-luxury/">Noir Luxury</a></h2><p>Near-black minimalism, champagne accents, slow elegant reveals.</p><div class="tags"><span class="tag">luxury</span><span class="tag">serif</span></div></li>
+    <li class="card"><span class="num">09</span><h2><a href="09-bento-pop/">Bento Pop</a></h2><p>A dense bento grid of tiles in vibrant pop colours with tilt hovers.</p><div class="tags"><span class="tag">bento</span><span class="tag">maximal</span></div></li>
+    <li class="card"><span class="num">10</span><h2><a href="10-particle-void/">Particle Void</a></h2><p>Thousands of canvas particles forming words, scattered by your cursor.</p><div class="tags"><span class="tag hot">canvas</span><span class="tag">extreme</span></div></li>
+    <li class="card"><span class="num">11</span><h2><a href="11-paper-collage/">Paper Collage</a></h2><p>Torn edges, tape, stickers and craft textures — handmade and warm.</p><div class="tags"><span class="tag">collage</span><span class="tag">tactile</span></div></li>
+    <li class="card"><span class="num">12</span><h2><a href="12-liquid-chrome/">Liquid Chrome</a></h2><p>Y2K liquid metal: chrome text, SVG-filter goo and holographic sheen.</p><div class="tags"><span class="tag hot">Y2K</span><span class="tag">extreme</span></div></li>
+  </ul>
+</main>
+<footer>
+  <div class="wrap">
+    <span>FREE — websites for £0, hosting £5/month.</span>
+    <span>Static · no build step · hosted on Cloudflare Pages</span>
+  </div>
+</footer>
+</body>
+</html>

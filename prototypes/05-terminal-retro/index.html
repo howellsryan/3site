@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>phosphor.sh — free website builds · £5/mo hosting</title>
+<meta name="description" content="phosphor.sh builds your website for £0 and hosts it for a flat £5 a month. Custom domains at cost plus a small markup. Green phosphor, zero nonsense.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#020a04;
+    --panel:#04120a;
+    --green:#37ff7a;
+    --green-dim:#8ee6ac;
+    --green-dark:#0f3d22;
+    --amber:#ffd75e;
+    --white:#d9ffe7;
+    --display:"VT323",monospace;
+    --mono:"IBM Plex Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--green-dim);font-family:var(--mono);
+    font-size:15px;line-height:1.7;overflow-x:hidden;
+  }
+  ::selection{background:var(--green);color:var(--bg)}
+  a{color:var(--green)}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+  /* CRT overlay: scanlines + vignette + flicker */
+  .crt::before{
+    content:"";position:fixed;inset:0;z-index:100;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);
+  }
+  .crt::after{
+    content:"";position:fixed;inset:0;z-index:101;pointer-events:none;
+    background:radial-gradient(ellipse at center,transparent 55%,rgba(0,10,4,.55) 100%);
+    animation:flicker 4s infinite;
+  }
+  @keyframes flicker{
+    0%,100%{opacity:1}
+    92%{opacity:1}
+    93%{opacity:.86}
+    94%{opacity:1}
+    97%{opacity:.93}
+    98%{opacity:1}
+  }
+
+  .glow{text-shadow:0 0 6px rgba(55,255,122,.7),0 0 18px rgba(55,255,122,.28)}
+
+  .wrap{width:min(980px,94vw);margin-inline:auto}
+
+  /* header bar */
+  header.site{
+    position:sticky;top:0;z-index:50;background:rgba(2,10,4,.93);
+    border-bottom:1px solid var(--green-dark);backdrop-filter:blur(4px);
+  }
+  .bar{display:flex;align-items:center;gap:1.4rem;padding:.7rem 0;flex-wrap:wrap}
+  .bar .host{font-family:var(--display);font-size:1.5rem;color:var(--green);text-decoration:none;letter-spacing:.03em}
+  .bar nav{margin-left:auto}
+  .bar nav ul{display:flex;gap:1.3rem;list-style:none;flex-wrap:wrap}
+  .bar nav a{color:var(--green-dim);text-decoration:none;font-size:.82rem}
+  .bar nav a::before{content:"./"}
+  .bar nav a:hover{color:var(--green);text-shadow:0 0 8px rgba(55,255,122,.6)}
+
+  main{display:block}
+  section{padding:3.6rem 0}
+
+  /* terminal window frame */
+  .term{
+    border:1px solid var(--green-dark);background:var(--panel);
+    box-shadow:0 0 34px -12px rgba(55,255,122,.25),inset 0 0 60px -30px rgba(55,255,122,.15);
+  }
+  .term .title{
+    display:flex;gap:.6rem;align-items:center;padding:.5rem .9rem;
+    border-bottom:1px solid var(--green-dark);color:var(--green-dark);
+    font-size:.75rem;letter-spacing:.1em;text-transform:lowercase;
+  }
+  .term .title::before{content:"● ● ●";letter-spacing:.28em;font-size:.6rem;color:var(--green-dark)}
+  .term .body{padding:1.4rem 1.3rem 1.6rem;overflow-x:auto}
+
+  .prompt{color:var(--green)}
+  .prompt .u{color:var(--amber)}
+  .cmd{color:var(--white)}
+  .out{color:var(--green-dim)}
+  .comment{color:#3f7a55}
+  .ok{color:var(--green)}
+  .hl{color:var(--amber)}
+
+  /* hero */
+  .hero{padding-top:4rem}
+  .ascii{
+    font-family:var(--mono);font-size:clamp(.42rem,1.5vw,.8rem);line-height:1.25;
+    color:var(--green);white-space:pre;overflow-x:auto;margin-bottom:2rem;
+  }
+  h1{
+    font-family:var(--display);font-weight:400;color:var(--green);
+    font-size:clamp(1.9rem,5.4vw,3.4rem);line-height:1.15;letter-spacing:.01em;
+    min-height:2.3em;margin:1.2rem 0 .8rem;
+  }
+  .cursor{
+    display:inline-block;width:.55em;height:1em;background:var(--green);
+    vertical-align:text-bottom;margin-left:2px;
+    animation:blink 1.06s steps(1) infinite;
+    box-shadow:0 0 10px rgba(55,255,122,.8);
+  }
+  @keyframes blink{50%{opacity:0}}
+  .hero .sub{max-width:64ch;margin-bottom:1.8rem}
+  .btn{
+    display:inline-block;font-family:var(--mono);font-weight:600;font-size:.85rem;
+    text-decoration:none;padding:.75rem 1.4rem;border:1px solid var(--green);
+    color:var(--green);background:transparent;cursor:pointer;
+    transition:background .15s,color .15s,box-shadow .15s;
+  }
+  .btn::before{content:"> "}
+  .btn:hover{background:var(--green);color:var(--bg);box-shadow:0 0 24px -4px rgba(55,255,122,.8)}
+  .btn.amber{border-color:var(--amber);color:var(--amber)}
+  .btn.amber:hover{background:var(--amber);color:var(--bg);box-shadow:0 0 24px -4px rgba(255,215,94,.8)}
+  .cta-row{display:flex;gap:1rem;flex-wrap:wrap}
+
+  /* section headings as commands */
+  .sec-cmd{margin-bottom:1.6rem;font-size:.95rem}
+  .sec-cmd h2{
+    display:inline;font-family:inherit;font-size:inherit;font-weight:600;color:var(--white);
+  }
+
+  /* features: ls -la listing */
+  .listing{display:grid;gap:0;font-size:.88rem}
+  .listing .row{
+    display:grid;grid-template-columns:9.5rem 1fr;gap:1.2rem;
+    padding:.9rem .4rem;border-bottom:1px dashed var(--green-dark);
+  }
+  .listing .row:hover{background:rgba(55,255,122,.05)}
+  .listing .perm{color:var(--green-dark);white-space:nowrap}
+  .listing .name{color:var(--green);font-weight:600}
+  .listing p{color:var(--green-dim);margin-top:.15rem}
+  @media(max-width:640px){.listing .row{grid-template-columns:1fr;gap:.2rem}}
+
+  /* how it works: numbered stdout */
+  .steps .line{padding:.35rem 0}
+  .steps .line b{color:var(--white);font-weight:600}
+  .bar-fill{color:var(--green)}
+
+  /* pricing shell session */
+  .price-session .body{font-size:.88rem}
+  .price-session pre{font-family:inherit;white-space:pre;line-height:1.75}
+  .tag{
+    display:inline-block;border:1px solid var(--green-dark);padding:0 .5rem;
+    color:var(--amber);margin-left:.5rem;
+  }
+
+  /* testimonials: log tail */
+  .log .entry{
+    border-left:2px solid var(--green-dark);padding:.9rem 0 .9rem 1.2rem;margin-bottom:1.4rem;
+  }
+  .log .stamp{color:#3f7a55;font-size:.78rem;display:block;margin-bottom:.3rem}
+  .log blockquote{color:var(--white);max-width:70ch}
+  .log figcaption{color:var(--green);font-size:.82rem;margin-top:.4rem}
+  .log figcaption::before{content:"-- "}
+
+  /* FAQ */
+  .faq details{border:1px solid var(--green-dark);margin-bottom:.8rem;background:var(--panel)}
+  .faq summary{
+    cursor:pointer;list-style:none;padding:.9rem 1.1rem;color:var(--green);
+    font-weight:600;font-size:.9rem;display:flex;gap:.8rem;align-items:baseline;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"[?]";color:var(--amber);flex:none}
+  .faq details[open] summary::before{content:"[✓]"}
+  .faq .a{padding:0 1.1rem 1rem 3rem;font-size:.88rem;max-width:72ch}
+  @media(max-width:560px){.faq .a{padding-left:1.1rem}}
+
+  /* final CTA */
+  .boot .body{text-align:left}
+  .boot .big{
+    font-family:var(--display);font-size:clamp(1.7rem,4.6vw,2.8rem);color:var(--green);
+    line-height:1.2;margin:.6rem 0 1rem;
+  }
+
+  /* footer */
+  footer.site{border-top:1px solid var(--green-dark);padding:2.6rem 0 5rem;font-size:.82rem}
+  .foot{display:flex;flex-wrap:wrap;gap:2.4rem;justify-content:space-between}
+  .foot .brand{font-family:var(--display);font-size:1.6rem;color:var(--green)}
+  .foot address{font-style:normal;line-height:1.9;margin-top:.5rem}
+  .foot ul{list-style:none;line-height:2}
+  .foot a{text-decoration:none;color:var(--green-dim)}
+  .foot a:hover{color:var(--green)}
+  .foot .legal{width:100%;border-top:1px dashed var(--green-dark);padding-top:1.1rem;color:#3f7a55;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+  .gallery-badge{
+    position:fixed;bottom:12px;right:12px;z-index:110;background:var(--bg);
+    border:1px solid var(--green);color:var(--green);font-size:.7rem;
+    text-decoration:none;padding:.45rem .8rem;
+  }
+  .gallery-badge:hover{background:var(--green);color:var(--bg)}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+    .crt::after{animation:none}
+    .cursor{animation:none}
+  }
+</style>
+</head>
+<body class="crt">
+
+<header class="site">
+  <div class="bar wrap">
+    <a class="host glow" href="#top">phosphor.sh</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#features">features</a></li>
+        <li><a href="#deploy">deploy</a></li>
+        <li><a href="#pricing">pricing</a></li>
+        <li><a href="#faq">faq</a></li>
+        <li><a href="#init">init</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <pre class="ascii glow" aria-hidden="true">
+ ██████╗ ██╗  ██╗ ██████╗ ███████╗██████╗ ██╗  ██╗ ██████╗ ██████╗
+ ██╔══██╗██║  ██║██╔═══██╗██╔════╝██╔══██╗██║  ██║██╔═══██╗██╔══██╗
+ ██████╔╝███████║██║   ██║███████╗██████╔╝███████║██║   ██║██████╔╝
+ ██╔═══╝ ██╔══██║██║   ██║╚════██║██╔═══╝ ██╔══██║██║   ██║██╔══██╗
+ ██║     ██║  ██║╚██████╔╝███████║██║     ██║  ██║╚██████╔╝██║  ██║
+ ╚═╝     ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝     ╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝</pre>
+    <p class="prompt"><span class="u">guest</span>@phosphor:~$ <span class="cmd">cat mission.txt</span></p>
+    <h1 class="glow" id="typer">We build your website for £0. Hosting: £5/month. Flat.<span class="cursor" aria-hidden="true"></span></h1>
+    <p class="sub out">phosphor.sh is a tiny UK studio with one command: build small businesses a proper website for nothing, host it fast for a fiver a month, and register domains at cost plus a small, printed markup. No bloat. No lock-in. No <span class="hl">&lt;marketing/&gt;</span> tags.</p>
+    <div class="cta-row">
+      <a class="btn" href="#init">phosphor init --free</a>
+      <a class="btn amber" href="#pricing">phosphor price --all</a>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="wrap">
+    <p class="sec-cmd prompt"><span class="u">guest</span>@phosphor:~$ <span class="cmd">ls -la</span> <h2>/features</h2></p>
+    <div class="term">
+      <div class="title">features — read-only</div>
+      <div class="body listing" role="list">
+        <div class="row" role="listitem">
+          <span class="perm">-r--r--r--  £0</span>
+          <div><span class="name">custom_build.html</span><p>A human designer builds up to five pages around your business. Cost to you: zero pounds, zero pence.</p></div>
+        </div>
+        <div class="row" role="listitem">
+          <span class="perm">-rwx------  5d</span>
+          <div><span class="name">fast_launch.sh</span><p>Brief on Monday, preview link by Friday for most sites. You approve before anything goes live.</p></div>
+        </div>
+        <div class="row" role="listitem">
+          <span class="perm">drwx--x--x  24/7</span>
+          <div><span class="name">edge_hosting/</span><p>Served from a global edge network with SSL, daily backups and monitoring. All inside the £5.</p></div>
+        </div>
+        <div class="row" role="listitem">
+          <span class="perm">-rw-rw----  £~</span>
+          <div><span class="name">domains.cfg</span><p>Custom domains at cost plus a small markup, quoted per ending before purchase. Registered in your name.</p></div>
+        </div>
+        <div class="row" role="listitem">
+          <span class="perm">-rw-r--r--  free</span>
+          <div><span class="name">edits.diff</span><p>New prices, hours or photos — email the change, we patch the live site. No charge for small edits.</p></div>
+        </div>
+        <div class="row" role="listitem">
+          <span class="perm">-rwxrwxrwx  ∞</span>
+          <div><span class="name">exit_anytime.tar.gz</span><p>Cancel whenever. We tarball your content, hand it over, and point your domain wherever you say.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="deploy" class="wrap">
+    <p class="sec-cmd prompt"><span class="u">guest</span>@phosphor:~$ <span class="cmd">./deploy --dry-run</span> <h2>— how a site ships</h2></p>
+    <div class="term">
+      <div class="title">deploy.log</div>
+      <div class="body steps">
+        <p class="line out">[1/4] <b>collect_brief</b> .............. <span class="bar-fill">████████████████████</span> <span class="ok">done</span></p>
+        <p class="line comment">      # 10 minutes. what you do, who it's for, logo + photos.</p>
+        <p class="line out">[2/4] <b>design_and_build</b> .......... <span class="bar-fill">████████████████████</span> <span class="ok">done</span></p>
+        <p class="line comment">      # a designer hand-builds your pages. invoice generated: £0.00</p>
+        <p class="line out">[3/4] <b>review_loop</b> ............... <span class="bar-fill">████████████████████</span> <span class="ok">done</span></p>
+        <p class="line comment">      # private preview link. unlimited revisions until you approve.</p>
+        <p class="line out">[4/4] <b>go_live</b> ................... <span class="bar-fill">████████████████████</span> <span class="ok">done</span></p>
+        <p class="line comment">      # published to the edge. hosting billing starts today: £5/mo.</p>
+        <p class="line ok">✓ deploy complete in ~5 working days — 0 errors, 0 invoices</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="wrap">
+    <p class="sec-cmd prompt"><span class="u">guest</span>@phosphor:~$ <span class="cmd">phosphor price --all --currency=GBP</span> <h2>— pricing</h2></p>
+    <div class="term price-session">
+      <div class="title">pricing — stdout</div>
+      <div class="body">
+<pre><span class="out">┌──────────────────────────┬───────────────┬─────────────────────────────┐
+│ ITEM                     │ PRICE         │ NOTES                       │
+├──────────────────────────┼───────────────┼─────────────────────────────┤
+│ website build            │ <span class="ok glow">£0</span>            │ one-off. actually free.     │
+│  ├─ custom design        │ included      │ no templates                │
+│  ├─ up to 5 pages        │ included      │ responsive + accessible     │
+│  └─ pre-launch revisions │ included      │ unlimited                   │
+├──────────────────────────┼───────────────┼─────────────────────────────┤
+│ hosting                  │ <span class="hl glow">£5/month</span>      │ flat. cancel any time.      │
+│  ├─ global edge network  │ included      │ fast everywhere             │
+│  ├─ ssl certificate      │ included      │ auto-renewed                │
+│  ├─ daily backups        │ included      │ + monitoring                │
+│  └─ small content edits  │ included      │ email us, we patch it       │
+├──────────────────────────┼───────────────┼─────────────────────────────┤
+│ custom domain (optional) │ cost + markup │ quoted per TLD before buy   │
+│  ├─ .co.uk               │ ~£12/year     │ renewal price shown first   │
+│  └─ .com                 │ ~£15/year     │ registered in YOUR name     │
+└──────────────────────────┴───────────────┴─────────────────────────────┘</span>
+<span class="comment"># all prices GBP, VAT included. own a domain already? connected free.</span>
+<span class="prompt"><span class="u">guest</span>@phosphor:~$</span> <span class="cmd">phosphor init --free</span>   <span class="comment"># ← the only command you need</span></pre>
+        <p style="margin-top:1rem"><a class="btn" href="#init">run it now</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="wrap" aria-label="Customer log">
+    <p class="sec-cmd prompt"><span class="u">guest</span>@phosphor:~$ <span class="cmd">tail -3 /var/log/customers.log</span></p>
+    <div class="log">
+      <figure class="entry">
+        <span class="stamp">[2026-03-14 09:41:22] severity=HAPPY src=whitby</span>
+        <blockquote>"I fix boats. I don't do computers. Sent them six photos and a paragraph; got back a website that makes my yard look like a national operation. Paid nothing for it."</blockquote>
+        <figcaption>Len Harker, Harker Marine Repairs, Whitby</figcaption>
+      </figure>
+      <figure class="entry">
+        <span class="stamp">[2026-05-02 16:03:57] severity=HAPPY src=cardiff</span>
+        <blockquote>"The £5 comes out monthly like clockwork and that is the entire relationship. Site's never been down once in fourteen months. uptime god-tier."</blockquote>
+        <figcaption>Seren Vaughan, Vaughan Dog Grooming, Cardiff</figcaption>
+      </figure>
+      <figure class="entry">
+        <span class="stamp">[2026-06-19 11:17:08] severity=HAPPY src=stoke</span>
+        <blockquote>"Asked what the catch was three times before signing up. Still haven't found one. Menu changes go live same day, every time."</blockquote>
+        <figcaption>Tomasz Nowak, The Kiln Bakery, Stoke-on-Trent</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="wrap">
+    <p class="sec-cmd prompt"><span class="u">guest</span>@phosphor:~$ <span class="cmd">man phosphor</span> <h2>— frequently asked questions</h2></p>
+    <div class="faq">
+      <details>
+        <summary>how is the build £0? what's the actual catch?</summary>
+        <p class="a">Serving a small static site from a modern edge network costs us pennies a month. £5/mo covers hosting, support and our margin with room to spare — so we don't need a build fee. The "catch" is that we're betting you'll stay because the site is good. That's it. That's the whole trick.</p>
+      </details>
+      <details>
+        <summary>does the £5/month ever increase?</summary>
+        <p class="a">No. Flat means flat: it doesn't scale with traffic, pages, or years. If pricing ever changed for new customers, existing customers would be grandfathered at £5.</p>
+      </details>
+      <details>
+        <summary>what exactly is the domain markup?</summary>
+        <p class="a">A couple of pounds a year on top of the registry's wholesale price. We print the exact all-in price per ending — including renewals — before you buy, and the domain is registered in your name, so you own it outright.</p>
+      </details>
+      <details>
+        <summary>what happens on cancel?</summary>
+        <p class="a">You email us. We stop billing, send you an archive of all your content and images, and point your domain anywhere you like. Exit code 0. No fees, no retention scripts, no "are you sure?" loops.</p>
+      </details>
+      <details>
+        <summary>can you build me an online shop?</summary>
+        <p class="a">No — we only build brochure sites up to five pages, because doing one thing well is how the maths works. Need a shop or web app? We'll tell you straight and suggest where to look instead.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="init" class="wrap">
+    <div class="term boot">
+      <div class="title">phosphor init</div>
+      <div class="body">
+        <p class="prompt"><span class="u">guest</span>@phosphor:~$ <span class="cmd">phosphor init --free</span></p>
+        <p class="big glow">Ready to build your site for £0?</p>
+        <p class="out" style="max-width:64ch;margin-bottom:1.4rem">Email one paragraph about your business. A human replies within one working day with a plan and a five-day timetable. Sudo not required.</p>
+        <a class="btn" href="mailto:root@phosphor.example">mail root@phosphor.example</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="foot wrap">
+    <div>
+      <p class="brand glow">phosphor.sh</p>
+      <address>
+        Phosphor Web Co Ltd (fictional)<br>
+        Basement 1, 77 Cathode Street,<br>
+        Newcastle upon Tyne NE1 6XF<br>
+        <a href="mailto:root@phosphor.example">root@phosphor.example</a><br>
+        <a href="tel:+441914960000">0191 496 0000</a>
+      </address>
+    </div>
+    <ul>
+      <li><a href="#features">./features</a></li>
+      <li><a href="#deploy">./deploy</a></li>
+      <li><a href="#pricing">./pricing</a></li>
+      <li><a href="#faq">./faq</a></li>
+    </ul>
+    <ul>
+      <li><a href="#init">./init --free</a></li>
+      <li><a href="../index.html">../gallery</a></li>
+    </ul>
+    <div class="legal">
+      <span>© 2026 Phosphor Web Co Ltd. fictional brand for demonstration.</span>
+      <span>prices in GBP, VAT included. best viewed on any screen since 1978.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="gallery-badge" href="../index.html">Part of the FREE prototype gallery</a>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var h1 = document.getElementById('typer');
+  var full = 'We build your website for £0. Hosting: £5/month. Flat.';
+  if (reduce) return; /* keep static headline + no blink (CSS already stops it) */
+
+  /* accessible typewriter: expose full text to AT, animate visually */
+  h1.setAttribute('aria-label', full);
+  var cursor = h1.querySelector('.cursor');
+  var span = document.createElement('span');
+  span.setAttribute('aria-hidden', 'true');
+  h1.textContent = '';
+  h1.appendChild(span);
+  h1.appendChild(cursor);
+  var i = 0;
+  function type(){
+    if (i <= full.length){
+      span.textContent = full.slice(0, i);
+      i++;
+      setTimeout(type, i < 12 ? 55 : 32 + Math.random()*40);
+    }
+  }
+  setTimeout(type, 350);
+})();
+</script>
+</body>
+</html>
