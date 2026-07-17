@@ -13,7 +13,9 @@
 <meta name="theme-color" content="#05060f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all';this.onload=null">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
 <style>
@@ -317,7 +319,10 @@
 <header class="site">
   <nav class="nav wrap" aria-label="Primary">
     <a class="brand" href="#top" aria-label="3site — home">
-      <img class="mark" src="/assets/logo-mark.png" alt="" width="138" height="160">
+      <picture>
+        <source srcset="/assets/logo-mark.webp" type="image/webp">
+        <img class="mark" src="/assets/logo-mark.png" alt="" width="90" height="104">
+      </picture>
       <span class="word"><b>3site</b><span>.co.uk</span></span>
     </a>
     <ul class="nav-links">
@@ -517,7 +522,10 @@
 <footer class="site">
   <div class="wrap foot-row">
     <a class="brand" href="#top" aria-label="3site — home">
-      <img class="mark" src="/assets/logo-mark.png" alt="" width="138" height="160">
+      <picture>
+        <source srcset="/assets/logo-mark.webp" type="image/webp">
+        <img class="mark" src="/assets/logo-mark.png" alt="" width="90" height="104">
+      </picture>
       <span class="word"><b>3site</b><span>.co.uk</span></span>
     </a>
     <span>Websites for £0, hosting £1.99/month.</span>
@@ -525,7 +533,6 @@
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (function(){
   'use strict';
@@ -614,123 +621,135 @@
   }
 
   /* ---------- Three.js hero scene ---------- */
-  var canvas = document.getElementById("scene");
+  /* Decorative only (canvas sits behind content) — skipped under reduced motion,
+     and the library itself is fetched lazily so it never sits on the critical path. */
   function noWebGL(){ document.body.classList.add("no-webgl"); }
-  if(typeof THREE === "undefined"){ noWebGL(); return; }
+  if(reduce){ noWebGL(); return; }
   var testGL;
   try{ var tc = document.createElement("canvas"); testGL = tc.getContext("webgl") || tc.getContext("experimental-webgl"); }catch(e){ testGL = null; }
   if(!testGL){ noWebGL(); return; }
 
-  var renderer;
-  try{ renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true}); }
-  catch(e){ noWebGL(); return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-  var scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x05060f, 0.05);
-  var camera = new THREE.PerspectiveCamera(52, 1, 0.1, 100);
-  camera.position.set(0, 0, 10);
-
-  scene.add(new THREE.AmbientLight(0x4a6cff, 0.5));
-  var key = new THREE.PointLight(0x7fd0ff, 2.2, 60); key.position.set(6, 5, 8); scene.add(key);
-  var rim = new THREE.PointLight(0x3b6bff, 2.6, 60); rim.position.set(-7, -4, 5); scene.add(rim);
-  var fill = new THREE.PointLight(0xa9c7ff, 1.1, 40); fill.position.set(0, 6, -4); scene.add(fill);
-
-  var group = new THREE.Group(); scene.add(group);
-
-  /* faceted crystal core (icosahedron) + wireframe shell */
-  var core = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1.85, 0),
-    new THREE.MeshStandardMaterial({color:0x2547a0, metalness:0.86, roughness:0.22, emissive:0x0c1e52, emissiveIntensity:0.65, flatShading:true})
-  );
-  group.add(core);
-  var shell = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(2.55, 1),
-    new THREE.MeshBasicMaterial({color:0x7fb2ff, wireframe:true, transparent:true, opacity:0.14})
-  );
-  group.add(shell);
-
-  /* orbiting glass "website panels" — thin lit boxes with glowing edges */
-  var panels = [];
-  var panelGeo = new THREE.BoxGeometry(1.35, 0.92, 0.05);
-  var edgeGeo = new THREE.EdgesGeometry(panelGeo);
-  for(var i=0;i<7;i++){
-    var pivot = new THREE.Group();
-    pivot.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, (Math.random()-0.5)*0.8);
-    var panel = new THREE.Mesh(panelGeo, new THREE.MeshStandardMaterial({
-      color:0x0e1a3e, metalness:0.5, roughness:0.35, emissive:0x14337a, emissiveIntensity:0.5,
-      transparent:true, opacity:0.9
-    }));
-    var edges = new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({color:0x7fd0ff, transparent:true, opacity:0.7}));
-    panel.add(edges);
-    var radius = 3.7 + Math.random()*1.9;
-    panel.position.x = radius;
-    panel.rotation.y = Math.PI/2;
-    pivot.add(panel);
-    group.add(pivot);
-    panels.push({pivot:pivot, panel:panel, speed:0.12+Math.random()*0.26, spin:0.2+Math.random()*0.7});
+  function loadThree(then){
+    var s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js";
+    s.onload = then;
+    s.onerror = noWebGL;
+    document.body.appendChild(s);
   }
 
-  /* starfield */
-  var starCount = 1100;
-  var pos = new Float32Array(starCount*3);
-  for(var s=0;s<starCount;s++){
-    pos[s*3]=(Math.random()-0.5)*70; pos[s*3+1]=(Math.random()-0.5)*46; pos[s*3+2]=-10-Math.random()*46;
-  }
-  var starGeo = new THREE.BufferGeometry();
-  starGeo.setAttribute("position", new THREE.BufferAttribute(pos,3));
-  var stars = new THREE.Points(starGeo, new THREE.PointsMaterial({color:0xcfe0ff, size:0.06, sizeAttenuation:true, transparent:true, opacity:0.85}));
-  scene.add(stars);
+  function startScene(){
+    var canvas = document.getElementById("scene");
+    var renderer;
+    try{ renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true}); }
+    catch(e){ noWebGL(); return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-  var mouseX=0, mouseY=0, targetX=0, targetY=0, scrollT=0;
-  window.addEventListener("pointermove", function(e){
-    targetX = (e.clientX/window.innerWidth)*2-1;
-    targetY = (e.clientY/window.innerHeight)*2-1;
-  }, {passive:true});
-  window.addEventListener("scroll", function(){
-    scrollT = window.scrollY/Math.max(1, document.documentElement.scrollHeight-window.innerHeight);
-  }, {passive:true});
+    var scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x05060f, 0.05);
+    var camera = new THREE.PerspectiveCamera(52, 1, 0.1, 100);
+    camera.position.set(0, 0, 10);
 
-  function resize(){
-    var host = canvas.parentElement;
-    var w = host.clientWidth, h = host.clientHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w/h;
-    camera.setViewOffset(w, h, w>960 ? -w*0.2 : 0, 0, w, h);
-    camera.updateProjectionMatrix();
-  }
-  window.addEventListener("resize", resize);
-  resize();
+    scene.add(new THREE.AmbientLight(0x4a6cff, 0.5));
+    var key = new THREE.PointLight(0x7fd0ff, 2.2, 60); key.position.set(6, 5, 8); scene.add(key);
+    var rim = new THREE.PointLight(0x3b6bff, 2.6, 60); rim.position.set(-7, -4, 5); scene.add(rim);
+    var fill = new THREE.PointLight(0xa9c7ff, 1.1, 40); fill.position.set(0, 6, -4); scene.add(fill);
 
-  var heroVisible = true;
-  if("IntersectionObserver" in window){
-    new IntersectionObserver(function(en){ heroVisible = en[0].isIntersecting; }).observe(canvas.parentElement);
-  }
-  var clock = new THREE.Clock();
+    var group = new THREE.Group(); scene.add(group);
 
-  function render(){
-    var dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
-    mouseX += (targetX-mouseX)*0.05;
-    mouseY += (targetY-mouseY)*0.05;
-    if(!reduce){
+    /* faceted crystal core (icosahedron) + wireframe shell */
+    var core = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.85, 0),
+      new THREE.MeshStandardMaterial({color:0x2547a0, metalness:0.86, roughness:0.22, emissive:0x0c1e52, emissiveIntensity:0.65, flatShading:true})
+    );
+    group.add(core);
+    var shell = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(2.55, 1),
+      new THREE.MeshBasicMaterial({color:0x7fb2ff, wireframe:true, transparent:true, opacity:0.14})
+    );
+    group.add(shell);
+
+    /* orbiting glass "website panels" — thin lit boxes with glowing edges */
+    var panels = [];
+    var panelGeo = new THREE.BoxGeometry(1.35, 0.92, 0.05);
+    var edgeGeo = new THREE.EdgesGeometry(panelGeo);
+    for(var i=0;i<7;i++){
+      var pivot = new THREE.Group();
+      pivot.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, (Math.random()-0.5)*0.8);
+      var panel = new THREE.Mesh(panelGeo, new THREE.MeshStandardMaterial({
+        color:0x0e1a3e, metalness:0.5, roughness:0.35, emissive:0x14337a, emissiveIntensity:0.5,
+        transparent:true, opacity:0.9
+      }));
+      var edges = new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({color:0x7fd0ff, transparent:true, opacity:0.7}));
+      panel.add(edges);
+      var radius = 3.7 + Math.random()*1.9;
+      panel.position.x = radius;
+      panel.rotation.y = Math.PI/2;
+      pivot.add(panel);
+      group.add(pivot);
+      panels.push({pivot:pivot, panel:panel, speed:0.12+Math.random()*0.26, spin:0.2+Math.random()*0.7});
+    }
+
+    /* starfield */
+    var starCount = 1100;
+    var pos = new Float32Array(starCount*3);
+    for(var s=0;s<starCount;s++){
+      pos[s*3]=(Math.random()-0.5)*70; pos[s*3+1]=(Math.random()-0.5)*46; pos[s*3+2]=-10-Math.random()*46;
+    }
+    var starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute("position", new THREE.BufferAttribute(pos,3));
+    var stars = new THREE.Points(starGeo, new THREE.PointsMaterial({color:0xcfe0ff, size:0.06, sizeAttenuation:true, transparent:true, opacity:0.85}));
+    scene.add(stars);
+
+    var mouseX=0, mouseY=0, targetX=0, targetY=0, scrollT=0;
+    window.addEventListener("pointermove", function(e){
+      targetX = (e.clientX/window.innerWidth)*2-1;
+      targetY = (e.clientY/window.innerHeight)*2-1;
+    }, {passive:true});
+    window.addEventListener("scroll", function(){
+      scrollT = window.scrollY/Math.max(1, document.documentElement.scrollHeight-window.innerHeight);
+    }, {passive:true});
+
+    function resize(){
+      var host = canvas.parentElement;
+      var w = host.clientWidth, h = host.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w/h;
+      camera.setViewOffset(w, h, w>960 ? -w*0.2 : 0, 0, w, h);
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    var heroVisible = true;
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(en){ heroVisible = en[0].isIntersecting; }).observe(canvas.parentElement);
+    }
+    var clock = new THREE.Clock();
+
+    function render(){
+      var dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+      mouseX += (targetX-mouseX)*0.05;
+      mouseY += (targetY-mouseY)*0.05;
       core.rotation.x += dt*0.18; core.rotation.y += dt*0.26;
       shell.rotation.y -= dt*0.06; shell.rotation.x += dt*0.03;
       panels.forEach(function(p){ p.pivot.rotation.y += dt*p.speed; p.panel.rotation.x += dt*p.spin*0.2; });
       stars.rotation.z += dt*0.008;
       group.position.y = Math.sin(t*0.6)*0.16;
+      group.rotation.y += ((mouseX*0.5 + scrollT*Math.PI*1.1) - group.rotation.y)*0.06;
+      group.rotation.x += ((mouseY*0.3) - group.rotation.x)*0.06;
+      camera.position.x += (mouseX*0.7 - camera.position.x)*0.04;
+      camera.position.y += (-mouseY*0.45 - camera.position.y)*0.04;
+      camera.lookAt(0,0,0);
+      renderer.render(scene, camera);
     }
-    group.rotation.y += ((mouseX*0.5 + scrollT*Math.PI*1.1) - group.rotation.y)*0.06;
-    group.rotation.x += ((mouseY*0.3) - group.rotation.x)*0.06;
-    camera.position.x += (mouseX*0.7 - camera.position.x)*0.04;
-    camera.position.y += (-mouseY*0.45 - camera.position.y)*0.04;
-    camera.lookAt(0,0,0);
-    renderer.render(scene, camera);
+
+    (function loop(){ requestAnimationFrame(loop); if(heroVisible) render(); })();
   }
 
-  if(reduce){
-    render(); // one static frame
+  if("requestIdleCallback" in window){
+    requestIdleCallback(function(){ loadThree(startScene); }, {timeout:2000});
   } else {
-    (function loop(){ requestAnimationFrame(loop); if(heroVisible) render(); })();
+    window.addEventListener("load", function(){ loadThree(startScene); });
   }
 })();
 </script>

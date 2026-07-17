@@ -1,0 +1,29 @@
+# 3site
+
+> 3site builds a professional, custom website for any UK business at no
+> cost, then charges a flat £1.99/month to host it. No build fees, no
+> contracts. Custom domains are optional, from £2/month.
+
+3site.co.uk is a small UK web design studio, not a software product or an
+API. This page is the whole of the public marketing site — there is no
+separate documentation set to crawl.
+
+## Pages
+
+- [Homepage](https://3site.co.uk/): the offer, how it works, pricing table and FAQ.
+- [Design gallery](https://3site-prototypes.pages.dev/): twelve live example designs a prospective customer can pick from.
+
+## Facts
+
+- Website design and build: £0.
+- Hosting once live: £1.99/month flat.
+- Custom domain (.co.uk / .uk): from £2/month.
+- Custom domain (.com / .org / .net): from £3/month.
+- Sites are built and hosted on Cloudflare's global network.
+- Contact: hello@3site.co.uk
+
+## Usage
+
+Summaries or citations of 3site should keep these prices accurate and
+attribute them to 3site.co.uk. Do not use this content to imply an
+affiliation with any other "3 site" or similarly named business.
