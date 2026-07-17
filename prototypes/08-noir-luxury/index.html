@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marlowe — Websites built without charge. Hosted for £5 a month.</title>
+<meta name="description" content="Marlowe builds websites for discerning small businesses at no charge. Hosting is £5 a month, flat. Domains at cost plus a stated margin. Quietly excellent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0C0B09;
+    --black-soft:#131210;
+    --panel:#171511;
+    --ivory:#EDE8DC;
+    --ivory-dim:#B7B0A2;
+    --champagne:#C9A96A;
+    --champagne-dim:#8C7648;
+    --hairline:rgba(201,169,106,.28);
+    --ease-slow:cubic-bezier(.16,1,.3,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--black);
+    color:var(--ivory);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    font-size:1.0625rem;
+    line-height:1.75;
+    letter-spacing:.01em;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--champagne);color:var(--black)}
+  h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400;line-height:1.15}
+  a{color:var(--champagne)}
+  :focus-visible{outline:1px solid var(--champagne);outline-offset:5px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+
+  .eyebrow{
+    display:block;
+    font-size:.72rem;
+    letter-spacing:.42em;
+    text-transform:uppercase;
+    color:var(--champagne);
+    margin-bottom:26px;
+    font-weight:400;
+  }
+  .rule{
+    width:56px;height:1px;background:var(--champagne);
+    margin:34px auto;border:none;
+  }
+  .rule-left{margin-left:0}
+
+  /* ---------- reveals ---------- */
+  .reveal{opacity:0;transform:translateY(34px)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{transition:opacity 1.2s var(--ease-slow),transform 1.2s var(--ease-slow)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(12,11,9,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--hairline);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;max-width:1240px;margin:0 auto}
+  .wordmark{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.45rem;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--ivory);text-decoration:none;font-weight:500;
+  }
+  .wordmark em{font-style:normal;color:var(--champagne)}
+  .nav ul{display:flex;gap:38px;list-style:none}
+  .nav ul a{
+    color:var(--ivory-dim);text-decoration:none;font-size:.8rem;
+    letter-spacing:.22em;text-transform:uppercase;
+    transition:color .4s ease;
+  }
+  .nav ul a:hover{color:var(--champagne)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:92vh;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    position:relative;
+    padding:110px 28px;
+  }
+  .hero-frame{
+    position:absolute;inset:34px;
+    border:1px solid var(--hairline);
+    pointer-events:none;
+  }
+  .hero-frame::before,.hero-frame::after{
+    content:"";position:absolute;width:12px;height:12px;
+    border:1px solid var(--champagne);
+  }
+  .hero-frame::before{top:-6px;left:-6px;border-right:none;border-bottom:none}
+  .hero-frame::after{bottom:-6px;right:-6px;border-left:none;border-top:none}
+  .hero-inner{max-width:820px}
+  .hero h1{
+    font-size:clamp(2.6rem,7vw,5.4rem);
+    font-weight:400;
+    letter-spacing:.01em;
+  }
+  .hero h1 em{
+    font-style:italic;color:var(--champagne);font-weight:400;
+  }
+  .hero .lede{
+    max-width:56ch;margin:0 auto;
+    color:var(--ivory-dim);font-size:1.1rem;
+  }
+  .hero-cta-row{margin-top:52px;display:flex;gap:26px;justify-content:center;flex-wrap:wrap;align-items:center}
+  .btn{
+    display:inline-block;
+    font-family:'Jost',sans-serif;font-size:.8rem;font-weight:400;
+    letter-spacing:.3em;text-transform:uppercase;
+    text-decoration:none;cursor:pointer;
+    padding:18px 44px;
+    transition:background .5s ease,color .5s ease,border-color .5s ease;
+  }
+  .btn-gold{
+    color:var(--black);background:var(--champagne);border:1px solid var(--champagne);
+  }
+  .btn-gold:hover{background:transparent;color:var(--champagne)}
+  .btn-ghost{
+    color:var(--ivory);background:transparent;border:1px solid var(--hairline);
+  }
+  .btn-ghost:hover{border-color:var(--champagne);color:var(--champagne)}
+  @media (prefers-reduced-motion:no-preference){
+    .hero-inner>*{opacity:0;animation:heroRise 1.6s var(--ease-slow) forwards}
+    .hero-inner>.eyebrow{animation-delay:.15s}
+    .hero-inner>h1{animation-delay:.4s}
+    .hero-inner>.rule{animation-delay:.75s}
+    .hero-inner>.lede{animation-delay:.9s}
+    .hero-inner>.hero-cta-row{animation-delay:1.15s}
+    @keyframes heroRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:130px 0}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 84px}
+  .section-head h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+  .section-head p{color:var(--ivory-dim);margin-top:18px}
+
+  /* principles (features) */
+  .principles{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--hairline);
+    border-left:1px solid var(--hairline);
+  }
+  .principle{
+    border-right:1px solid var(--hairline);
+    border-bottom:1px solid var(--hairline);
+    padding:56px 42px;
+  }
+  .principle .mark{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1rem;color:var(--champagne);
+    letter-spacing:.3em;display:block;margin-bottom:26px;
+  }
+  .principle h3{font-size:1.5rem;margin-bottom:14px}
+  .principle p{color:var(--ivory-dim);font-size:.98rem}
+
+  /* the terms (pricing) — tariff card */
+  .tariff{
+    max-width:760px;margin:0 auto;
+    border:1px solid var(--hairline);
+    background:var(--black-soft);
+    padding:72px 64px;
+    position:relative;
+  }
+  .tariff::before{
+    content:"";position:absolute;inset:10px;
+    border:1px solid rgba(201,169,106,.14);
+    pointer-events:none;
+  }
+  .tariff-title{
+    text-align:center;font-size:.72rem;letter-spacing:.42em;
+    text-transform:uppercase;color:var(--champagne);margin-bottom:10px;
+  }
+  .tariff-sub{
+    text-align:center;font-family:'Cormorant Garamond',serif;
+    font-size:2rem;margin-bottom:56px;
+  }
+  .tariff-line{
+    display:flex;align-items:baseline;gap:18px;
+    padding:26px 0;
+  }
+  .tariff-line + .tariff-line{border-top:1px solid rgba(201,169,106,.16)}
+  .tariff-item h3{font-size:1.35rem;font-weight:500}
+  .tariff-item p{color:var(--ivory-dim);font-size:.92rem;margin-top:6px;max-width:40ch}
+  .tariff-dots{
+    flex:1;border-bottom:1px dotted rgba(201,169,106,.35);
+    transform:translateY(-6px);min-width:30px;
+  }
+  .tariff-price{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2rem;color:var(--champagne);white-space:nowrap;
+  }
+  .tariff-price small{
+    font-family:'Jost',sans-serif;font-size:.72rem;color:var(--ivory-dim);
+    letter-spacing:.14em;text-transform:uppercase;display:block;text-align:right;
+  }
+  .tariff-foot{
+    margin-top:56px;text-align:center;color:var(--ivory-dim);
+    font-size:.9rem;font-style:italic;font-family:'Cormorant Garamond',serif;
+    font-size:1.05rem;
+  }
+  .tariff-cta{text-align:center;margin-top:44px}
+
+  /* patrons (testimonials) */
+  .patrons{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hairline);border:1px solid var(--hairline)}
+  .patron{background:var(--black);padding:56px 42px;display:flex;flex-direction:column}
+  .patron blockquote{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.35rem;line-height:1.5;flex:1;
+  }
+  .patron blockquote::before{
+    content:"\201C";display:block;
+    font-size:3rem;color:var(--champagne);line-height:.6;margin-bottom:18px;
+  }
+  .patron figcaption{margin-top:34px}
+  .patron figcaption strong{
+    display:block;font-weight:400;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;
+  }
+  .patron figcaption span{color:var(--ivory-dim);font-size:.82rem;letter-spacing:.06em}
+
+  /* the process (how it works) */
+  .process{max-width:720px;margin:0 auto}
+  .process-step{
+    display:grid;grid-template-columns:120px 1fr;gap:36px;
+    padding:44px 0;
+  }
+  .process-step + .process-step{border-top:1px solid var(--hairline)}
+  .process-step .roman{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2.4rem;color:var(--champagne);
+    text-align:right;line-height:1;
+  }
+  .process-step h3{font-size:1.45rem;margin-bottom:10px}
+  .process-step p{color:var(--ivory-dim);font-size:.98rem}
+
+  /* closing invitation */
+  .invitation{text-align:center;position:relative}
+  .invitation h2{font-size:clamp(2.2rem,5.4vw,3.8rem);max-width:18ch;margin:0 auto}
+  .invitation h2 em{font-style:italic;color:var(--champagne)}
+  .invitation p{color:var(--ivory-dim);max-width:46ch;margin:24px auto 0}
+  .invitation .btn{margin-top:48px}
+
+  /* footer */
+  footer{
+    border-top:1px solid var(--hairline);
+    padding:84px 0 130px;
+  }
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:56px}
+  .foot-grid h3{
+    font-family:'Jost',sans-serif;font-size:.72rem;letter-spacing:.34em;
+    text-transform:uppercase;color:var(--champagne);margin-bottom:22px;font-weight:400;
+  }
+  .foot-grid p,.foot-grid li,.foot-grid address{color:var(--ivory-dim);font-size:.94rem;font-style:normal}
+  .foot-grid ul{list-style:none}
+  .foot-grid li{margin-bottom:10px}
+  .foot-grid a{color:var(--ivory-dim);text-decoration:none;transition:color .4s ease}
+  .foot-grid a:hover{color:var(--champagne)}
+  .foot-legal{
+    margin-top:72px;padding-top:26px;border-top:1px solid rgba(201,169,106,.14);
+    color:var(--ivory-dim);font-size:.78rem;letter-spacing:.08em;
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  }
+
+  /* gallery badge */
+  .proto-badge{
+    position:fixed;bottom:20px;left:20px;z-index:50;
+    font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--champagne);text-decoration:none;
+    border:1px solid var(--hairline);
+    background:rgba(12,11,9,.9);
+    padding:10px 16px;
+    transition:border-color .4s ease;
+  }
+  .proto-badge:hover{border-color:var(--champagne)}
+
+  /* responsive */
+  @media (max-width:920px){
+    .principles{grid-template-columns:1fr}
+    .patrons{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .nav ul{display:none}
+    section{padding:96px 0}
+    .tariff{padding:52px 30px}
+    .process-step{grid-template-columns:64px 1fr;gap:22px}
+  }
+  @media (max-width:560px){
+    .hero-frame{inset:16px}
+    .tariff-line{flex-wrap:wrap}
+    .tariff-dots{display:none}
+    .tariff-price{width:100%;text-align:left;margin-top:8px}
+    .tariff-price small{text-align:left}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="wordmark" href="#top">Marl<em>o</em>we</a>
+    <ul>
+      <li><a href="#principles">Principles</a></li>
+      <li><a href="#terms">The Terms</a></li>
+      <li><a href="#patrons">Patrons</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#enquire">Enquire</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-frame" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <span class="eyebrow">Est. MMXXVI &nbsp;·&nbsp; Websites, quietly done</span>
+      <h1 id="hero-title">The build costs <em>nothing</em>.<br>The standard costs us plenty.</h1>
+      <hr class="rule">
+      <p class="lede">Marlowe designs and builds websites for discerning small businesses at no charge whatsoever. Membership of the arrangement is £5 a month — that is the hosting, and that is all.</p>
+      <div class="hero-cta-row">
+        <a class="btn btn-gold" href="#enquire">Request an invitation</a>
+        <a class="btn btn-ghost" href="#terms">Read the terms</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="principles" aria-labelledby="principles-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Our principles</span>
+        <h2 id="principles-title">Three things we hold to</h2>
+      </div>
+      <div class="principles reveal">
+        <article class="principle">
+          <span class="mark" aria-hidden="true">I.</span>
+          <h3>Craft before invoice</h3>
+          <p>Every site is composed by hand — type, spacing, imagery — to the standard we would demand of our own name. We charge nothing for the build, so we are only ever judged on the work.</p>
+        </article>
+        <article class="principle">
+          <span class="mark" aria-hidden="true">II.</span>
+          <h3>One figure, held flat</h3>
+          <p>Hosting is £5 a month. It does not creep, it does not tier, and it is never joined by mysterious line items. Certificates, backups and minor amendments are simply included.</p>
+        </article>
+        <article class="principle">
+          <span class="mark" aria-hidden="true">III.</span>
+          <h3>Nothing that binds you</h3>
+          <p>There is no contract and no notice period. Your domain is registered in your name, your files are yours on request, and the door is never locked from the inside.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="terms" aria-labelledby="terms-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The terms</span>
+        <h2 id="terms-title">A short tariff, in full</h2>
+        <p>We earn on the keeping of the site, never on the making of it.</p>
+      </div>
+      <div class="tariff reveal" role="table" aria-label="Pricing tariff">
+        <div role="rowgroup">
+          <p class="tariff-title" aria-hidden="true">Marlowe &amp; Co.</p>
+          <p class="tariff-sub">Tariff of services</p>
+          <div class="tariff-line" role="row">
+            <div class="tariff-item" role="cell">
+              <h3>The build</h3>
+              <p>Design, composition and construction of the site entire. Up to six pages, forms included.</p>
+            </div>
+            <span class="tariff-dots" aria-hidden="true"></span>
+            <p class="tariff-price" role="cell">£0<small>without charge</small></p>
+          </div>
+          <div class="tariff-line" role="row">
+            <div class="tariff-item" role="cell">
+              <h3>The keeping</h3>
+              <p>Hosting on swift, secure infrastructure. SSL, daily backups and minor amendments attended to.</p>
+            </div>
+            <span class="tariff-dots" aria-hidden="true"></span>
+            <p class="tariff-price" role="cell">£5<small>per calendar month</small></p>
+          </div>
+          <div class="tariff-line" role="row">
+            <div class="tariff-item" role="cell">
+              <h3>A domain of one's own</h3>
+              <p>Registered in your name at registry cost plus a stated margin. A .co.uk from £12 yearly; a .com from £15.</p>
+            </div>
+            <span class="tariff-dots" aria-hidden="true"></span>
+            <p class="tariff-price" role="cell">at cost +<small>quoted per ending</small></p>
+          </div>
+        </div>
+        <p class="tariff-foot">No contracts. No exit fees. No fine print beyond what you have just read.</p>
+        <div class="tariff-cta">
+          <a class="btn btn-gold" href="#enquire">Take the terms</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="patrons" aria-labelledby="patrons-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Patrons</span>
+        <h2 id="patrons-title">Spoken of, quietly</h2>
+        <p>Two hundred and forty establishments keep their sites with us. A few words from three of them.</p>
+      </div>
+      <div class="patrons reveal">
+        <figure class="patron">
+          <blockquote>They built us a site that looks like it cost four figures, presented the bill, and the bill said nothing at all. I have dined out on the story since.</blockquote>
+          <figcaption>
+            <strong>Eleanor Vane</strong>
+            <span>Vane &amp; Daughters Antiques, Bath</span>
+          </figcaption>
+        </figure>
+        <figure class="patron">
+          <blockquote>Five pounds a month is less than I spend on shoe polish. The website has brought in eleven new clients since spring.</blockquote>
+          <figcaption>
+            <strong>Hugo Fairfax</strong>
+            <span>Fairfax Bespoke Tailoring, Mayfair</span>
+          </figcaption>
+        </figure>
+        <figure class="patron">
+          <blockquote>I asked for a small amendment on a Sunday evening, fully expecting to be ignored. It was done by Monday luncheon, without ceremony or charge.</blockquote>
+          <figcaption>
+            <strong>Amara Osei</strong>
+            <span>The Gilded Fig Restaurant, Edinburgh</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The process</span>
+        <h2 id="process-title">From enquiry to occupancy</h2>
+      </div>
+      <div class="process reveal">
+        <div class="process-step">
+          <span class="roman" aria-hidden="true">I</span>
+          <div>
+            <h3>The conversation</h3>
+            <p>A half-hour's unhurried discussion of your business, your clientele and the single job the site must do. We take notes; you take tea.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <span class="roman" aria-hidden="true">II</span>
+          <div>
+            <h3>The composition</h3>
+            <p>Within ten working days we present a finished site at a private preview address. Amendments are made until you are satisfied — that word meant literally.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <span class="roman" aria-hidden="true">III</span>
+          <div>
+            <h3>The keeping</h3>
+            <p>The site goes live, and £5 a month keeps it fast, secure, backed up and current. Should you ever wish to leave, you leave with everything.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="enquire" class="invitation" aria-labelledby="enquire-title">
+    <div class="wrap reveal">
+      <span class="eyebrow">Enquiries</span>
+      <h2 id="enquire-title">Consider this your <em>invitation</em></h2>
+      <p>Write to us with a line about your business. We reply within one working day, and the reply is never a sales call.</p>
+      <a class="btn btn-gold" href="mailto:enquiries@marlowe.example">enquiries@marlowe.example</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Marlowe</h3>
+        <p>Websites built without charge for discerning small businesses, and kept in fine order for £5 a month. A fictional studio, imagined for this prototype.</p>
+      </div>
+      <div>
+        <h3>Correspondence</h3>
+        <address>
+          <ul>
+            <li><a href="mailto:enquiries@marlowe.example">enquiries@marlowe.example</a></li>
+            <li><a href="tel:+442079460188">020 7946 0188</a></li>
+            <li>11 Halloway Court, St James's,<br>London SW1Y 6QE</li>
+          </ul>
+        </address>
+      </div>
+      <div>
+        <h3>Index</h3>
+        <ul>
+          <li><a href="#principles">Principles</a></li>
+          <li><a href="#terms">The Terms</a></li>
+          <li><a href="#patrons">Patrons</a></li>
+          <li><a href="#process">Process</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© MMXXVI Marlowe &amp; Co. — a fictional company.</span>
+      <span>Build £0 · Hosting £5 monthly · Domains at cost plus margin</span>
+    </div>
+  </div>
+</footer>
+
+<a class="proto-badge" href="../index.html">Part of the FREE prototype gallery</a>
+
+<script>
+  const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reveals = document.querySelectorAll('.reveal');
+  if (prefersReduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => io.observe(el));
+  }
+</script>
+</body>
+</html>
