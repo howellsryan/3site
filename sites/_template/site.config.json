@@ -1,0 +1,12 @@
+{
+  "slug": "{{SLUG}}",
+  "displayName": "{{DISPLAY_NAME}}",
+  "createdAt": "{{CREATED_AT}}",
+  "pagesProject": "{{SLUG}}",
+  "customDomains": [],
+  "billing": {
+    "hostingMonthlyGBP": 5,
+    "domainMonthlyGBP": null,
+    "notes": ""
+  }
+}

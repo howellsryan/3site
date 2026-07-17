@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{DISPLAY_NAME}}</title>
+  <meta name="description" content="{{DISPLAY_NAME}} — official website.">
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --paper: #fafaf7;
+      --accent: #2f5d50;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      display: grid;
+      min-height: 100dvh;
+      grid-template-rows: auto 1fr auto;
+    }
+    header, footer { padding: 1.25rem clamp(1rem, 5vw, 4rem); }
+    header { border-bottom: 1px solid #e3e3dd; }
+    main {
+      padding: clamp(2rem, 8vh, 6rem) clamp(1rem, 5vw, 4rem);
+      max-width: 46rem;
+    }
+    h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+    .tagline { margin-top: 1rem; font-size: 1.125rem; color: #555; }
+    .cta {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 0.375rem;
+      font-weight: 600;
+    }
+    .cta:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    footer { border-top: 1px solid #e3e3dd; font-size: 0.875rem; color: #777; }
+  </style>
+</head>
+<body>
+  <header><strong>{{DISPLAY_NAME}}</strong></header>
+  <main>
+    <h1>{{DISPLAY_NAME}}</h1>
+    <p class="tagline">Your new website is live. Replace this starter page with your content.</p>
+    <a class="cta" href="mailto:hello@example.com">Get in touch</a>
+  </main>
+  <footer>&copy; {{YEAR}} {{DISPLAY_NAME}}. Hosted on Cloudflare Pages.</footer>
+</body>
+</html>
