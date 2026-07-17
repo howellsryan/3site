@@ -1,4 +1,4 @@
-# FREE — "Free Websites" Business Platform
+# 3site — "Free Websites" Business Platform
 
 This repository powers a business that builds **free websites** for customers and
 profits on recurring **hosting (£5/month flat)** and **marked-up custom domains**.

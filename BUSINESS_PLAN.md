@@ -1,4 +1,4 @@
-# Business Plan — "FREE" Websites
+# Business Plan — "3site" Websites
 
 *A UK web business selling professionally built websites for £0, monetised
 through flat-rate hosting and marked-up custom domains.*
@@ -118,7 +118,7 @@ aligns us with that direction.
   different live designs to flick through on a phone mid-conversation.
 - **Channels**: local Facebook groups, walking the high street with the
   gallery, referral credit (one free month per referral — costs us £0),
-  every customer footer links "Website by FREE" (negotiable for a discount).
+  every customer footer links "Website by 3site" (negotiable for a discount).
 - **Positioning against DIY builders**: "You could spend evenings fighting
   Wix for £15/month — or pay £5 and never touch it. We make changes for you."
   (Include N small content edits/month; price larger work separately.)

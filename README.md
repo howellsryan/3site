@@ -1,4 +1,4 @@
-# FREE — free websites, £5/month hosting
+# 3site — free websites, £5/month hosting
 
 A platform for building customer websites for £0 and hosting them at scale on
 Cloudflare Pages. Revenue comes from flat £5/month hosting and marked-up

@@ -72,7 +72,7 @@ if (zone) {
       name: host,
       content: `${project}.pages.dev`,
       proxied: true,
-      comment: `FREE hosting -> Pages project ${project}`,
+      comment: `3site hosting -> Pages project ${project}`,
     });
     if (rec.ok) {
       console.log(`✔ DNS: ${host} CNAME → ${project}.pages.dev (proxied).`);
