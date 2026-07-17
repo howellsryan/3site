@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FREE — We build your website for £0. You just pay £5/month to host it.</title>
+<meta name="description" content="A professionally designed website, built for free, in any style you like. No build fees, no contracts — just £5/month flat hosting once it’s live. See 12 real, working designs.">
+<meta property="og:title" content="FREE — websites built for £0, hosted for £5/month">
+<meta property="og:description" content="No build fees. No contracts. Pick a style from 12 real, working designs and we’ll build yours — free.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f7f4ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f4ee;
+    --surface:#ffffff;
+    --ink:#17140f;
+    --ink-soft:#57523f;
+    --ink-faint:#847e69;
+    --line:#e3ddcc;
+    --navy:#24406b;
+    --navy-deep:#162a47;
+    --navy-tint:#eaeef4;
+    --radius:14px;
+    --maxw:74rem;
+    --serif-num:"Sora",system-ui,sans-serif;
+    --header-h:4.25rem;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  }
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Work Sans",system-ui,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Sora",system-ui,sans-serif;letter-spacing:-.01em;margin:0}
+  h1,h2{text-wrap:balance}
+  p{margin:0}
+  a{color:var(--navy)}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+  img,svg{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+  .skip-link{
+    position:absolute;left:1rem;top:1rem;background:var(--navy);color:#fff;
+    padding:.6rem 1rem;border-radius:8px;z-index:100;
+    transform:translateY(-5rem);opacity:0;transition:transform .15s ease, opacity .15s ease;
+  }
+  .skip-link:focus{transform:translateY(0);opacity:1}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+  .brand{font-family:"Sora",sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+  .brand span{color:var(--navy)}
+  .nav-links{display:flex;gap:1.75rem;list-style:none;padding:0;margin:0}
+  .nav-links a{color:var(--ink-soft);text-decoration:none;font-weight:500;font-size:.95rem}
+  .nav-links a:hover{color:var(--navy)}
+  .nav-cta{
+    background:var(--navy);color:#fff;padding:.55rem 1.1rem;border-radius:999px;
+    text-decoration:none;font-weight:600;font-size:.9rem;white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--navy-deep)}
+  @media (max-width:38rem){.nav-links{display:none}}
+
+  /* hero */
+  .hero{padding:clamp(3.5rem,10vh,6.5rem) 0 clamp(3rem,8vh,5rem);border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;gap:2.5rem;align-items:center;grid-template-columns:1.1fr .9fr}
+  @media (max-width:52rem){.hero-grid{grid-template-columns:1fr}}
+  .kicker{
+    display:inline-flex;align-items:center;gap:.5rem;color:var(--navy);
+    font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+    background:var(--navy-tint);padding:.35rem .8rem;border-radius:999px;
+  }
+  .hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.08;margin:1.1rem 0 1.1rem}
+  .hero .lede{font-size:1.1rem;color:var(--ink-soft);max-width:42ch}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.8rem}
+  .btn{
+    display:inline-block;padding:.85rem 1.5rem;border-radius:999px;font-weight:600;
+    text-decoration:none;font-size:1rem;border:1.5px solid transparent;
+  }
+  .btn-primary{background:var(--navy);color:#fff}
+  .btn-primary:hover{background:var(--navy-deep)}
+  .btn-ghost{border-color:var(--ink);color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+
+  .price-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);
+    padding:2.25rem 2rem;text-align:center;box-shadow:0 1px 0 var(--line);
+  }
+  .price-card .zero{
+    font-family:var(--serif-num);font-weight:800;font-size:clamp(4.5rem,10vw,6.5rem);
+    line-height:.9;color:var(--navy);letter-spacing:-.03em;
+  }
+  .price-card .zero-label{color:var(--ink-soft);font-weight:500;margin-top:.4rem}
+  .price-card hr{border:none;border-top:1px solid var(--line);margin:1.5rem 0}
+  .price-card .then{font-size:.9rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+  .price-card .fivepm{font-family:var(--serif-num);font-weight:700;font-size:1.9rem;margin-top:.35rem}
+  .price-card .fivepm small{font-family:"Work Sans",sans-serif;font-weight:500;font-size:1rem;color:var(--ink-soft)}
+
+  /* sections generic */
+  section{padding:clamp(3rem,8vh,5rem) 0;scroll-margin-top:var(--header-h)}
+  section + section{border-top:1px solid var(--line)}
+  .section-head{max-width:38rem;margin:0 0 2.5rem}
+  .section-head .kicker{margin-bottom:.9rem}
+  .section-head h2{font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.15}
+  .section-head p{color:var(--ink-soft);margin-top:.8rem;font-size:1.05rem}
+
+  /* how it works */
+  .steps{display:grid;gap:1.75rem;grid-template-columns:repeat(3,1fr)}
+  @media (max-width:48rem){.steps{grid-template-columns:1fr}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem}
+  .step .n{
+    font-family:var(--serif-num);font-weight:800;font-size:1.6rem;color:var(--navy);
+    display:inline-block;margin-bottom:.75rem;
+  }
+  .step h3{font-size:1.1rem;margin-bottom:.5rem}
+  .step p{color:var(--ink-soft);font-size:.95rem}
+
+  /* gallery */
+  .gallery-note{color:var(--ink-soft);font-size:.95rem;margin-bottom:2rem;max-width:44ch}
+  .gallery{list-style:none;padding:0;margin:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(17.5rem,1fr))}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+  }
+  .poster{
+    position:relative;aspect-ratio:16/10;display:flex;flex-direction:column;
+    justify-content:flex-end;padding:1rem;isolation:isolate;
+  }
+  .poster::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--pbg)}
+  .poster .swatches{display:flex;gap:.4rem;position:absolute;top:.85rem;left:1rem}
+  .swatch{width:1rem;height:1rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.5)}
+  .poster .num{
+    position:absolute;top:.8rem;right:1rem;font-family:var(--serif-num);font-weight:700;
+    font-size:.8rem;color:var(--pfg);opacity:.75;letter-spacing:.05em;
+  }
+  .poster .pname{font-family:"Sora",sans-serif;font-weight:700;font-size:1.15rem;color:var(--pfg)}
+  .poster .ptag{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pfg);opacity:.7;margin-top:.15rem}
+  .poster-frame{width:100%;height:100%;border:0;background:#fff}
+  .preview-btn{
+    position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;
+    background:rgba(0,0,0,0);color:transparent;display:flex;align-items:center;justify-content:center;
+  }
+  .preview-btn .pill{
+    background:rgba(255,255,255,.94);color:var(--ink);font-family:"Work Sans",sans-serif;
+    font-weight:600;font-size:.82rem;padding:.5rem 1rem;border-radius:999px;
+    opacity:0;transform:translateY(4px);transition:opacity .15s ease, transform .15s ease;
+  }
+  .card:hover .pill,.card:focus-within .pill{opacity:1;transform:translateY(0)}
+  @media (prefers-reduced-motion:reduce){.card:hover .pill{transform:none}}
+  .card-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+  .card-body p{color:var(--ink-soft);font-size:.9rem;flex:1}
+  .card-links{display:flex;justify-content:space-between;align-items:center;font-size:.85rem}
+  .card-links a{text-decoration:none;font-weight:600}
+  .card-links a:hover{text-decoration:underline}
+
+  /* pricing */
+  table.pricing{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  table.pricing th,table.pricing td{text-align:left;padding:.9rem 1.1rem;border-bottom:1px solid var(--line);font-size:.95rem}
+  table.pricing th{background:var(--navy-tint);color:var(--navy-deep);font-weight:600}
+  table.pricing tr:last-child td{border-bottom:0}
+  table.pricing td.amount{font-family:var(--serif-num);font-weight:700;font-variant-numeric:tabular-nums}
+  .compare{margin-top:1.25rem;color:var(--ink-soft);font-size:.92rem}
+
+  /* trust */
+  .trust-grid{display:grid;gap:1.5rem;grid-template-columns:repeat(3,1fr)}
+  @media (max-width:48rem){.trust-grid{grid-template-columns:1fr}}
+  .trust-grid h3{font-size:1.02rem;margin-bottom:.4rem}
+  .trust-grid p{color:var(--ink-soft);font-size:.92rem}
+
+  /* faq */
+  .faq{max-width:44rem}
+  details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+  details summary{
+    cursor:pointer;font-weight:600;font-size:1.02rem;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";font-size:1.3rem;color:var(--navy);flex-shrink:0}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--ink-soft);margin-top:.7rem;font-size:.95rem}
+
+  /* contact */
+  .contact-card{
+    background:var(--navy);color:#fff;border-radius:calc(var(--radius) + 6px);
+    padding:clamp(2rem,5vw,3rem);text-align:center;
+  }
+  .contact-card h2{font-size:clamp(1.6rem,3.4vw,2.2rem);color:#fff}
+  .contact-card p{color:#cfd9e8;margin-top:.75rem;max-width:34ch;margin-inline:auto}
+  .contact-card .btn-primary{background:#fff;color:var(--navy);margin-top:1.6rem}
+  .contact-card .btn-primary:hover{background:var(--navy-tint)}
+
+  footer.site{padding:2.5rem 0;color:var(--ink-faint);font-size:.85rem}
+  .foot-row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+  footer.site a{color:var(--ink-soft)}
+  footer.site a:hover{color:var(--navy)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site">
+  <nav class="nav wrap" aria-label="Primary">
+    <a class="brand" href="#top">FREE<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#gallery">Designs</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Get your free site</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">Free website builds</span>
+        <h1>We build your website. It costs you <strong>nothing</strong>.</h1>
+        <p class="lede">A proper, professionally designed site for your business — built free, in whichever style suits you. Once it’s live, you pay one flat £5 a month to keep it hosted. No build fees, no contracts, no surprise invoices.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#contact">Get your free site</a>
+          <a class="btn btn-ghost" href="#gallery">See the designs</a>
+        </div>
+      </div>
+      <div class="price-card">
+        <div class="zero">£0</div>
+        <p class="zero-label">to design and build your website</p>
+        <hr>
+        <p class="then">then just</p>
+        <p class="fivepm">£5<small>/month hosting</small></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">How it works</span>
+        <h2>3 steps. You do the first one.</h2>
+        <p>We handle the design, the build and the deployment — you don’t need to touch a line of code or a hosting dashboard.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="n">01</span>
+          <h3>Tell us about your business</h3>
+          <p>A short chat about what you do, who you’re for, and which of our styles feels right — or let us suggest one.</p>
+        </div>
+        <div class="step">
+          <span class="n">02</span>
+          <h3>We design and build it — free</h3>
+          <p>Your site is built properly, in one of our 12 styles or something bespoke. No cost, no obligation to continue.</p>
+        </div>
+        <div class="step">
+          <span class="n">03</span>
+          <h3>We deploy it, live in days</h3>
+          <p>Your site goes live on the same global network these pages run on — free SSL, fast everywhere, and any future changes are included in your £5/month.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">12 real designs</span>
+        <h2>Every one of these is a working site. Pick a favourite — yours is free.</h2>
+        <p>We built 12 completely different designs to prove the point: whatever look suits your business, we can build it. Preview one below, or open it full-screen.</p>
+      </div>
+      <p class="gallery-note">Swatches show each design’s actual colour palette. Click “Preview” to load the real page inline, or open it full-screen in a new tab.</p>
+
+      <ul class="gallery" id="gallery-list"></ul>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Pricing</span>
+        <h2>Everything, in one table.</h2>
+        <p>No asterisks, no “starting from”, no setup fee buried in the small print. This is the whole price list.</p>
+      </div>
+      <table class="pricing">
+        <thead>
+          <tr><th>What</th><th>Cost</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Website design &amp; build</td><td class="amount">£0</td></tr>
+          <tr><td>Hosting, once you’re live</td><td class="amount">£5 / month</td></tr>
+          <tr><td>Custom domain — .co.uk or .uk</td><td class="amount">from £2 / month</td></tr>
+          <tr><td>Custom domain — .com, .org or .net</td><td class="amount">from £3 / month</td></tr>
+          <tr><td>Other domain endings</td><td class="amount">quoted per TLD</td></tr>
+        </tbody>
+      </table>
+      <p class="compare">A custom domain is entirely optional — your site works perfectly well on the free address we give you. £5/month hosting undercuts typical site builders (commonly £10–£30/month) by 50–80%.</p>
+    </div>
+  </section>
+
+  <section id="trust">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">What’s the catch?</span>
+        <h2>Genuinely, there isn’t one.</h2>
+      </div>
+      <div class="trust-grid">
+        <div>
+          <h3>Why is the build free?</h3>
+          <p>Our hosting infrastructure costs us almost nothing to run at scale, so we make our margin on the £5/month rather than on the build. The build being free is simply good business, not a loss leader.</p>
+        </div>
+        <div>
+          <h3>Is my site actually mine?</h3>
+          <p>Yes. If you register a custom domain with us, it’s registered in your name. You can leave at any time and take your content with you.</p>
+        </div>
+        <div>
+          <h3>What if I need changes?</h3>
+          <p>Reasonable updates to your live site are included in your £5/month — just get in touch and tell us what needs changing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Questions</span>
+        <h2>Frequently asked</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What do I actually pay?</summary>
+          <p>Nothing to have your site designed and built. Once it’s live, £5 a month covers hosting, security (SSL) and reasonable updates. A custom domain is optional, from £2/month.</p>
+        </details>
+        <details>
+          <summary>How long does it take to go live?</summary>
+          <p>Most sites are designed, built and deployed within a few days of our first conversation, depending on how much content you can give us.</p>
+        </details>
+        <details>
+          <summary>Can I get changes made after launch?</summary>
+          <p>Yes — reasonable content and design updates are included in your £5/month hosting. Just let us know what you’d like changed.</p>
+        </details>
+        <details>
+          <summary>What about my own domain name?</summary>
+          <p>Optional. We can register one for you (from £2/month depending on the ending) or point an existing domain you own at your new site.</p>
+        </details>
+        <details>
+          <summary>What if I want to cancel?</summary>
+          <p>Cancel your hosting whenever you like. If you registered a domain through us, it’s yours — we’ll help you transfer it out.</p>
+        </details>
+        <details>
+          <summary>Do I own my website?</summary>
+          <p>Yes. It’s built for your business, not licensed to you — there’s no vendor lock-in beyond the hosting itself.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <h2>Ready for a website that costs you nothing to build?</h2>
+        <p>Tell us about your business and we’ll get started — no cost, no obligation.</p>
+        <!-- placeholder inbox: replace with the operator's real address before launch -->
+        <a class="btn btn-primary" href="mailto:hello@getfree.example?subject=Free%20website%20enquiry">Email hello@getfree.example</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot-row">
+    <span>FREE — websites for £0, hosting £5/month.</span>
+    <a href="https://free-prototypes.pages.dev/" target="_blank" rel="noopener">See all 12 designs ↗</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prototypes = [
+    {n:"01",slug:"01-lumina-glass",name:"Lumina Glass",desc:"Frosted glassmorphism over an aurora gradient — the polished SaaS look.",tag:"Glassmorphism · light",bg:"linear-gradient(135deg,#f4f1ff,#eaf6ff)",fg:"#4c3bcf",colors:["#6d5ae6","#8ed0ff","#a7f0d1"]},
+    {n:"02",slug:"02-brutalist-forge",name:"Brutalist Forge",desc:"Thick borders, hard shadows, clashing colour and oversized raw type.",tag:"Neo-brutalism · loud",bg:"#FFF6E8",fg:"#111111",colors:["#FFD60A","#FF5D8F","#3A86FF"]},
+    {n:"03",slug:"03-orbital-3d",name:"Orbital 3D",desc:"A real Three.js WebGL scene as the hero — geometry that follows your cursor.",tag:"3D · WebGL · extreme",bg:"linear-gradient(135deg,#0d0f22,#12152e)",fg:"#e8e9ff",colors:["#8b7cff","#ffc466","#5e4be0"]},
+    {n:"04",slug:"04-editorial-swiss",name:"Editorial Swiss",desc:"Strict grid, huge serifs, hairline rules — a design magazine, not a website.",tag:"Editorial · print",bg:"#fdfcf9",fg:"#141414",colors:["#141414","#d02418","#5c5c58"]},
+    {n:"05",slug:"05-terminal-retro",name:"Terminal Retro",desc:"Green phosphor, scanlines and a typewriter hero; pricing as a shell session.",tag:"CRT · mono",bg:"#020a04",fg:"#37ff7a",colors:["#37ff7a","#ffd75e","#0f3d22"]},
+    {n:"06",slug:"06-neon-cyber",name:"Neon Cyber",desc:"Magenta-cyan neon on black, glitch hovers and angled sections.",tag:"Cyberpunk · dark",bg:"#07070d",fg:"#00f0ff",colors:["#00f0ff","#ff2bd6","#c6ff00"]},
+    {n:"07",slug:"07-soft-clay",name:"Soft Clay",desc:"Squishy pastel claymorphism with playful micro-interactions.",tag:"Claymorphism · friendly",bg:"#EDF0FB",fg:"#3B3860",colors:["#C7BDF6","#A9E8CC","#FFCDB8"]},
+    {n:"08",slug:"08-noir-luxury",name:"Noir Luxury",desc:"Near-black minimalism, champagne accents, slow elegant reveals.",tag:"Luxury · serif",bg:"#0C0B09",fg:"#EDE8DC",colors:["#C9A96A","#EDE8DC","#171511"]},
+    {n:"09",slug:"09-bento-pop",name:"Bento Pop",desc:"A dense bento grid of tiles in vibrant pop colours with tilt hovers.",tag:"Bento · maximal",bg:"#F6F3EC",fg:"#16130E",colors:["#2B3DE8","#FF4D8D","#CDEF45"]},
+    {n:"10",slug:"10-particle-void",name:"Particle Void",desc:"Thousands of canvas particles forming words, scattered by your cursor.",tag:"Canvas · extreme",bg:"#050507",fg:"#E9EEF2",colors:["#5CE8DC","#D9F5F0","#0E7C72"]},
+    {n:"11",slug:"11-paper-collage",name:"Paper Collage",desc:"Torn edges, tape, stickers and craft textures — handmade and warm.",tag:"Collage · tactile",bg:"#FBF5E8",fg:"#33291B",colors:["#C29A66","#C93A20","#1D6B60"]},
+    {n:"12",slug:"12-liquid-chrome",name:"Liquid Chrome",desc:"Y2K liquid metal: chrome text, SVG-filter goo and holographic sheen.",tag:"Y2K · extreme",bg:"#05060a",fg:"#eef1f7",colors:["#a0e9ff","#ffb3f0","#c9b3ff"]}
+  ];
+
+  var base = "https://free-prototypes.pages.dev/";
+  var list = document.getElementById("gallery-list");
+  var frag = document.createDocumentFragment();
+
+  prototypes.forEach(function(p){
+    var url = base + p.slug + "/";
+    var li = document.createElement("li");
+    li.className = "card";
+
+    var swatchesHtml = p.colors.map(function(c){
+      return '<span class="swatch" style="background:'+c+'"></span>';
+    }).join("");
+
+    li.innerHTML =
+      '<div class="poster" style="--pbg:'+p.bg+';--pfg:'+p.fg+'">'+
+        '<div class="swatches">'+swatchesHtml+'</div>'+
+        '<span class="num">'+p.n+'</span>'+
+        '<div class="poster-inner">'+
+          '<div class="pname">'+p.name+'</div>'+
+          '<div class="ptag">'+p.tag+'</div>'+
+        '</div>'+
+        '<button type="button" class="preview-btn" data-url="'+url+'" aria-label="Preview '+p.name+' live">'+
+          '<span class="pill">Preview live ↻</span>'+
+        '</button>'+
+      '</div>'+
+      '<div class="card-body">'+
+        '<p>'+p.desc+'</p>'+
+        '<div class="card-links">'+
+          '<a href="'+url+'" target="_blank" rel="noopener">Open full page ↗</a>'+
+        '</div>'+
+      '</div>';
+
+    frag.appendChild(li);
+  });
+  list.appendChild(frag);
+
+  list.addEventListener("click", function(e){
+    var btn = e.target.closest(".preview-btn");
+    if (!btn) return;
+    var poster = btn.closest(".poster");
+    var url = btn.getAttribute("data-url");
+    var iframe = document.createElement("iframe");
+    iframe.className = "poster-frame";
+    iframe.src = url;
+    iframe.loading = "lazy";
+    iframe.title = poster.querySelector(".pname").textContent + " — live preview";
+    iframe.setAttribute("tabindex", "0");
+    poster.innerHTML = "";
+    poster.appendChild(iframe);
+  });
+})();
+</script>
+
+</body>
+</html>
