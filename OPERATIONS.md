@@ -22,7 +22,7 @@ No wrangler install is needed — scripts run it via `npx wrangler@4`.
 node scripts/new-site.mjs joes-bakery --name "Joe's Bakery"
 
 # 2. Build their actual site in sites/joes-bakery/public/
-#    (agents: apply the design skills in .claude/skills/ — see CLAUDE.md)
+#    (agents: apply the design skills named in AGENTS.md)
 
 # 3. First deploy — creates the Pages project automatically
 node scripts/deploy-site.mjs joes-bakery

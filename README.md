@@ -27,10 +27,10 @@ Pushing to `main` auto-deploys any changed site via GitHub Actions
 - `sites/_template/` — starter stamped out by `new-site.mjs`
 - `scripts/` — zero-dependency Node provisioning/deploy automation
 - `wrangler.template.toml` — generic Wrangler config stamped per site
-- `.claude/skills/` — vendored design skills (see `CLAUDE.md`) so AI agents
-  build UI to a high standard
+- `AGENTS.md`, `.agents/`, `.claude/` — guidance, skills and checks for AI
+  agents, mostly installed by the shared agent kit
 
 ## License
 
 Code in this repo: [LICENSE](LICENSE). Vendored skills in `.claude/skills/`
-keep their upstream licenses (Anthropic, Vercel Labs, nextlevelbuilder).
+and `.agents/skills/` keep their upstream licenses (Anthropic, Vercel Labs, nextlevelbuilder).
