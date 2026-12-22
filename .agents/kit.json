@@ -1,0 +1,16 @@
+{
+  "packs": ["core", "design"],
+  "checks": {
+    "fast": [
+      {"name": "script syntax", "run": "for file in scripts/*.mjs; do node --check \"$file\" || exit 1; done"},
+      {"name": "site configs", "run": "for file in sites/*/site.config.json; do node -e 'JSON.parse(require(\"fs\").readFileSync(process.argv[1], \"utf8\"))' \"$file\" || exit 1; done"}
+    ],
+    "full": [
+      {"name": "script syntax", "run": "for file in scripts/*.mjs; do node --check \"$file\" || exit 1; done"},
+      {"name": "site configs", "run": "for file in sites/*/site.config.json; do node -e 'JSON.parse(require(\"fs\").readFileSync(process.argv[1], \"utf8\"))' \"$file\" || exit 1; done"}
+    ]
+  },
+  "guard": {
+    "ask": ["^node (\\./)?scripts/(deploy-site|deploy-changed|provision-domain)\\.mjs\\b"]
+  }
+}

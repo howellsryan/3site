@@ -23,9 +23,9 @@ Build and deploy one distinctive, production-quality static marketing site that:
 
 ## 2. Read before writing any code
 
-- `CLAUDE.md` — repo conventions (static/single-file, British English, GBP,
+- `AGENTS.md` — repo conventions (static/single-file, British English, GBP,
   pricing facts, reduced-motion, keyboard nav).
-- `.claude/skills/frontend-design/` — apply it; this page must not look like
+- `.agents/skills/frontend-design/` — apply it; this page must not look like
   templated AI output.
 - `.claude/skills/ui-ux-pro-max/` — query it to pick the design direction,
   e.g. `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "conversion landing page" --design`
